@@ -1,0 +1,20 @@
+\section*{Proposition 5.5 (\texttt{LEM51F\_P55})}
+
+Let $\delta_0 = 1/100$, $0 < \delta \le \delta_0$, and
+$n_0 = \max(10^6, \lceil 100/\delta^2\rceil)$. For $n \ge n_0$ and $k \in \mathbb{N}$
+satisfying $k^2 - k + 2 \le n \le k^2 + k + 1$, we have $\sqrt{n}-1 \le k \le \sqrt{n}+1$.
+Given distinct intersecting edges $e,f \in H$ of size $\le k$ meeting at $w \in e \cap f$:
+\begin{itemize}
+  \item Every common neighbour $g \in N_H(e) \cap N_H(f)$ either contains $w$ (contributing
+        at most $d_H(w)-2$ edges) or avoids $w$ and hits $(e \setminus \{w\}) \times (f \setminus \{w\})$
+        injectively by linearity, giving $|N_H(e)\cap N_H(f)| \le (|e|-1)(|f|-1) + d_H(w)-2$.
+  \item In case~(i) ($\min(|e|,|f|) \le k-1$), linearity at $w$ gives
+        $d_H(w) \le 1.2\sqrt{n}$, whence
+        $|N_H(e)\cap N_H(f)| + 2 \le (k-1)(k-2) + 1.2\sqrt{n} + 2 \le n$.
+  \item In case~(ii) ($|e|=|f|=k$ and $m \le 1/(3\delta)$), partitioning
+        $E_H(w) \setminus \{e,f\}$ into $A$ (size $m$, edges of size $\le k-1$) and $B$
+        (edges of size $\ge k$) yields
+        $(d_H(w)-2)(k-1) \le (n-2k+1) + m(k-(1-\delta)\sqrt{n}) \le (n-2k+1)+(k-2)
+        \le (n-2-(k-1)^2)(k-1)$,
+        whence $|N_H(e)\cap N_H(f)| + 2 \le (k-1)^2 + (d_H(w)-2) + 2 \le n$.
+\end{itemize}
