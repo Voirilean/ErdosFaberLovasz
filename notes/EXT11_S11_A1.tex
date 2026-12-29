@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\title{Section 11, Case A1: extending Type A colourings when $H$ is not $(\rho_1,\varepsilon_1)$-full}
+\author{Erd\H{o}s--Faber--Lov\'asz formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Reference.}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
+arXiv:2101.04698v3, Section~11, pp.~38--45, Case~1 of Step~10.
+
+\paragraph{Target.}
+The card proves \texttt{Chain P11TypeA1} from the four Section bundles
+\texttt{Sec7Bundle}, \texttt{Sec8Bundle}, \texttt{Sec9Bundle},
+\texttt{Sec10Bundle}.  Here \texttt{P11TypeA1 p n} states: for every linear
+hypergraph $H$ on $n$ vertices with all edges of size at least $2$ and every
+proper Type~A colouring $\varphi$ of the medium and large edges
+$H_{\mathrm{med}}\cup H_{\mathrm{large}}=\{e\in H:p.r_1<|e|\}$, if $H$ is not
+$(\rho_1,\varepsilon_1)$-full then $H$ has a proper edge-colouring with $n$
+colours.
+
+\paragraph{Flat decomposition.}
+The parent card is decomposed into three independent flat proof cards sharing the
+specification file \texttt{ErdosFaberLovasz/Specs/Sec11A1.lean}:
+
+\begin{enumerate}\itemsep2pt
+\item \texttt{EXT11\_S11\_A1\_DATA} proves
+  \texttt{Chain A1Data}: Steps~1--3 of Section~11.  From the Type~A colouring it
+  obtains Claim~1 (1.1), (1.2), (1.4), the defect set
+  $S=U\setminus V^{(n-1)}(H)$, the Type~A1 pseudorandom reservoir $R_{\mathrm{res}}$
+  and absorber $R_{\mathrm{abs}}$ from Proposition~10.3, the colour partition
+  $C_{\mathrm{med}},C_{\mathrm{diff}},C_{\mathrm{huge}},C_{\mathrm{main}},
+  C_{\mathrm{buff}},C_{\mathrm{final}}$, observation T1, and the bounds
+  (11.4), (11.5), (11.6).
+\item \texttt{EXT11\_S11\_A1\_STEPS49} proves
+  \texttt{Chain (A1Data $\to$ A1Final)}: Steps~4--9.  Given the Step~1--3 data it
+  extends the difficult colour class with Lemma~7.13, extends the huge and medium
+  colour classes with Lemma~7.12, regularises with Lemma~10.6, colours the bulk of
+  the small edges with Lemma~8.2, colours the leftover with Lemma~8.3, and proves
+  the degree bounds F1, F3, UC1, UC2 and UC4.  The conclusion \texttt{A1Final}
+  exhibits $k\le n$ pairwise edge-disjoint matchings $M_i\subseteq H$ and a
+  residual graph $R\subseteq H^{(2)}$ with
+  $\Delta(R)\le n-k-1$ and $H=R\cup\bigcup_i M_i$.
+\item \texttt{EXT11\_S11\_A1\_STEP10} proves
+  \texttt{Chain (A1Final $\to$ P11TypeA1)}: Step~10, Case~1.  Since
+  $\Delta(R)\le n-k-1$, Vizing's theorem (Theorem~4.5, from \texttt{Sec9Bundle})
+  edge-colours $R$ with $n-k$ colours; combining this colouring with the $k$
+  given matchings yields a proper $n$-edge-colouring of $H$.
+\end{enumerate}
+
+\paragraph{Assembly.}
+The parent reduction \texttt{Impl.Ext11.Sec11.TypeA1.Main.sec11\_a1} composes
+the three chain statements using the helper \texttt{chain\_imp} of
+\texttt{Specs.Sec11A1}: if \texttt{Chain P} and
+\texttt{Chain (fun p n => P p n $\to$ Q p n)}, then \texttt{Chain Q} (the real
+thresholds are combined by $\min$, the integer thresholds and the final $n_0$ by
+$\max$).  Applying it twice yields \texttt{Chain P11TypeA1}.
+
+\end{document}
