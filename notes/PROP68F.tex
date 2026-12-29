@@ -1,0 +1,16 @@
+\section{Proposition 6.8 (corrected) (\texttt{PROP68F})}
+
+Let $H$ be a linear hypergraph on a non-empty finite vertex set $V$ of size $n \ge 1$, with $|e| \ge r + 1$ for every $e \in H$ ($r \ge 1$), and let $\alpha > 0$.
+
+\paragraph{Part (i).}
+Since $H$ is linear, the $2$-element subsets $\binom{e}{2}$ for $e \in H$ are pairwise disjoint inside $\binom{V}{2}$, so $\sum_{e \in H} \binom{|e|}{2} \le \binom{n}{2}$. For any family $M_1, \dots, M_t \subseteq H$ of pairwise edge-disjoint matchings each covering at least $\alpha n$ vertices, every $e \in M_i$ satisfies $2\binom{|e|}{2} = |e|(|e|-1) \ge r|e|$, whence
+\[
+  t \cdot r \alpha n \le \sum_{i=1}^t r \left|\bigcup_{e \in M_i} e\right|
+  = \sum_{i=1}^t \sum_{e \in M_i} r |e|
+  \le 2 \sum_{i=1}^t \sum_{e \in M_i} \binom{|e|}{2}
+  \le 2 \binom{n}{2} \le n^2.
+\]
+Dividing by $r \alpha n > 0$ yields $t \le n / (\alpha r)$.
+
+\paragraph{Part (ii).}
+Fix an optimal proper edge-colouring $\varphi : H \to \mathrm{Fin}(\chi'(H))$. Each colour class $M_c$ is a matching; call $c$ \emph{bad} if $|M_c| \ge 2$ and $|\bigcup_{e \in M_c} e| > \alpha n$. By Part~(i), the number of bad colours is at most $n / (\alpha r)$. For each bad colour $c$, we greedily partition $M_c$ into bins $B_0, \dots, B_{b-1}$ so that each bin either has size $1$ or has total vertex cover at most $\alpha n$, and every consecutive pair $B_i, B_{i+1}$ has combined vertex cover strictly exceeding $\alpha n$. Since the bins are pairwise vertex-disjoint subsets of $V$, $\lfloor b/2 \rfloor \cdot \alpha n < n$, giving $b - 1 \le 2\lfloor b/2 \rfloor \le 2/\alpha$. Keeping one bin on the original colour and assigning fresh colours to the remaining $b - 1$ bins produces an $\alpha$-bounded proper colouring using at most $\chi'(H) + \frac{n}{\alpha r} \cdot \frac{2}{\alpha} = \chi'(H) + \frac{2n}{\alpha^2 r}$ colours.
