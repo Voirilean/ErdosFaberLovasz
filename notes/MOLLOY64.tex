@@ -1,0 +1,13 @@
+\section{Theorem 6.4 (Molloy--Reed): Colouring Locally Sparse Graphs}
+
+\textbf{Target.} \texttt{ErdosFaberLovasz.Specs.Thm61Tools.MolloyReedThm64} (Kang--Kelly--K\"uhn--Methuku--Osthus, \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, Section 6.2, p.~16; originally Molloy--Reed 1997 and Molloy--Reed, \emph{Graph Colouring and the Probabilistic Method}, 2002, Chapter 10).
+
+\textbf{Statement.} For every $0 < \zeta \le 1$, there exists $\Delta_0 \ge 1$ such that every finite simple graph $G$ with $\Delta(G) \le \Delta$ ($\Delta \ge \Delta_0$) and $e(G[N(v)]) \le (1-\zeta)\binom{\Delta}{2}$ for all $v \in V(G)$ admits a proper $m$-colouring with $m \le (1 - \zeta/e^6)\Delta$.
+
+\textbf{Reduction into 4 independent sub-cards.}
+\begin{enumerate}
+  \item \texttt{MOLLOY64\_PEEL\_EXT}: Peeling vertices of degree $< m$ reduces $m$-colourability to induced subgraphs $H$ of minimum degree $\ge m$ (preserving $\Delta(H) \le \Delta$ and neighbourhood sparsity). Moreover, if a naive colouring $\sigma : V(H) \to \mathrm{Fin}\,k$ ($k \le m$) produces at least $\Delta - m + 1$ colours appearing on $\ge 2$ retained neighbours of every vertex $v$, then $H$ is $m$-colourable greedily.
+  \item \texttt{MOLLOY64\_EXPECT}: For $k = \lfloor 3\Delta/4 \rfloor$, splitting the retained repeated colour count as $A_v - D_v$ gives $\mathbb{E}[A_v] - \mathbb{E}[D_v] \ge \frac{\bar{e}(N(v))}{k}(1 - 1/k)^{3\Delta}$. For large $\Delta$, $\bar{e}(N(v)) \ge 0.98\,\zeta\binom{\Delta}{2}$ and $(1 - 1/k)^{3\Delta} \ge \frac{3}{4}e^{-4}$, yielding $\mathbb{E}[A_v - D_v] \ge 3(\zeta/e^6)\Delta$.
+  \item \texttt{MOLLOY64\_TALAGRAND}: Both $A_v$ ($2$-certifiable) and $D_v$ ($4$-certifiable) are $1$-Lipschitz on $V(H) \to \mathrm{Fin}\,k$, so Talagrand's inequality gives $\Pr[A_v - D_v < \Delta - m + 1] \le 8\exp(-c_\zeta \Delta)$.
+  \item \texttt{MOLLOY64\_LLL}: Each bad event depends only on the closed $2$-ball $B_2(v)$ (overlap degree $\le (1+\Delta+\Delta^2)^2$), so for $\Delta \ge \Delta_0(\zeta)$ the Symmetric Lov\'asz Local Lemma yields a colouring $\sigma$ avoiding all bad events.
+\end{enumerate}
