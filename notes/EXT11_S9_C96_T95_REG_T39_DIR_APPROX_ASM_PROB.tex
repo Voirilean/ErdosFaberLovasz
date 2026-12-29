@@ -1,0 +1,24 @@
+\section*{Finite Chernoff Bounds and Derandomisation (Proposition 3.1, Theorem 3.2)}
+
+We prove \texttt{ProbToolsStatement} = \texttt{ChernoffStatement} $\wedge$
+\texttt{DerandStatement} on finite product Bernoulli$(p)$ spaces.
+
+\subsection*{Proposition 3.1 (Chernoff Bounds)}
+Using \texttt{Fintype.prod\_sum}, the moment generating function of
+$X(\omega) = \mathrm{onesCard}(\omega)$ under $\mathrm{bernWeight}(p)$ equals
+$(1 - p + p e^t)^{|\alpha|}$. For the upper tail ($t = \log(1+\delta) > 0$),
+Markov's inequality yields $\mathbb{P}(X \ge (1+\delta)\mu) \le
+\exp((\delta - (1+\delta)\log(1+\delta))\mu) \le \exp(-\frac{\delta^2}{3}\mu)$,
+using the elementary bound $\log(1+\delta) \ge \frac{2\delta}{2+\delta}$ for
+$\delta \in [0, 1]$. For the lower tail ($t = -\log(1-\delta) > 0$),
+Markov's inequality yields $\mathbb{P}(X \le (1-\delta)\mu) \le
+\exp((-\delta - (1-\delta)\log(1-\delta))\mu) \le \exp(-\frac{\delta^2}{3}\mu)$,
+using $(1-\delta)\log(1-\delta) + \delta \ge \frac{\delta^2}{2} \ge \frac{\delta^2}{3}$.
+
+\subsection*{Theorem 3.2 (Existence / Derandomisation)}
+Each constraint $i \in \mathrm{Fin}\,m$ depends only on the coordinates
+$\{j \in \mathrm{Fin}\,N \mid w_{ij} = \mathrm{true}\}$. Marginalising over the
+complementary coordinates (\texttt{bernEvent\_restrict}) and applying
+\texttt{chernoff} together with the finite union bound gives
+$\mathbb{P}(\exists i,\ \mathrm{bad}_i) \le \frac{1}{2} < 1$, whence there
+exists $x : \mathrm{Fin}\,N \to \mathrm{Bool}$ avoiding every bad event.
