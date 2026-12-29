@@ -1,0 +1,9 @@
+\section*{EXT11\_S11: Section 11 Reduction}
+
+Reduces \texttt{Chain P11} to the three exhaustive Section 11 cases of Kang--Kelly--K\"uhn--Methuku--Osthus (arXiv:2101.04698v3, pp.~38--45):
+\begin{itemize}
+  \item \texttt{EXT11\_S11\_A1}: Type A colouring with $H$ not $(\rho_1, \varepsilon_1)$-full (Case 1);
+  \item \texttt{EXT11\_S11\_A2}: Type A colouring with $H$ $(\rho_1, \varepsilon_1)$-full (Case 2);
+  \item \texttt{EXT11\_S11\_B}: Type B colouring (Case 3).
+\end{itemize}
+The three \texttt{Chain} hierarchies are merged by taking pairwise minima of real upper thresholds and maxima of natural lower thresholds, and dispatching on \texttt{TypeA $\lor$ TypeB} together with \texttt{Classical.em (IsFull p.ρ1 p.ε1 H)}.
