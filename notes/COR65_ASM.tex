@@ -1,0 +1,15 @@
+\section*{COR65\_ASM: Assembly of Corollary 6.5 from Line-Graph Bounds and Molloy--Reed}
+
+Given $0 < \zeta < 1$, set $\zeta' := \frac{19}{20}\zeta \in (0,1]$ and invoke Theorem 6.4 (Molloy--Reed) with parameter $\zeta'$ to obtain $\Delta_0 \ge 1$. Choose $\alpha_0 := \zeta / 10000$, and for $0 < \alpha \le \alpha_0$ choose $r_0$ and $n_0$ sufficiently large relative to $\Delta_0, \zeta^{-1}, \alpha^{-1}$.
+
+For $n \ge n_0$, $r \ge r_0$, and a linear hypergraph $H$ on $n$ vertices with edge sizes in $[r, (1+\alpha)r]$ and $r \le (1-\zeta)\sqrt{n}$, set $\Delta := \lfloor (1+2\alpha)n \rfloor$.
+\begin{enumerate}
+  \item From $r \le (1-\zeta)\sqrt{n}$ we obtain $r^2 \le (1-\zeta)n$ and $r \le n$.
+  \item By \texttt{LineGraphDegreeBound} and $r/(r-1) \le 1 + \alpha/2$, every vertex $e$ of the line graph $L(H)$ has degree at most $(1+\alpha)(1+\alpha/2)n \le (1 + \frac{7}{4}\alpha)n \le \Delta$, so $\Delta(L(H)) \le \Delta$ and $\Delta \ge n \ge \Delta_0$.
+  \item By the handshaking lemma on $L(H)[N(e)]$ and \texttt{LineGraphCommonNbrBound},
+  \[
+    2 e(L(H)[N(e)]) \le d_{L(H)}(e) \left(\frac{n}{r-1} + (1+\alpha)^2 r^2\right)
+    \le \Delta \cdot (1-\zeta')(\Delta - 1) = (1-\zeta') \cdot 2\binom{\Delta}{2}.
+  \]
+  \item Applying Molloy--Reed Theorem 6.4 yields a proper colouring of $L(H)$ (hence a proper edge-colouring of $H$) using $m \le (1 - \zeta'/e^6)\Delta \le (1 - \zeta/500)n$ colours, using $e^6 < 410$ and $\alpha \le \zeta/10000$.
+\end{enumerate}
