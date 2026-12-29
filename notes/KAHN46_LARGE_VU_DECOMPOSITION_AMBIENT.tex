@@ -1,0 +1,30 @@
+\section*{Ambient Regular Partitions of Piece Families}
+
+We prove \texttt{ambient\_regular\_partitions}, deriving \texttt{AmbientRegularPartitionsTheorem}
+from the regularity refinement theorem \texttt{RegularRefinementTheorem}.
+
+\subsection*{Proof Summary}
+Given $\rho \in (0, 1/4)$, $\omega > 0$, $r \in \mathbb{N}$, and $k > 0$, set
+$M = \lfloor 2r/\omega \rfloor$ and $m_0 = k + 2^M \ge 1$.
+Applying \texttt{RegularRefinementTheorem} to $(\rho, m_0)$ yields a uniform bound $K_0$, and we take $K = \max(K_0, 1)$.
+
+For any $P \in F$, let $L = \{ Q \in F : |P \cap Q| > \omega D \}$.
+Double counting pairs $(x, Q) \in P \times L$ with $x \in Q$ gives
+\[
+  |L| \cdot \omega D \le \sum_{Q \in L} |P \cap Q|
+  = \sum_{x \in P} |\{Q \in L : x \in Q\}| \le |P| \cdot r \le 2Dr,
+\]
+so $|L| \le M$.
+
+On the subtype $V' = \{x : V \mid x \in P\}$, we partition $V'$ into Venn atoms
+according to the signature $\mathrm{sig}(x) = \{Q \in L : x \in Q\}$, and split each atom
+into contiguous blocks of size at most $c = \lfloor |P|/k \rfloor + 1$.
+The resulting initial partition $Q_0$ of $V'$ has at most
+$\sum_{S \subseteq L} (\lfloor |\mathrm{atom}(S)|/c \rfloor + 1) \le \lfloor |P|/c \rfloor + 2^{|L|} \le k + 2^M = m_0$
+parts, each of size at most $c$, and every part is either contained in or disjoint from every $Q \in L$.
+
+Applying the regularity refinement theorem to the induced graph $G[P]$ with initial partition $Q_0$
+produces a refinement $R' \le Q_0$ with $|R'| \le K_0 \le K$ and irregular pair weight at most $\rho |P|^2$.
+Pushing $R'$ forward along the subtype inclusion $V' \hookrightarrow V$ preserves part cardinalities,
+cross-densities, irregularity, and the containment/disjointness property relative to $L$, yielding the desired
+regular partition $R$ of $P$.

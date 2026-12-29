@@ -41,6 +41,7 @@ import ErdosFaberLovasz.Impl.Thm61.Cor65Degree
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Bridge
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Greedy
 import ErdosFaberLovasz.Impl.Thm61.Kahn46LineGraph
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAmbient
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuFinish
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuReg
