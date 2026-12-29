@@ -1,0 +1,38 @@
+\section{Section 11, Case A2 (\texttt{EXT11\_S11\_A2})}
+
+\subsection{Goal Statement}
+Assuming the Section~7--10 bundles (\texttt{Sec7Bundle}, \texttt{Sec8Bundle}, \texttt{Sec9Bundle}, \texttt{Sec10Bundle}), we prove
+\[
+  \mathrm{Chain}(\mathrm{P11TypeA2}),
+\]
+i.e.\ under the parameter hierarchy (2.1) of Kang--Kelly--K\"uhn--Methuku--Osthus, every linear hypergraph $H$ on $n$ vertices with all edge sizes $\ge 2$ that is $(\rho_1, \varepsilon_1)$-full ($|U| \ge (1 - 10\varepsilon_1)n$, where $U = U_{\varepsilon_1}(G)$ for $G = H^{(2)}$) and admits a Type~A proper $n$-colouring $\varphi$ of $S_0 = \{e \in H : |e| > r_1\}$ admits a proper $n$-edge-colouring of $H$.
+
+\subsection{Modular Decomposition}
+The proof is split into four Lean modules under \texttt{ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2}:
+\begin{enumerate}
+  \item \texttt{Helpers.lean}: Combinatorial and regularity lemmas used across Steps~1--10:
+    \begin{itemize}
+      \item Claim~1 ((1.1), (1.2), (1.4)) and the bound $|\mathcal{C}_{\mathrm{huge}} \cup \mathcal{C}_{\mathrm{diff}}| \le 32/\beta^2$.
+      \item Linearity, graph-part invariance, and degree bounds for \texttt{regularisedHypergraph}.
+      \item Observation~7.4 (\texttt{isAbsorber\_sdiff\_of\_deg\_le}): absorber stability under bounded-degree edge deletion.
+      \item Lower-regularity stability (\texttt{isLowerRegular\_Rfinal}): deducing $\mathrm{IsLowerRegular}(\rho_1/4, \varepsilon_1^{1/3}, R_{\mathrm{final}})$ from $\mathrm{IsLowerRegularIn}(\rho_1/2, \xi, G', R_{\mathrm{abs}})$, bounded deletion degree, and fullness $|U| \ge (1 - 10\varepsilon_1)n$.
+    \end{itemize}
+  \item \texttt{Steps1To3.lean} (\texttt{chain\_steps1to3}): Constructs the six-part colour partition
+    $\mathcal{C}_{\mathrm{med}}, \mathcal{C}_{\mathrm{diff}}, \mathcal{C}_{\mathrm{huge}}, \mathcal{C}_{\mathrm{main}}, \mathcal{C}_{\mathrm{buff}}, \mathcal{C}_{\mathrm{final}}$
+    of $\mathrm{Fin}\,n$ with $|\mathcal{C}_{\mathrm{diff}}| \le 1$, $|\mathcal{C}_{\mathrm{main}}| = D = \lfloor (1-\rho_1)(n-1)\rfloor$, $|\mathcal{C}_{\mathrm{buff}}| = D' = \lfloor 10\sqrt{\gamma_1} D\rfloor$, and builds the Type~A2 reservoir $R_{\mathrm{res}} = R_{\mathrm{abs}} \cup R_{\mathrm{reg}}$ by invoking Proposition~10.3 (with $\rho = \rho_1/2$) followed by Lemma~10.4.
+  \item \texttt{Steps4To7.lean} (\texttt{chain\_steps4to7}): Executes Steps~4--7 on disjoint defect sets $S_1, S_2, S_3 \subseteq U$:
+    \begin{itemize}
+      \item \emph{Step~4}: If $\mathcal{C}_{\mathrm{diff}} = \{c_d\}$ is non-empty, applies Lemma~7.13 to its unique difficult huge edge $e_d$ (either exiting immediately with a proper $n$-colouring of $H$, or obtaining a matching $M_{\mathrm{diff}}$ covering all vertices of degree $n-1$ in $H$).
+      \item \emph{Step~5}: Applies Lemma~7.12 to absorb $\mathcal{C}_{\mathrm{med}} \cup \mathcal{C}_{\mathrm{huge}}$ into $R_{\mathrm{abs}} \setminus M_{\mathrm{diff}}$.
+      \item \emph{Step~6}: Applies Lemma~10.6 to $(H, \mathcal{F}, R_{\mathrm{res}})$ to obtain $H'_0 \le H_{\mathrm{reg}}$, deletes $M_{\mathrm{diff}} \setminus R_{\mathrm{res}}$ to form $H'_1$, applies Lemma~8.2 to $\mathcal{C}_{\mathrm{main}}$, and strips dummy singletons while tracking singleton multiplicity $\le n - 3 - d_H(w)$ at every vertex $w$.
+      \item \emph{Step~7}: Covers all remaining small edges $H_{\mathrm{rem}}$ using $\mathcal{C}_{\mathrm{buff}}$ via Lemma~8.3.
+    \end{itemize}
+    Assembles pairwise edge-disjoint matchings $M_{\mathrm{prev}}$ on $\mathcal{C}_{\mathrm{prev}}$ and the residual graph $R_{\mathrm{final}} = R_{\mathrm{res}} \setminus \bigcup_{c \in \mathcal{C}_{\mathrm{prev}}} M_{\mathrm{prev}}(c)$ with $\Delta(R_{\mathrm{res}} \setminus R_{\mathrm{final}}) \le 15\sqrt{\gamma_1}n$.
+  \item \texttt{Steps8To10.lean} (\texttt{chain\_steps8to10}):
+    \begin{itemize}
+      \item \emph{Step~8 (F2)}: Verifies $\mathrm{IsLowerRegular}(\rho_1/4, \varepsilon_1^{1/3}, R_{\mathrm{final}})$ via \texttt{isLowerRegular\_Rfinal} and $\Delta - d_{R_{\mathrm{final}}}(v) \le 22\varepsilon_1 n$ for all $v \in V$ (where $\Delta = |\mathcal{C}_{\mathrm{final}}|$).
+      \item \emph{Step~9}: Uses the degree identity $d_{R_{\mathrm{final}}}(w) + (n - d_H(w)) = \Delta + |\{c \in \mathcal{C}_{\mathrm{prev}} : w \notin V(M_{\mathrm{prev}}(c))\}|$ together with the regularising-reservoir upper bound outside $U$ to show $d_{R_{\mathrm{final}}}(v) \le \Delta$ for all $v \in V$, and injects $\{v : d_{R_{\mathrm{final}}}(v) = \Delta\}$ into $\mathcal{C}_{\mathrm{prev}} \setminus \mathcal{C}_{\mathrm{diff}}$, yielding $\Delta \le |\{v : d_{R_{\mathrm{final}}}(v) < \Delta\}|$.
+      \item \emph{Step~10}: Applies Corollary~9.6 to colour $R_{\mathrm{final}}$ with $\Delta$ colours and glues this colouring with $M_{\mathrm{prev}}$ on $\mathcal{C}_{\mathrm{prev}}$ to produce a proper $n$-edge-colouring of $H$.
+    \end{itemize}
+  \item \texttt{Main.lean} (\texttt{sec11\_a2}): Composes the three \texttt{Chain} implications via \texttt{chain\_mp}.
+\end{enumerate}

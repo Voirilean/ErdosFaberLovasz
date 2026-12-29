@@ -11,6 +11,11 @@ import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Step10
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Steps13
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Steps49
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2.Helpers
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2.Steps1To3
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2.Steps4To7
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA2.Steps8To10
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeB.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeB.Prelims
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeB.Steps
