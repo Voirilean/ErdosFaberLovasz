@@ -85,6 +85,7 @@ import ErdosFaberLovasz.Specs.Kahn46VuAux
 import ErdosFaberLovasz.Specs.Kahn46VuColoringAux
 import ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux
 import ErdosFaberLovasz.Specs.Kahn46VuTestsAux
+import ErdosFaberLovasz.Specs.Lem51Aux
 import ErdosFaberLovasz.Specs.LovaszGFFactor
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.Molloy64Tools
