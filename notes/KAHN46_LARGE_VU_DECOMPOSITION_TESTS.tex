@@ -1,0 +1,21 @@
+\section{Reduction of \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_TESTS}}
+
+We decompose \texttt{TestsAndOmissionsTheorem} into two independent sub-theorems in
+\texttt{ErdosFaberLovasz.Specs.Kahn46VuTestsAux}:
+
+\begin{enumerate}
+  \item \textbf{Row Estimates and Co-occurrence Size (\texttt{CooccurrenceSizeTheorem})}:
+  For any two distinct vertices $x \neq x'$ and any set $F$ of piece indices where both $x$ and $x'$
+  are good and lie in the same partition part, the union $\bigcup_{i \in F} \mathrm{highUnion}(d, i, \mathrm{part}(d, i, x))$
+  has cardinality at most $s$. This uses the refinement/eligibility overlap bound $r^2 \omega \le 1$,
+  the regularity row-error bound $8 r \sqrt{\rho} \le \delta$ with $\delta \le 1/4$, and
+  $\mathrm{maxCodegree}(G) + 8 \delta D \le s$.
+
+  \item \textbf{Label Packing and Omission Construction (\texttt{TestsAndOmissionsFromOverlapTheorem})}:
+  Assuming \texttt{CooccurrenceSizeProp} $d\ s$ together with $0 < h$, $0 < D$, $1 \le s$,
+  $\Delta(G) \le D$, and the column budget, constructs the test family $U$ and omission selectors $S$
+  satisfying all four conclusions of \texttt{TestsAndOmissionsTheorem}.
+\end{enumerate}
+
+The parent theorem follows immediately by applying \texttt{cooccurrence\_size} to obtain
+\texttt{CooccurrenceSizeProp} $d\ s$ and passing it to \texttt{tests\_and\_omissions\_from\_overlap}.
