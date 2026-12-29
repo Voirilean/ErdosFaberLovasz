@@ -136,6 +136,7 @@ import ErdosFaberLovasz.Specs.Thm39DirAux
 import ErdosFaberLovasz.Specs.Thm39DirCoverAux
 import ErdosFaberLovasz.Specs.Thm39DirCoverThm62Aux
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
+import ErdosFaberLovasz.Specs.Thm39MergeT46FacAux
 import ErdosFaberLovasz.Specs.Thm39OrientAux
 import ErdosFaberLovasz.Specs.Thm39Orientation
 import ErdosFaberLovasz.Specs.Thm61Fixed
