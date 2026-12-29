@@ -1,0 +1,9 @@
+\section{Sections 5.9--5.10 of Osthus--Staden: Reserved Digraphs, $\kappa$-Regular Slices, and \texttt{ReadyCert}}
+
+Given a valid parameter tuple \texttt{P : S5Params} and a balanced certificate \texttt{bal : BalCert V D r $\eta$ P $m_{\min}$} (for $m_{\min} \ge m_0(P)$), we construct \texttt{ReadyCert D r $\eta$} as follows:
+\begin{enumerate}
+  \item For each slice $i \in \{1,\dots,r_p\}$ and cluster index $j$, apply Lemma~3.7(ii) to the $(\varepsilon_{\mathrm{bal}}, \beta_1)$-superregular pair $(G_i \setminus R_i)[V_j, V_{\sigma(j)}]$ with densities $(d_{H_3}, \beta_2)$ to obtain edge-disjoint $(\varepsilon_{\mathrm{bal}}^{1/12}, d_{H_3})$- and $(\varepsilon_{\mathrm{bal}}^{1/12}, \beta_2)$-superregular subdigraphs $H_{3,i,j}$ and $G'_{i,j}$.
+  \item Set $H_{3,i} = \bigcup_j H_{3,i,j}$. Since clusters are pairwise disjoint, $H_{3,i}[V_j, V_{\sigma(j)}] = H_{3,i,j}$, and Proposition~3.6(ii) with $d' = \beta_1/p$ yields \texttt{StableSuperregular} with parameters $(\varepsilon_S = 2\sqrt{\beta_1/p}, d_{H_3})$ under deleting at most $\beta_1 m / p$ arcs per vertex (Claim~5.7).
+  \item Using the balancing identity $(\mathrm{B}2'')$ (\texttt{hBal}) and the red-degree upper bound, apply Lemma~4.2 to each $G'_{i,j}$ with prescribed complements $\kappa - d_{R_i}^+(a)$ and $\kappa - d_{R_i}^-(b)$ to obtain $H_{i,j} \subseteq G'_{i,j}$.
+  \item Set $G_i^* = R_i \cup \bigcup_j H_{i,j}$. For $m \ge m_0$, red degrees of non-exceptional vertices are at most $\kappa$, so $G_i^*$ is loopless and $\kappa$-regular, disjoint from all $H_{3,i'}$ and $G_{i'}^*$ ($i' \ne i$), and decomposes into $\kappa$ edge-disjoint 1-factors by Proposition~4.3.
+\end{enumerate}
