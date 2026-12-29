@@ -1,0 +1,19 @@
+\section*{Superregular Cyclic Blow-Up Setup (Reduction)}
+
+We decompose \texttt{BlowupSetupStatement} (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP})
+into three independent sub-cards:
+\begin{enumerate}
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_REG} (\texttt{ReducedRegPartStatement}):
+    diregularity partition into equal clusters together with a reduced robust $(\nu/2, 2\tau)$-outexpander $R$
+    of minimum semidegree $\ge (\alpha/2)L$ whose arcs correspond to $(\varepsilon, \ge d_{\mathrm{reg}})$-regular pairs.
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_HAM} (\texttt{ReducedHamCycleStatement}):
+    existence of a spanning directed Hamilton cycle $f : \mathrm{Fin}\,L \simeq \mathrm{Fin}\,L$ in any sufficiently large
+    robust outexpander of linear minimum semidegree.
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_SREG} (\texttt{CyclicSuperregStatement}):
+    superregularizing the cyclic pairs along $i \to i+1$ by moving at most $\lfloor (\varepsilon_{\mathrm{eff}}/2) m' \rfloor$
+    vertices per cluster into $V_0$.
+\end{enumerate}
+Setting $d = d_{\mathrm{reg}} / 2$ and $\varepsilon_{\mathrm{eff}} = \min(\varepsilon, d / 4)$, we invoke
+\texttt{ReducedRegPartStatement} with $(\varepsilon_{\mathrm{eff}} / 4, \max(L_0, L_{\mathrm{ham}}))$,
+re-index $(V_c', R)$ along the Hamilton cycle $f$, apply \texttt{CyclicSuperregStatement}, and lift
+$\varepsilon_{\mathrm{eff}} \le \varepsilon$ by monotonicity of \texttt{IsSuperregularBlowupSetup}.
