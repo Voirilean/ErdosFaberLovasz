@@ -1,0 +1,28 @@
+\section{Section 8.2: Random $K$-Part Degree-Preserving Hypergraph Partition (\texttt{EXT11\_S8\_L82\_PART})}
+
+This note summarizes the formalization of \texttt{HypergraphPartitionStatement} in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec8/Lemma82/Partition.lean}, corresponding to the
+random edge-partitioning step at the start of the proof of Lemma~8.2 in
+Kang--Kelly--K\"uhn--Methuku--Osthus (2023), pp.~29--30.
+
+\subsection{Construction and Counting Argument}
+For $K = 1$ the trivial constant partition suffices. For $K \ge 2$, we represent the
+multi-hypergraph $H'$ by its underlying list $L = H'.\mathrm{toList}$ of length $M$ and
+consider the uniform probability space $\Omega = [M] \to [K]$ of all $K^M$ assignments of
+edge occurrences to the $K$ parts.
+\begin{enumerate}
+  \item For each $\omega \in \Omega$, the parts $\mathrm{partOf}(L,\omega,j)$ sum to $H'$
+        and for each vertex $w$ the degree $d_{\mathrm{partOf}(L,\omega,j)}(w)$ equals the
+        number of indices in $I_w = \{i \in [M] : w \in L_i\}$ mapped to $j$.
+  \item Exact combinatorial counting via \texttt{Fintype.card\_piFinset} shows that the
+        number of assignments $\omega \in \Omega$ with $|I_w \cap \omega^{-1}(j)| = k$ equals
+        $K^M \cdot \mathrm{binomWeight}(1/K, |I_w|, k)$.
+  \item By the triangle inequality and the two-sided binomial tail bound
+        \texttt{Prop103.Prob.binom\_two\_sided}, each bad event
+        $\{|d_{\mathrm{partOf}(L,\omega,j)}(w) - D/K| > 2\beta(D/K)\}$ has weight at most
+        $2\exp(-c n^{2/3})$ where $c = \beta^2 / (4(1+2\beta)K) > 0$.
+  \item Using the elementary cubic lower bound $x^3/27 \le e^x$ ($x \ge 0$), a union bound
+        over all $Kn$ pairs $(j,w)$ yields total bad probability $< 1$ for
+        $n \ge \max(1, \lceil 54 K / c^3 \rceil + 1)$, guaranteeing the existence of a valid
+        partition.
+\end{enumerate}
