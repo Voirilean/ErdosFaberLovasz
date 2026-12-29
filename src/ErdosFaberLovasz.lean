@@ -43,6 +43,7 @@ import ErdosFaberLovasz.Impl.Thm61.Kahn46Greedy
 import ErdosFaberLovasz.Impl.Thm61.Kahn46LineGraph
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAmbient
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAssemble
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuColoring
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecompAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecomposition
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuFinish

@@ -1,0 +1,24 @@
+\section{Proposition 3.2: colouring from a signed decomposition}
+
+The proof is the revised iterative list-colouring argument of
+Bradshaw--Methuku, \emph{A proof of Vu's conjecture}, specifically Proposition
+3.2 and its use of Lemma 5.1.  The implementation follows the public Lean
+formalization \texttt{methuku-git-hub/vu-list-coloring}, commit
+\texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}, declarations
+\texttt{Vu.Revised.coloring\_of\_round} and
+\texttt{Vu.Revised.finish\_state}.
+
+The parent assembly is split into three independent obligations:
+\begin{enumerate}
+\item \texttt{KAHN46\_LARGE\_VU\_COLORING\_ROUND}: the uniform finite-family
+of iterative rounds, with the original tolerance, degree bounds, exponential
+clock, and cap recurrence (\texttt{ColoringRoundTheorem}).
+\item \texttt{KAHN46\_LARGE\_VU\_COLORING\_FINISH}: extension of a state
+satisfying $\tau/a\le 1/8$ by independent colour choices and the symmetric
+Lov\'asz local lemma.
+\item \texttt{KAHN46\_LARGE\_VU\_COLORING\_ASSEMBLE}: choose the stopping
+round, start with unit list weights, iterate the rounds, and carry the finite
+palette $\bigcup_v L(v)$ back to the original, possibly infinite, colour type.
+\end{enumerate}
+No quantifier, palette finiteness assumption, or parameter bound is changed.
+The parent file is only the typed composition of these three results.
