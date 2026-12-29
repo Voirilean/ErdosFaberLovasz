@@ -1,0 +1,17 @@
+\section*{Lemma 3.9 of Osthus--Staden: Bounded-Degree Subgraph of a Regular Pair}
+
+Given $0 < \varepsilon$, $100\varepsilon \le d_0 \le d_1 \le 1$, set $m_0 = \max(3, \lceil 4/d_0 \rceil)$ and $k = \lfloor d_0 m \rfloor$ for $m \ge m_0$, so $\frac{3}{4} d_0 m \le k \le d_0 m$.
+Let $H \subseteq D$ be a maximum-cardinality subgraph satisfying $d^+(H, v) \le k$ and $d^-(H, v) \le k$ for every vertex $v \in V$.
+
+If $|H| < d_0 m^2 / 8$, then the saturated sets $S_A = \{a \in A : d^+(H, a) = k\}$ and $S_B = \{b \in B : d^-(H, b) = k\}$ each satisfy
+\[
+  k \cdot |S_A| \le |H| < \frac{d_0 m^2}{8} \implies |S_A| < \frac{m}{6},
+\]
+and similarly $|S_B| < m / 6$.
+Setting $X = A \setminus S_A$ and $Y = B \setminus S_B$, we have $|X|, |Y| > \frac{5}{6}m \ge \varepsilon m$.
+By maximality of $H$, every arc of $D$ from $X$ to $Y$ already belongs to $H$, so $e_D(X, Y) \le |H| < d_0 m^2 / 8$.
+On the other hand, $(\varepsilon, d_1)$-regularity of $(A, B)_D$ yields $d_D(X, Y) \ge d_1 - 2\varepsilon \ge \frac{1}{2} d_0$, hence
+\[
+  e_D(X, Y) \ge \frac{1}{2} d_0 \cdot \left(\frac{5}{6}m\right)^2 = \frac{25}{72} d_0 m^2 > \frac{1}{8} d_0 m^2,
+\]
+a contradiction. Thus $|H| = e_H(A, B) \ge d_0 m^2 / 8$.
