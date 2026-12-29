@@ -25,6 +25,17 @@ import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma713
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma77
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma78
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Conc
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Iter
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepAct
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepActConc
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepConf1
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepConf2
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepConf3A
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepConf3B
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepMain
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.StepModel
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Partition
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Reduction
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83.Main

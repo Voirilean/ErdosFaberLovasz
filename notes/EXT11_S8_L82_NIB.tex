@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+
+\title{Formalization Notes: Section 8.1, Lemma 8.1 (Nibble Lemma, \texttt{EXT11\_S8\_L82\_NIB})}
+\author{Erd\H{o}s--Faber--Lov\'asz Formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+This module formalizes Lemma~8.1 (\texttt{NibbleLemmaStatement} in \texttt{ErdosFaberLovasz.Specs.Sec8Aux}) via an iterative R\"odl Nibble over $T$ rounds with per-round nibble size $\eta = 1 - \gamma^{1/T}$ so that $(1 - \eta)^T = \gamma$ holds exactly.
+
+\section{Architecture}
+The proof is decomposed into ten Lean~4 modules under \texttt{ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble}:
+\begin{enumerate}
+  \item \texttt{Conc.lean}: Self-contained finite product-Bernoulli space on $\mathrm{Fin}\,N \to \mathrm{Bool}$, proving exact cylinder probabilities, two-stage conditioning (\texttt{prodProb\_cond\_le}), Bernoulli/Martingale-difference McDiarmid upper and lower tail bounds (\texttt{prodProb\_upper\_tail}, \texttt{prodProb\_lower\_tail}, \texttt{prodProb\_two\_sided}, \texttt{prodProb\_card\_upper\_tail}), and the finite union bound (\texttt{exists\_good\_of\_sum\_prodProb\_lt\_one}).
+  \item \texttt{Iter.lean}: Defines the indexed multi-hypergraph nibble state (\texttt{NibbleState}), quantitative invariants (\texttt{NibbleInv}), and the single-step interface (\texttt{NibbleStepStatement}), and proves the deterministic multi-round reduction \texttt{nibble\_from\_step : NibbleStepStatement -> NibbleLemmaStatement}.
+  \item \texttt{StepModel.lean}: Defines the coordinate space \texttt{Coord V m D} (activation, thinning, dummy vertex cover, and phantom edge deletion coins), the deterministic next-state map \texttt{nextState}, and elementary analytic bounds for the deficit probabilities $q = 1 - (1-\eta)/(1-p)^d$.
+  \item \texttt{StepAct.lean}: Defines the shared step context \texttt{StepCtx}, the probability vector \texttt{pVec}, and the activation-only survival sets $U_{\mathrm{act}}, H_{\mathrm{act}}, L_{\mathrm{act}}, \mathrm{availSetActNoV}$, proving exact per-round survival probabilities and expectation bounds.
+  \item \texttt{StepActConc.lean}: Proves exponential concentration bounds for all six conflict-free quantities (dummy additions, phantom additions, pseudorandomness $|S \setminus U_{\mathrm{act}}|$, remaining degree in $H_{\mathrm{act}}$, list size $|L_{\mathrm{act}}(a)|$, and available degree $|\mathrm{availSetActNoV}(v,i)|$).
+  \item \texttt{StepConf1.lean}: Proves conflict tail bounds (C1) on $|U_{\mathrm{act}}(i) \setminus U_{\mathrm{next}}(i)|$ and (C2) on $|(H_{\mathrm{next}} \setminus H_{\mathrm{act}})(w)|$.
+  \item \texttt{StepConf2.lean}: Proves the two-stage conflict tail bound (C3) on $|L_{\mathrm{next}}(a) \setminus L_{\mathrm{act}}(a)|$.
+  \item \texttt{StepConf3A.lean} \& \texttt{StepConf3B.lean}: Prove the two-stage conflict tail bound (C4) on $|\mathrm{availSetNextNoV}(v,i) \setminus \mathrm{availSetActNoV}(v,i)|$.
+  \item \texttt{StepMain.lean} \& \texttt{Main.lean}: Assemble all ten tail bounds via a finite union bound over $n \ge n_0(r,\eta,c_{\mathrm{deg}})$ to establish \texttt{nibble\_step}, and export \texttt{nibble\_lemma := nibble\_from\_step nibble\_step}.
+\end{enumerate}
+
+\section{Key Formalization Techniques}
+\begin{itemize}
+  \item \textbf{Indexed edges}: Non-empty edges of $H'$ are indexed by $E : \mathrm{Fin}\,m \to \mathrm{Finset}\,V$ to handle singleton multiplicities without multiset-subtraction ambiguity.
+  \item \textbf{Exact $(1-\eta)$ survival via dummy and phantom coins}: Independent dummy vertex-cover coins $p_{\mathrm{dum}}(v,i)$ and phantom edge-deletion coins $p_{\mathrm{ph}}(a)$ equalize survival probabilities to $(1-\eta)$ per round, preventing exponential $\gamma^{-r}$ error amplification so $\beta_0$ depends only on $(\gamma, \kappa)$.
+  \item \textbf{Two-stage conditioning for conflict tails}: In (C3) and (C4), conditioning on the local activation coordinates separates dependent conflict events into conditionally independent McDiarmid/Chernoff bounds.
+\end{itemize}
+
+\end{document}
