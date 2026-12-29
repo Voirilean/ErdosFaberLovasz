@@ -38,6 +38,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L32.Mai
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L34.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Lemma92.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
+import ErdosFaberLovasz.Impl.Thm61
 import ErdosFaberLovasz.Impl.Thm61.Asm61
 import ErdosFaberLovasz.Impl.Thm61.Cor65
 import ErdosFaberLovasz.Impl.Thm61.Cor65Assembly

@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Notes for card THM61: Theorem 6.1 of Kang--Kelly--K\"uhn--Methuku--Osthus}
+\author{Voirilean formalization}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The card proves
+\[
+  \texttt{ErdosFaberLovasz.Specs.PaperFramework.Chain
+    ErdosFaberLovasz.Specs.PaperFramework.P61},
+\]
+which is Theorem 6.1 of D.~Y. Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, Ann.~of Math.~198 (2023),
+537--618 (arXiv:2101.04698v3), printed p.~13 and proved on pp.~18--21.
+
+Under the parameter hierarchy (2.1),
+$0 < 1/n_0 \ll 1/r_0 \ll \xi \ll 1/r_1 \ll \beta \ll \kappa \ll \gamma_1 \ll \varepsilon_1
+\ll \rho_1 \ll \sigma \ll \delta \ll \gamma_2 \ll \rho_2 \ll \varepsilon_2 \ll 1$,
+every $n$-vertex linear hypergraph $H$ ($n \ge n_0$) whose edges all have size $> r_1$
+admits a proper edge-colouring with $n$ colours satisfying either (6.1:a) (Type A)
+or (6.1:b) (Type B):
+\begin{itemize}
+\item Type A: at most $(1-\sigma)n$ colours are used; every colour class on a huge edge
+  ($|e| \ge \beta n/4$) is a single edge; the medium edges use a set $C_{\mathrm{med}}$ of
+  at most $\gamma_1 n$ colours, each covering at most $\gamma_1 n$ vertices; every other
+  colour class not assigned to a huge edge covers at most $\beta n$ vertices.
+\item Type B: there is a set of FPP-extremal edges ($|e| = (1 \pm \delta)\sqrt n$) of
+  volume at least $1-\delta$; huge-edge colour classes cover at most $\delta n$ vertices;
+  the medium edges use $C_{\mathrm{med}}$ of size at most $\gamma_2 n$ with classes
+  covering at most $\gamma_1 n$ vertices; every other colour class not assigned to a huge
+  edge covers at most $\beta n$ vertices.
+\end{itemize}
+
+\section*{Why a re-split was necessary}
+
+The statements \texttt{Lemma51Statement} and \texttt{Prop68Statement} recorded in
+\texttt{ErdosFaberLovasz.Specs.Thm61Tools} are \emph{false}, and both were machine-refuted
+inside Lean~4 (kernel refutation \texttt{Target $\to$ False}):
+\begin{itemize}
+\item \texttt{Lemma51Statement} quantifies over \emph{every} $0 < \delta < 1$, whereas
+  Lemma 5.1 of the paper is stated for $0 < 1/n_0 \ll \delta \ll 1$, i.e.\ for all
+  sufficiently small $\delta$.  For $\delta = 3/4$ and a prime $p \ge \max(12,n_0)$, split
+  each of the $p^2$ affine lines $y = ax+b$ of $(\mathbb{Z}/p)^2$ into the three segments of
+  $x$-coordinates $[k\lfloor p/3\rfloor, (k+1)\lfloor p/3\rfloor)$, $k \in \{0,1,2\}$.  This
+  gives a linear hypergraph on $n = p^2$ vertices with $3n$ edges, each of size
+  $\lfloor p/3\rfloor \ge p/4 = (1-3/4)\sqrt{n}$, and two segments meet in at most one
+  point.  A colouring with $n$ colours in which each colour is used at most twice assigns at
+  most $2n$ edges, so no such colouring exists.
+\item \texttt{Prop68Statement} quantifies over every finite vertex type $V$, the empty one
+  included, whereas the proof of Proposition 6.8 divides by $n = |V|$ (it compares
+  volumes of matchings).  For $V = \emptyset$, $H = \emptyset$, $\alpha = 1$, $r = 1$,
+  $t = 1$ and $M_0 = \emptyset$ all hypotheses of part (i) hold vacuously while the
+  conclusion asserts $(1:\mathbb{R}) \le 0/1 = 0$.
+\end{itemize}
+Consequently the three earlier assembly cards (\texttt{PROP69}, \texttt{PROP610},
+\texttt{ASM61}) only prove implications whose hypotheses are contradictory, and no proof of
+\texttt{Chain P61} can be assembled from them.  The present split replaces the two false
+statements by the corrected statements of
+\texttt{ErdosFaberLovasz.Specs.Thm61Fixed} --- which add exactly the hypotheses that the
+paper imposes and nothing more --- and re-derives the three dependents.
+
+\section*{The corrected statements}
+
+\begin{itemize}
+\item \texttt{Lemma51Fixed}: there is $\delta_0 > 0$ such that for all $0 < \delta \le
+  \delta_0$ there is $n_0$ such that every $n$-vertex ($n \ge n_0$) linear hypergraph with
+  all edges of size at least $(1-\delta)\sqrt{n}$ has a proper edge-colouring with $n$
+  colours in which every colour is used at most twice.  This is exactly Lemma 5.1 with
+  $\delta \ll 1$ made explicit; the quantifier $\exists \delta_0$ is what the assembly
+  needs, since the hierarchy (2.1) lets us choose $\delta_0$ after $\gamma_2$ is fixed.
+\item \texttt{Prop68Fixed}: Proposition 6.8 with the additional hypothesis
+  $0 < \mathrm{card}(V)$, i.e.\ $n \ge 1$.
+  Part (i) is then genuine: if $M_1,\dots,M_t$ are pairwise edge-disjoint matchings each
+  covering at least $\alpha n$ vertices, then $|M_i| \ge \alpha n/(r+1)$, and by linearity
+  the pairs of vertices contributed by distinct edges are distinct, so
+  $|H| \binom{r+1}{2} \le \binom{n}{2}$, i.e.\ $|H| \le n^2/(r(r+1))$; hence
+  $t\,\alpha n/(r+1) \le n^2/(r(r+1))$, that is $t \le n/(\alpha r)$.
+\item \texttt{Prop69Fixed} is $\texttt{Prop68Fixed} \to \texttt{Prop69Statement}$ and
+  \texttt{Prop610Fixed} is $\texttt{KahnThm46} \to \texttt{Prop68Fixed} \to
+  \texttt{Prop610Statement}$: Proposition 6.9 and Proposition 6.10 are unchanged (their
+  statements were always true), only their hypotheses are corrected.
+\item \texttt{Asm61Fixed} is
+  $\texttt{Lemma51Fixed} \to \texttt{Lemma62Statement} \to \texttt{Cor65Statement} \to
+  \texttt{Prop68Fixed} \to \texttt{Prop69Statement} \to \texttt{Prop610Statement} \to
+  \texttt{Chain P61}$.
+\end{itemize}
+
+\section*{Proof outline (Sections 4--6 of the paper)}
+
+\begin{enumerate}
+\item \textbf{Theorem 4.6 (Kahn)}, Section 4.3, p.~9 (\texttt{KahnThm46}); card
+  \texttt{KAHN46}, completed.
+\item \textbf{Theorem 6.4 (Molloy--Reed)}, Section 6.2, p.~16 (\texttt{MolloyReedThm64});
+  card \texttt{MOLLOY64}, completed.
+\item \textbf{Lemma 5.1}, Section 5, pp.~10--13 (\texttt{Lemma51Fixed}); card
+  \texttt{LEM51F}.  Its proof uses Observation 5.2, Propositions 5.3, 5.4 and 5.5, the
+  projective-plane parameter $k$ with $k^2-k+2 \le n \le k^2+k+1$, and a maximal matching
+  in the complement of the line graph.
+\item \textbf{Proposition 6.3}, Section 6.1, pp.~14--15 (\texttt{Prop63Statement}); card
+  \texttt{PROP63}, completed.
+\item \textbf{Lemma 6.2 (Reordering lemma)}, Section 6.1, pp.~14--16
+  (\texttt{Lemma62Statement}); card \texttt{LEM62}, completed.
+\item \textbf{Corollary 6.5}, Section 6.2, p.~16 (\texttt{Cor65Statement}); card
+  \texttt{COR65}, completed.
+\item \textbf{Proposition 6.8}, Section 6.3, p.~17 (\texttt{Prop68Fixed}); card
+  \texttt{PROP68F}.
+\item \textbf{Proposition 6.9}, Section 6.3, p.~17 (\texttt{Prop69Fixed}); card
+  \texttt{PROP69F}.
+\item \textbf{Proposition 6.10}, Section 6.3, p.~18 (\texttt{Prop610Fixed}); card
+  \texttt{PROP610F}.
+\item \textbf{Assembly}, Section 6.3, pp.~18--21 (\texttt{Asm61Fixed}); card
+  \texttt{ASM61F}.
+\end{enumerate}
+
+\section*{Assembly of Theorem 6.1 (\texttt{ASM61F})}
+
+The proof on pp.~18--21 proceeds as follows.  Let
+$H_{\mathrm{med}} = \{e : r_1 < |e| \le r_0\}$,
+$H_{\mathrm{large}} = \{e : |e| > r_0\}$,
+$H_{\mathrm{huge}} = \{e : |e| \ge \beta n/4\}$ and $H' = H \setminus H_{\mathrm{huge}}$.
+Proposition 6.10 colours $H_{\mathrm{med}}$ with a $\gamma_1$-bounded colouring
+$\varphi_{\mathrm{med}}$ using a set $C_{\mathrm{med}}$ of at most $\gamma_1 n$ colours.
+Three applications of the Reordering Lemma 6.2 (with $\tau = 1-\gamma_2/3$, $K=\gamma_2^{-2}$;
+with $\tau = 3\sigma$, $K=1$; and with $\tau = 1-1/2000$, $K=2000^2$) produce an ordering
+$\preceq$ of $H$ that partitions the edges into $H_2^{\mathrm{left}}, H_2^{\mathrm{good}},
+H_1^{\mathrm{good}}$, with $H_2^{\mathrm{left}} = H_3 \cup W_2$, and gives the in-degree
+bounds (b), (c), (d) on p.~19.
+
+\begin{itemize}
+\item \emph{Case 1}: the second ordering satisfies (6.2:a).  Then
+  $d^{\preceq}(e) \le (1-2\sigma)n$ for every $e \in H$.  Proposition 6.9 applied to
+  $H_{\mathrm{large}}$ with $r_0, \sigma/2, \beta/5$ produces a $\beta/5$-bounded colouring
+  using at most $(1-3\sigma/2)n$ colours; combining it with $\varphi_{\mathrm{med}}$ gives
+  (6.1:a).
+\item \emph{Case 2.1}: $r_3 < (1-\delta)\sqrt n$ (where $r_3 = |e_2^*|$).  With
+  $\zeta = 1 - r_3/\sqrt n > \delta$, Corollary 6.5 and Proposition 6.8(ii) colour
+  $W_2 \setminus H_{\mathrm{med}}$ with at most $(1-\zeta/1000)n$ colours, and
+  Corollary 6.5/Proposition 6.9 colour $H_3 \setminus H_{\mathrm{med}}$ with at most
+  $(\zeta/1000 - 2\sigma)n$ colours.  Proposition 6.9 then extends the colouring to
+  $(H_2^{\mathrm{good}} \cup H_1^{\mathrm{good}}) \setminus H_{\mathrm{med}}$, and
+  combining with $\varphi_{\mathrm{med}}$ gives (6.1:a).
+\item \emph{Case 2.2}: $r_3 \ge (1-\delta)\sqrt n$.  Lemma 5.1 colours
+  $H_2^{\mathrm{left}}$ with at most $n$ colours, each used at most twice; then
+  Proposition 6.9 applied twice (Claims 4 and 5) extends the colouring to
+  $H_2^{\mathrm{good}}$ and $H_1^{\mathrm{good}}$ avoiding the huge colours, using
+  $C_{\mathrm{med}}$ of size $\lfloor \gamma_2 n \rfloor$ for $H_1^{\mathrm{good}}$ (since
+  $H_{\mathrm{med}} \subseteq H_1^{\mathrm{good}}$ in this case).  The edges of $W_2$ are
+  FPP-extremal and $\mathrm{vol}_H(W_2) \ge 1-\delta^3 \ge 1-\delta$, giving (6.1:b).
+\end{itemize}
+
+Two changes are needed compared with the earlier (vacuous) assembly proof in
+\texttt{src/ErdosFaberLovasz/Impl/Thm61/Asm61.lean}, and both are local:
+\begin{itemize}
+\item \texttt{Lemma51Fixed} provides a constant $\delta_* > 0$; the existential
+  $\exists \delta_0$ of \texttt{Chain} is then satisfied by
+  $\delta_0 := \min(\delta_*, \gamma_2/100)$ (or whatever explicit function of $\gamma_2$
+  the proof uses), so that every subsequent use of Lemma 5.1 is at a $\delta \le \delta_*$.
+  All later inequalities use only $\delta \le \delta_0$, so they are unaffected.
+\item each application of Proposition 6.8 must be supplied with the proof of
+  $0 < \mathrm{card}(V)$, which is available because every hypergraph occurring in the
+  assembly lives on the vertex type $V$ with $\mathrm{card}(V) = n \ge n_0 \ge 1$.
+\end{itemize}
+The rest of the combinatorial argument is unchanged, and the existing file can be reused
+verbatim for those parts.
+
+\section*{Reduction structure of the split}
+
+The five new flat subcards are \texttt{LEM51F} (\texttt{Lemma51Fixed}),
+\texttt{PROP68F} (\texttt{Prop68Fixed}), \texttt{PROP69F} (\texttt{Prop69Fixed}),
+\texttt{PROP610F} (\texttt{Prop610Fixed}) and \texttt{ASM61F} (\texttt{Asm61Fixed}); they
+are mutually independent because each dependent statement carries its prerequisites as
+hypotheses.  Together with the completed cards \texttt{KAHN46}, \texttt{MOLLOY64},
+\texttt{PROP63}, \texttt{LEM62} and \texttt{COR65} they give, in
+\texttt{src/ErdosFaberLovasz/Impl/Thm61.lean},
+\[
+  \texttt{thm61} :=\ \texttt{asm61 lem51 (lem62 prop63) (cor65 molloy64) prop68
+    (prop69 prop68) (prop610 kahn46 prop68)} .
+\]
+In the application of Corollary 6.5 inside Case 2.1 the parameter $\zeta = 1 - r_3/\sqrt n$
+depends on $n$; since $\zeta > \delta$, one covers $(\delta,1]$ by finitely many fixed
+parameters $t_i$ with $t_{i+1} \le 2 t_i$ and applies the formal statement of Corollary 6.5
+at a fixed $t_i \le \zeta$, which is legitimate because all thresholds depending on
+$\delta$ and $\sigma$ are absorbed into the hierarchy (2.1) before $r_1, r_0, n_0$ are
+chosen.
+
+\end{document}
