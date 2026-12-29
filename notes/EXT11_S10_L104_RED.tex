@@ -1,0 +1,24 @@
+\section{Section 10.1: Lemma 10.4 Reduction from Lov\'asz's $(g,f)$-Factor Theorem (\texttt{EXT11\_S10\_L104\_RED})}
+
+\subsection{Target Statement}
+We formalise the proof of Lemma~10.4 from Kang--Kelly--K\"uhn--Methuku--Osthus
+(arXiv:2101.04698v3, Section~10.1, pp.~35--36) assuming Theorem~4.7 (Lov\'asz's $(g,f)$-factor theorem,
+\texttt{ErdosFaberLovasz.Specs.LovaszGFFactor.LovaszGFFactorStatement}), producing
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec10.Lemma104.Reduction.lemma104\_of\_lovasz}.
+
+\subsection{Proof Outline}
+Choosing explicit thresholds $\rho_0 = 1/100$, $\varepsilon_0 = \rho^2 / 200$,
+$\xi_0 = \min(\varepsilon/10, \rho/100)$, and $n_0 = \max(100, \lceil 100/\xi \rceil)$:
+\begin{enumerate}
+  \item Let $G = H^{(2)}$, $U = V_{(1-\varepsilon)+}(G)$, $U' = \{w \in V \setminus U : d_G(w) \ge (1 - 20\varepsilon/\rho)n\}$,
+  $W = U \cup U'$, and $L = V \setminus W$.
+  \item Using $(\rho,\varepsilon)$-fullness, the set $S_{\mathrm{full}} = V^{(n-1)}(G) \subseteq U$ has size at least $(\rho - 15\varepsilon)n$
+  and is complete to $L$. For each $w \in L$, we select $\lceil (\rho - 20\varepsilon)n \rceil - d_{R_{\mathrm{abs}}}(w)$
+  edges from $E_G(S_{\mathrm{full}}, \{w\}) \setminus R_{\mathrm{abs}}$ to form $R' \subseteq G \setminus R_{\mathrm{abs}}$.
+  \item On the induced subgraph $H_W = (G \setminus R_{\mathrm{abs}})[W]$, we set
+  $f(w) = \lfloor \rho d_G(w) + \xi n \rfloor - d_{R_{\mathrm{abs}}}(w) - d_{R'}(w)$ and $g(w) = f(w) - 1$.
+  Every $w \in W$ satisfies $\rho n / 4 \le f(w) \le 2\rho n$ and $d_{H_W}(w) \ge (1 - 2\rho)n$,
+  which verifies both hypotheses of Theorem~4.7 (splitting on $|S| \le (1 - 5\rho)n$ vs.\ $|S| > (1 - 5\rho)n$).
+  \item Lifting the resulting $(g,f)$-factor $F_W$ back to $R'' \subseteq (G \setminus R_{\mathrm{abs}})[W]$ and setting
+  $R_{\mathrm{reg}} = R' \cup R''$ yields a $(\rho, \xi, \varepsilon, R_{\mathrm{abs}}, \mathcal{F})$-regularising reservoir.
+\end{enumerate}
