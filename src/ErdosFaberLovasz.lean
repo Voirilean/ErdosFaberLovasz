@@ -73,6 +73,7 @@ import ErdosFaberLovasz.Impl.Thm61.Prop610
 import ErdosFaberLovasz.Impl.Thm61.Prop63
 import ErdosFaberLovasz.Impl.Thm61.Prop69
 import ErdosFaberLovasz.Impl.Thm61Fixed.Asm61
+import ErdosFaberLovasz.Impl.Thm61Fixed.Lem51
 import ErdosFaberLovasz.Impl.Thm61Fixed.Lem51Aux.Assembly
 import ErdosFaberLovasz.Impl.Thm61Fixed.Lem51Aux.Match
 import ErdosFaberLovasz.Impl.Thm61Fixed.Lem51Aux.Prop55

@@ -1,0 +1,17 @@
+\section*{Lemma 5.1 (corrected)}
+
+We decompose the proof of \texttt{Lemma51Fixed} (Kang--Kelly--K\"uhn--Methuku--Osthus,
+Section~5, pp.~10--13) into three independent sub-results declared in
+\texttt{ErdosFaberLovasz.Specs.Lem51Aux}:
+\begin{enumerate}
+  \item \texttt{LEM51F\_MATCH}: Observation~5.2 (co-line matching of size $\ge e(H)-n$),
+        Proposition~5.3 (useful-pair greedy matching), and Proposition~5.4 (partition
+        reduction via a maximum co-line matching).
+  \item \texttt{LEM51F\_P55}: Proposition~5.5 (sufficient conditions for a pair of
+        distinct intersecting edges of size $\le k$ to be useful).
+  \item \texttt{LEM51F\_ASM}: The main case analysis, volume bounds (5.5)--(5.8),
+        double counting of $V_{\mathrm{bad}}$ and $A^\ast$, and Claim~1 deriving
+        \texttt{Lemma51Fixed} from the three preceding statements.
+\end{enumerate}
+The reduction file \texttt{Lem51.lean} directly applies \texttt{lem51\_assembly} to
+\texttt{match\_bundle} and \texttt{prop55}.
