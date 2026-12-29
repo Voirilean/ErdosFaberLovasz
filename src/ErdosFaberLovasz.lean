@@ -105,6 +105,7 @@ import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Sec8Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbLargeAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbSmallAux
 import ErdosFaberLovasz.Specs.Thm39Aux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAux
