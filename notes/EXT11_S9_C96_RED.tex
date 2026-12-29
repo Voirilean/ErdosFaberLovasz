@@ -1,0 +1,40 @@
+\section*{Proof Notes for Card EXT11\_S9\_C96\_RED: Corollary 9.6 Reduction}
+
+\subsection*{Reference}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture} (arXiv:2101.04698v3),
+Section~9.2, Proposition~9.4 (9.4.2) and Corollary~9.6, pp.~33--34.
+
+\subsection*{Target Statement}
+In \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Red/Main.lean}, we prove
+\[
+  \texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Red.Main.cor96\_of\_thm95} :
+  \texttt{Theorem95Statement} \to \texttt{Corollary96Statement}.
+\]
+
+\subsection*{Proof Summary}
+Given $p \in (0, 1)$, let $c_1, c_2 \in (0, 1]$ be the constants provided by Theorem~9.5 for $p$ and $p/4$, respectively, and set $c_0 = \min(c_1, c_2/3, p/10)$. For $\varepsilon, \eta \in (0, c_0]$ and sufficiently large $n$ (with $\varepsilon n \ge 2$, $\eta n \ge 2$, and $n \ge \max(n_{0,\mathrm{even}}, n_{0,\mathrm{odd}})$):
+\begin{enumerate}
+  \item \textbf{Sub-maximal case ($\Delta(G) < \Delta$).}
+  If no vertex of $G$ has degree $\Delta$, then every vertex has degree at most $\Delta - 1$ (with $\Delta \ge 1$ since $n \ge 1$), and Vizing's theorem (\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main.vizing}) yields a proper $\Delta$-edge-colouring directly.
+
+  \item \textbf{Lower bound on $\Delta$ (\texttt{max\_deg\_lower\_bound}).}
+  Choosing $V_1 \subseteq V$ with $|V_1| = \lceil \varepsilon n \rceil \in [\varepsilon n, 2\varepsilon n]$ and $V_2 = V \setminus V_1$, lower $(p, \varepsilon)$-regularity gives
+  \[
+    (p - \varepsilon)|V_1||V_2| \le e_G(V_1, V_2) \le \sum_{v \in V_1} d_G(v) \le |V_1|\Delta,
+  \]
+  hence $\Delta \ge (p - \varepsilon)(1 - 2\varepsilon)n \ge (p - 3\varepsilon)n$.
+
+  \item \textbf{Even $n$.}
+  Let $\delta = \min_{v \in V} d_G(v)$. Since $2(\Delta - \delta) \le 2\eta n \le (p - 3\varepsilon)n \le \Delta \le |\{v \in V : d_G(v) < \Delta\}| \le \sum_{v \in V}(\Delta - d_G(v))$, Theorem~9.5 applied directly to $G$ yields a proper $\Delta$-edge-colouring.
+
+  \item \textbf{Odd $n$ (\texttt{addStarVertex} and Proposition~9.4(9.4.2)).}
+  Set $t = \lfloor \Delta - 2\eta n \rfloor \le \Delta$, choose $T \subseteq S = \{v \in V : d_G(v) < \Delta\}$ of size $t$, and form $G^*$ on $\mathrm{Option}\,V$ (of even order $n+1$) by connecting the new vertex $\mathrm{none}$ to $T$. Then:
+  \begin{itemize}
+    \item $\Delta(G^*) = \Delta$ (attained at any vertex of degree $\Delta$ in $G$, which lies outside $T$) and $\delta(G^*) = d_{G^*}(\mathrm{none}) = t$;
+    \item $\Delta - t \le 2\eta n + 1 \le 3\eta(n+1)$;
+    \item $\sum_{x \in \mathrm{Option}\,V} (\Delta - d_{G^*}(x)) \ge (\Delta - t) + |S \setminus T| \ge 2(\Delta - t)$;
+    \item by Proposition~9.4(9.4.2) with $\alpha = 1/2$ (\texttt{addStarVertex\_lowerRegular}), $G^*$ is lower $(p/4, 2\varepsilon)$-regular.
+  \end{itemize}
+  Applying Theorem~9.5 to $G^*$ with parameters $(p/4, 2\varepsilon, 3\eta)$ produces a proper $\Delta$-edge-colouring of $G^*$, whose restriction to $G$ (\texttt{coloring\_of\_addStarVertex}) is a proper $\Delta$-edge-colouring of $G$.
+\end{enumerate}
