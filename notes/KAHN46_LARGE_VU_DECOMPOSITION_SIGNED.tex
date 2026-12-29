@@ -1,0 +1,112 @@
+\section{Vu Decomposition: The Signed Cut (Coefficient Decomposition)}
+
+\subsection{Target Statement}
+
+The target
+\texttt{ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux.SignedCutTheorem}
+is the coefficient cut of the revised proof of Proposition~3.1 of
+Bradshaw--Methuku, \emph{A proof of Vu's conjecture}: from the data of
+\texttt{Classes} and a test family $U : V \to \mathcal{P}(\mathcal{P}(V))$
+satisfying coverage of the hard graph, a cardinality bound $|U(x)| \le R$, a
+size bound $|B| \le (1-b)k$, and omission sets for every small $T$, one
+constructs a \texttt{SignedDecomposition} $G, D, k, R, b, M, \eta$ whose
+coefficient function $\beta$ is the signed block cut attached to the least
+joint piece of each pair.
+
+Concretely, for every finite graph $G$ on $V$, every regular piece family with
+data $D,r,K,\omega,\rho,\delta$, all admissible parameters and a test family
+satisfying the hypotheses of the statement, including
+\[
+  \sum_{x\in X}\sum_{y\in Y} \mathrm{uncovered}(x,y) \le \lambda D^2
+  \quad (|X|,|Y|\le D)
+\]
+and
+\[
+  2r\sqrt{\frac{\rho/\delta+\rho+2\sqrt\rho}{\delta}}
+    +\frac{r^2\omega}{\delta}+\lambda \le \frac{\eta}{2},
+\]
+there is a symmetric coefficient function $\beta : V\times V\to\mathbb{R}$
+with $\beta(x,y)=-1$ on edges of $G$, $-1\le\beta(x,y)\le M$, row sum
+$\sum_y|\beta(x,y)|\le MD$, support of size at most $D^2$, and for every
+$T$ with $|T|\le D$ an omission choice $S$ supported on $U$ such that every
+small rectangle sum of the remaining coefficients is at most $\eta D^2$.
+
+This is exactly \texttt{Vu.Revised.Classes.signed\_of\_tests} of
+\texttt{Vu/RevisedSigned.lean}, together with
+\texttt{Vu/RevisedCoefficientCut.lean}, \texttt{Vu/RevisedCoefficientRows.lean},
+\texttt{Vu/RevisedErrors.lean} and \texttt{Vu/RevisedRectangles.lean} of
+\texttt{methuku-git-hub/vu-list-coloring} at commit
+\texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}.  The supporting definitions
+and lemmas are ported from \texttt{Vu/RevisedClasses.lean},
+\texttt{Vu/RevisedGood.lean}, \texttt{Vu/RevisedBlockCut.lean},
+\texttt{Vu/RevisedOverlap.lean}, \texttt{Vu/RevisedRowEstimates.lean},
+\texttt{Vu/EligiblePairs.lean}, \texttt{Vu/RegularRows.lean} and
+\texttt{Vu/PairMatrix.lean}.
+
+\subsection{Proof Outline}
+
+Implemented in
+\texttt{src/ErdosFaberLovasz/Impl/Thm61/Kahn46VuSigned.lean} as
+\texttt{ErdosFaberLovasz.Impl.Thm61.Kahn46VuSigned.signed\_of\_tests}.
+
+\begin{enumerate}
+  \item \textbf{Coefficient data.} For a class system $d$, the centered entry
+    \texttt{centeredEntry} of a pair of density $q$ is
+    $(q-\mathbf{1}_E(x,y))/(1-q)$.  The block \texttt{block} is the centered
+    entry on ordinary pairs and zero otherwise; the coefficient \texttt{beta}
+    equals $-1$ on edges of $G$ and is the sum of the first-piece blocks
+    otherwise; \texttt{extra} corrects non-ordinary first-piece pairs by
+    $-1$.  The omitted term \texttt{omittedHard} vanishes on the hard graph
+    and equals $\beta$ elsewhere; \texttt{earlierTerm} keeps only blocks
+    whose first piece is later than $i$.
+  \item \textbf{Regular and non-good rows.} Lemma~4.3 of the revised proof
+    (the bad-rows estimate) is formalized as
+    \texttt{bad\_rows\_of\_regular\_pairs}.  Applied to each class of a
+    regular partition it gives \texttt{irregular\_row\_count}, and summing
+    over the partition gives \texttt{nongood\_vertices\_bound}: at most
+    $\sqrt\rho\,|P|$ vertices of a piece are not good.
+  \item \textbf{Rectangle bounds.} For a low pair with density $q<1-\delta$,
+    \texttt{regular\_pair\_rectangle} bounds the centered sum over any
+    subrectangle by $\rho|A||B|/\delta$.  Combined with the incidence
+    multiplicity on both sides, \texttt{sum\_piece\_rectangles} yields
+    \[
+      \sum_i |s_i|
+        \le 2rD^2\sqrt{cB}
+    \]
+    when $|s_i|\le c|P_i|^2$ and
+    $|s_i|\le B|X\cap P_i||Y\cap P_i|$.
+    This is applied in \texttt{local\_terms\_cut} to
+    $S_i = \mathrm{block}_i + \mathrm{extra}_i$ with
+    $c = \rho/\delta+\rho+2\sqrt\rho$ and $B=1/\delta$; the block part is
+    bounded by \texttt{regular\_cut} and the extra part by
+    \texttt{extra\_cut}.
+  \item \textbf{Overlap and row estimates.} Every admissible entry not
+    assigned to a first piece lies in a small intersection of two pieces
+    (\texttt{earlier\_piece}), which yields the occurrence bounds
+    \texttt{earlier\_occurrences} and \texttt{row\_occurrences}.  They give
+    the two row estimates \texttt{row\_estimates}:
+    $\sum_i\sum_{B\in\mathrm{blocks}(i,x)} \mathrm{count}(x,B)\le 2D$ and
+    $\sum_i\sum_{B\in\mathrm{blocks}(i,x)} \mathrm{err}(i,x,B)\le\delta D$.
+  \item \textbf{The soft identity and the coefficient cut.}
+    \texttt{soft\_identity} decomposes $\mathrm{omittedHard}(x,y)$ into the
+    local terms, the earlier terms and $\mathrm{uncovered}(x,y)$.  The
+    earlier terms are bounded by \texttt{earlier\_cut}, and
+    \texttt{local\_terms\_cut} controls the local terms; hence
+    \texttt{coefficient\_cut} gives
+    $|\sum_{x\in X}\sum_{y\in Y}\mathrm{omittedHard}(x,y)|\le \eta D^2/2$
+    for all small rectangles.
+  \item \textbf{Row bounds for the coefficients.} The entry bound
+    \texttt{beta\_entries} gives $-1\le\beta\le 1/\delta\le M$; the
+    support bound \texttt{beta\_support} gives
+    $|\{y:\beta(x,y)\ne0\}|\le D^2$ from the degree bound $1+2r\le D$; and
+    \texttt{beta\_row} estimates the row sum
+    $\sum_y|\beta(x,y)|\le 4D\le MD$ using \texttt{row\_estimates} and the
+    density decomposition of non-edge blocks.
+  \item \textbf{Assembly.} Given the test family $U$ and the omission sets
+    for every small $T$, the combination of \texttt{coefficient\_cut} with
+    the omission bound yields the rectangle bound of the
+    \texttt{omitted} field, while \texttt{beta\_entries},
+    \texttt{beta\_symm}, \texttt{beta\_support} and \texttt{beta\_row}
+    provide the remaining fields of \texttt{SignedDecomposition}.  This
+    proves \texttt{SignedCutTheorem}.
+\end{enumerate}
