@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{Notes for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_FAC\_RED}}
+\author{Voirilean Formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Target Statement}
+We formalize \texttt{ErdosFaberLovasz.Specs.Thm39MergeT46FacAux.ReducedFactorAndShiftStatement}
+as \texttt{reduced\_factor\_and\_shift} in
+\texttt{src/ErdosFaberLovasz/Impl/Thm39MergeT46/Fac/Red/Main.lean}.
+
+Given $0 < \alpha < 1$, $0 < \nu \le \tau$ with $100\tau \le \alpha$, an integer $L \ge 2$,
+and a loopless robust $(\nu/4, 3\tau)$-outexpander $R$ on $\operatorname{Fin} L$ with minimum
+semidegree at least $(\alpha/2)L$, there exists a $1$-factor $\sigma \in \operatorname{Perm}(\operatorname{Fin} L)$
+of $R$ such that for any forbidden set $\mathrm{Bad} \subseteq \operatorname{Fin} L$ with
+$|\mathrm{Bad}| \le (\nu/8)L$ and any $a, b \notin \mathrm{Bad}$, there is a simple (\texttt{Nodup})
+$\sigma$-shifted walk $w$ from $a$ to $b$ avoiding $\mathrm{Bad}$ of length at most
+$\lceil 8/\nu \rceil + 3$, i.e., satisfying $(\sigma(u), v) \in R$ for consecutive vertices $u, v$ of $w$.
+
+\section*{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Existence of a $1$-factor via Hall's Marriage Theorem} (\texttt{exists\_one\_factor}).
+  For every $S \subseteq \operatorname{Fin} L$, we verify $|N^+_R(S)| \ge |S|$:
+  \begin{itemize}
+    \item If $S = \emptyset$, the inequality is trivial.
+    \item If $0 < |S| < 3\tau L$, pick $x \in S$; then $|N^+_R(S)| \ge d^+_R(x) \ge (\alpha/2)L \ge 50\tau L > |S|$.
+    \item If $3\tau L \le |S| \le (1 - 3\tau)L$, robust outexpansion gives
+    $|N^+_R(S)| \ge |RN^+_{\nu/4, R}(S)| \ge |S| + (\nu/4)L > |S|$.
+    \item If $|S| > (1 - 3\tau)L$, every $y \in \operatorname{Fin} L$ has
+    $d^-_R(y) \ge (\alpha/2)L > 3\tau L > |S^c|$, so $N^-_R(y) \cap S \neq \emptyset$
+    and hence $N^+_R(S) = \operatorname{Fin} L$.
+  \end{itemize}
+  Hall's Marriage Theorem yields an injection $f : \operatorname{Fin} L \to \operatorname{Fin} L$
+  with $(i, f(i)) \in R$, which is a bijection $\sigma \in \operatorname{Perm}(\operatorname{Fin} L)$.
+
+  \item \textbf{Short $\sigma$-shifted walks avoiding $\mathrm{Bad}$}.
+  Define the reachable sets $S_0 = \{a\}$ and
+  $S_{t+1} = S_t \cup \{v \notin \mathrm{Bad} \mid \exists u \in S_t,\, (\sigma(u), v) \in R\}$.
+  \begin{itemize}
+    \item At step $1$, $N^+_R(\sigma(a)) \setminus \mathrm{Bad} \subseteq S_1$, giving
+    $|S_1| \ge (\alpha/2 - \nu/8)L \ge 3\tau L$.
+    \item Whenever $t \ge 1$ and $|S_t| \le (1 - 3\tau)L$, the image $T_t = \sigma(S_t)$ satisfies
+    $|T_t| = |S_t| \in [3\tau L, (1 - 3\tau)L]$, so
+    $RN^+_{\nu/4, R}(T_t) \setminus \mathrm{Bad} \subseteq S_{t+1}$ yields
+    $|S_{t+1}| \ge |S_t| + (\nu/4)L - (\nu/8)L = |S_t| + (\nu/8)L$.
+    \item Letting $K = \lceil 8/\nu \rceil$, induction shows $|S_{K+1}| > (1 - 3\tau)L$
+    (otherwise $|S_{K+1}| \ge 3\tau L + K(\nu/8)L > L$).
+    \item Since $|\sigma(S_{K+1})| > (1 - 3\tau)L$ and $d^-_R(b) \ge (\alpha/2)L > 3\tau L$,
+    there exists $u \in S_{K+1}$ with $(\sigma(u), b) \in R$, so $b \in S_{K+2}$.
+  \end{itemize}
+  Extracting a walk of length at most $K + 3$ (\texttt{reach\_walk}) and removing repeated vertices
+  (\texttt{dedup\_walk}) produces the required \texttt{Nodup} $\sigma$-shifted walk.
+\end{enumerate}
+
+\end{document}
