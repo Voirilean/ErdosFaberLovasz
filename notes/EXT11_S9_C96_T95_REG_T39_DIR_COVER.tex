@@ -1,0 +1,9 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_COVER: Lemma 11.1 (K\"uhn--Osthus)}
+
+We reduce \texttt{CoverEdgesStatement} (Lemma~11.1 of K\"uhn--Osthus, covering all arcs induced by a small exceptional set $V_0$ of size $|V_0| \le \varepsilon n$ by at most $\varepsilon n$ edge-disjoint directed Hamilton cycles in a robust $(\nu,\tau)$-outexpander $D$ of minimum semidegree $\ge \alpha n$) to two independent sub-results:
+\begin{enumerate}
+  \item \texttt{TillsonDecompStatement} (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_COVER\_TILLSON}): for $m \ge 8$, the complete symmetric digraph $K_m$ is covered by $m$ directed Hamilton paths.
+  \item \texttt{RobustOutExpanderHamiltonCycleStatement} (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_COVER\_THM62}): Theorem~6.2 of K\"uhn--Osthus, asserting that every sufficiently large robust outexpander of linear minimum semidegree contains a directed Hamilton cycle.
+\end{enumerate}
+
+Given a family of $t \le \varepsilon n$ injective paths $q_0, \dots, q_{t-1}$ of lengths $\le \varepsilon n$ (either the $m$ Tillson Hamilton paths on $V_0$ when $|V_0| \ge 8$, or the at most $42$ individual arcs of $D[V_0]$ when $|V_0| \le 7$), we inductively construct edge-disjoint directed Hamilton cycles $C_0, \dots, C_{t-1}$ in $D$. At step $s$, we let $D_s = D \setminus \bigcup_{j<s} C_j$, partition the vertices along $q_s$ into maximal runs of arcs remaining in $D_s$, contract each run to its start vertex with out-neighborhood inherited from its end vertex, verify that the contracted digraph $D'$ on $n' \ge (1-\varepsilon)n$ vertices is a robust $(\nu-\varepsilon, \tau+2\varepsilon)$-outexpander with minimum semidegree $\ge (\alpha - 2\varepsilon) n'$, apply Theorem~6.2 to obtain a Hamilton cycle in $D'$, and expand the contracted runs back into a directed Hamilton cycle $C_s \subseteq D_s$ covering all remaining arcs of $q_s$.
