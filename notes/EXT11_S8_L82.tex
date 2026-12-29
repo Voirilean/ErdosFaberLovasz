@@ -1,0 +1,8 @@
+\section{Lemma 8.2 (Main Colouring Lemma) --- Structural Reduction}
+We decompose Lemma~8.2 of Kang--Kelly--K\"uhn--Methuku--Osthus (2023), pp.~29--31, into three flat parallel components:
+\begin{enumerate}
+  \item \texttt{EXT11\_S8\_L82\_PART}: random $K$-part degree-preserving partition of $H'$ via concentration (\texttt{HypergraphPartitionStatement}).
+  \item \texttt{EXT11\_S8\_L82\_NIB}: Lemma~8.1 (Nibble Lemma, pp.~27--29, \texttt{NibbleLemmaStatement}).
+  \item \texttt{EXT11\_S8\_L82\_RED}: the $K$-step inductive assembly alternating Lemma~8.1 with Lemmas~7.7 and~7.8 from \texttt{Sec7Bundle} (\texttt{Lemma82ReductionStatement}).
+\end{enumerate}
+The main file \texttt{Impl/Ext11/Sec8/Lemma82/Main.lean} composes these three components directly to establish \texttt{Lemma82Statement}.

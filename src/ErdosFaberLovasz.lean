@@ -25,6 +25,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma713
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma77
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma78
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Conc
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Iter
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Nibble.Main
