@@ -1,0 +1,36 @@
+\section*{EXT11\_S10\_L106: Lemma 10.6 (Regularising Lemma Adding Singleton Edges)}
+
+\subsection*{Target Declaration}
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec10.Lemma106.Main.lemma106} proving
+\texttt{ErdosFaberLovasz.Specs.Ext11Framework.Lemma106Statement}, aligned with
+Lemma 10.6 of Kang--Kelly--K\"uhn--Methuku--Osthus (arXiv:2101.04698v3, Section 10.2, pp. 36--37).
+
+\subsection*{Proof Outline}
+Take $c_0 = \frac{1}{2}$, $r_{1,0} = \max\bigl(2, \lceil \frac{4}{(1-\rho)\beta} \rceil\bigr)$,
+$\xi_0 = \min\bigl(1, \frac{(1-\rho)\beta}{4}\bigr)$, and
+$n_0 = \max\bigl(10, \lceil \frac{20}{(1-\rho)\beta} \rceil\bigr)$.
+For every vertex $w \in V$, let $H_{\mathrm{small}} = \{e \in H : |e| \le r_1\}$,
+$H_{\mathrm{large}} = \{e \in H : |e| > r_1\}$, and set
+\[
+  s(w) = \min\!\bigl(n - 3 - d_H(w),\; \lfloor (1-\rho)(n-1) \rfloor - d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w)\bigr).
+\]
+Since $R_{\mathrm{res}} \subseteq G = H^{(2)} \subseteq H_{\mathrm{small}}$ and $s(w) \le n - 3 - d_H(w)$,
+the multihypergraph $H' = (H_{\mathrm{small}} \setminus R_{\mathrm{res}}) + \sum_w s(w)\{w\}$ satisfies
+$H' \le H_{\mathrm{reg}}$ and $d_{H'}(w) = d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w) + s(w)$.
+
+By linearity of $H$, the sets $e \setminus \{w\}$ for $e \ni w$ are pairwise disjoint subsets of
+$V \setminus \{w\}$, giving $d_G(w) + 2 d_{\ge 3}(w) \le n - 1$, $d_{H_{\mathrm{small}}}(w) \le d_G(w) + d_{\ge 3}(w) + 1$,
+and $r_1 d_{H_{\mathrm{large}}}(w) \le n - 1$.
+\begin{itemize}
+  \item \emph{Upper bound on $d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w)$}:
+  In Types A1, A2, and Type B with $w \in U$, the reservoir degree satisfies
+  $d_{R_{\mathrm{res}}}(w) \ge \rho d_G(w) - \xi n$, so
+  $d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w) \le (1-\rho)(n-1) + 1 + \xi n$.
+  In Type B with $w \notin U$, $d_G(w) < (1-\varepsilon)n$ and $3\rho \le \varepsilon$ yield
+  $d_{H_{\mathrm{small}}}(w) \le (1 - \varepsilon/2)n + 1 \le (1-\rho)(n-1) + 2$.
+  \item \emph{Lower bound on $d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w) + (n - 3 - d_H(w))$}:
+  In all three reservoir types, $d_{R_{\mathrm{res}}}(w) \le \rho(n-1) + \rho + \xi n$, and
+  $d_{H_{\mathrm{small}} \setminus R_{\mathrm{res}}}(w) + (n - 3 - d_H(w)) \ge n - 3 - d_{H_{\mathrm{large}}}(w) - d_{R_{\mathrm{res}}}(w) \ge (1-\rho)(n-1) - 3 - n/r_1 - \xi n$.
+\end{itemize}
+Both bounds lie within $(1-\rho)\beta n$ of $(1-\rho)(n-1)$, so clamping $s(w)$ achieves
+$|d_{H'}(w) - (1-\rho)(n-1)| \le (1-\rho)\beta n$ for all $w \in V$.
