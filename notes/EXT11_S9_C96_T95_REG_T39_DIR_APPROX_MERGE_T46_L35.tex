@@ -1,0 +1,21 @@
+\section*{Lemma 3.5 of Osthus--Staden: Robust Outexpansion of the Reduced Digraph}
+
+We prove \texttt{Lemma35Statement}: given an $\varepsilon$-regular partition
+$(P, G')$ of a robust $(\nu, \tau)$-outexpander $G$ on $n$ vertices with
+$|V_0| \le \varepsilon n$ and $d^\pm_{G'}(v) > d^\pm_G(v) - (d + \varepsilon) n$,
+the upper reduced digraph $R' = \mathrm{reducedHighGraph}(\varepsilon, d', P, G')$
+is a robust $(\nu/4, 3\tau)$-outexpander.
+
+\subsection*{Proof Outline}
+For any cluster subset $S \subseteq \mathrm{Fin}\,L$ with
+$3\tau L \le |S| \le (1 - 3\tau)L$, let $U = \bigcup_{i \in S} V_i$ and
+$T = RN^+_{\nu/4, R'}(S)$. Since $(1-\varepsilon)n \le Lm \le n$, we have
+$\tau n \le |U| \le (1-\tau)n$, hence $|RN^+_{\nu, G}(U)| \ge |U| + \nu n$.
+Set $W = RN^+_{\nu, G}(U) \setminus (V_0 \cup \bigcup_{j \in T} V_j)$.
+Every $v \in W$ has at least $(\nu - d - \varepsilon)n$ in-neighbours in $U$
+within $G'$. For any $j \notin T$, if $|W \cap V_j| \ge \varepsilon m$, then
+$\varepsilon$-regularity bounds the arcs of $G'$ from $U$ to $W \cap V_j$ by
+$((\nu/4) + d' + \varepsilon) n |W \cap V_j|$, contradicting
+$\nu - d - \varepsilon > (\nu/4) + d' + \varepsilon$. Thus $|W \cap V_j| < \varepsilon m$
+for all $j \notin T$, yielding $|W| \le \varepsilon n$ and hence
+$|T| m \ge |S| m + (\nu - 2\varepsilon)n \ge (|S| + (\nu/4)L)m$.
