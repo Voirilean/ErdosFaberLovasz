@@ -1,0 +1,61 @@
+% Reduction note for KAHN46_LARGE_VU_DECOMPOSITION (Proposition 3.1)
+\section*{Proposition 3.1: the signed graph decomposition}
+
+\paragraph{Target.} The locked target is
+\texttt{ErdosFaberLovasz.Specs.Kahn46VuAux.Vu.Revised.GraphDecompositionTheorem},
+Proposition~3.1 of Bradshaw--Methuku, \emph{A proof of Vu's conjecture}.  It is
+literally the statement \texttt{Vu.Revised.graph\_structure} proved in
+\texttt{Vu/RevisedStructure.lean} of the public Lean~4 formalization
+\texttt{methuku-git-hub/vu-list-coloring} at commit
+\texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}, with all constants and
+parameter dependencies unchanged: for every $0<\varepsilon\le 1$ there are
+$a,b\in(0,1)$, $R\in\mathbb N$ and $C\ge 2$ such that for every $\eta>0$,
+every $D\ge D_0$ and every finite graph $G$ with maximum degree at most $D$, setting $k=\lfloor \max\mathrm{codeg}(G)+\varepsilon D\rfloor$,
+one has $aD\le k\le 2D$ and $G$ admits a signed decomposition
+\texttt{SignedDecomposition G D k R b C eta}.
+
+\paragraph{Reduction.}  The proof of \texttt{graph\_structure} in the reference
+development is split into the following six flat subcards (all stated in the
+shared spec file \texttt{ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux}):
+
+\begin{enumerate}
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_REG}:
+  \texttt{RegularRefinementTheorem}, the energy-increment regular refinement
+  lemma \texttt{Vu.Revised.regular\_refinement} (= \texttt{energy\_regular\_refinement},
+  \texttt{Vu/EnergyIncrement.lean} with \texttt{Vu/WitnessRefinement.lean}).
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_AMBIENT}:
+  \texttt{RegularRefinementTheorem $\to$ AmbientRegularPartitionsTheorem},
+  the passage from regular refinement to ambient partitions of the pieces
+  (\texttt{Vu/RevisedPartitions.lean}, \texttt{Vu/AmbientClasses.lean},
+  \texttt{Vu/PiecePartition.lean}).
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_PIECES}:
+  \texttt{DensePiecesTheorem}, the extraction of the dense piece family
+  (\texttt{Vu/RevisedPieces.lean} with \texttt{Vu/DensePieces.lean} and
+  \texttt{Vu/PieceFamily.lean}, Lemma~4.1 of the revision).
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_TESTS}:
+  \texttt{TestsAndOmissionsTheorem}, the test families and omission property
+  for the hard graph (\texttt{Classes.tests\_and\_omissions},
+  \texttt{Vu/RevisedTests.lean} with \texttt{Vu/RevisedLabels.lean},
+  \texttt{Vu/RevisedPacking.lean}, \texttt{Vu/RevisedOverlap.lean},
+  \texttt{Vu/RevisedOmission.lean} and \texttt{Vu/RevisedRowEstimates.lean}).
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_SIGNED}:
+  \texttt{SignedCutTheorem}, the coefficient cut producing the signed
+  decomposition (\texttt{Classes.signed\_of\_tests},
+  \texttt{Vu/RevisedSigned.lean} with \texttt{Vu/RevisedCoefficientCut.lean},
+  \texttt{Vu/RevisedCoefficientRows.lean}, \texttt{Vu/RevisedErrors.lean} and
+  \texttt{Vu/RevisedRectangles.lean}).
+\item \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_ASSEMBLE}:
+  \texttt{AmbientRegularPartitionsTheorem $\to$ DensePiecesTheorem $\to$
+  TestsAndOmissionsTheorem $\to$ SignedCutTheorem $\to$
+  GraphDecompositionTheorem}, the top-level assembly obtained by porting
+  \texttt{Vu/RevisedStructure.lean} together with the elementary parameter
+  selections \texttt{cut\_parameters} and \texttt{column\_parameters}.
+\end{enumerate}
+
+The parent card owns only the assembly glue
+\texttt{ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecomposition.graph\_decomposition},
+which instantiates the \texttt{ASSEMBLE} child with the other five children
+(the ambient statement is obtained by applying the \texttt{AMBIENT} child to
+the \texttt{REG} child).  No hypothesis is strengthened and no constant is
+changed; every subcard target is exactly the corresponding statement in the
+reference development.

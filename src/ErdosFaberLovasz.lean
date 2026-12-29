@@ -44,6 +44,7 @@ import ErdosFaberLovasz.Impl.Thm61.Kahn46LineGraph
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAmbient
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecompAssemble
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecomposition
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuFinish
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuPieces
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuReg
