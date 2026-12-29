@@ -1,0 +1,18 @@
+\section{Vu Colouring: Stopping Time and Finite-Palette Reduction}
+
+\subsection{Goal}
+Prove \texttt{ColoringFromDecompositionTheorem} assuming \texttt{ColoringRoundTheorem} (Lemma~5.1) and \texttt{FinishStateTheorem} (the LLL finishing blow).
+
+\subsection{Proof Outline}
+Given $a, b \in (0, 1)$, $R \in \mathbb{N}$, and $C \ge 2$, set $\nu = b / 32$ and $p = a \nu > 0$.
+\begin{enumerate}
+  \item \textbf{Stopping time:} Choose $J = \lceil \log(8/a) / (b p) \rceil \in \mathbb{N}$. Then
+  \[
+    \tau_J = \exp(-b p J) \le \exp(-\log(8/a)) = \frac{a}{8},
+  \]
+  so $\tau_J / a \le 1/8$.
+  \item \textbf{Parameters:} Apply \texttt{ColoringRoundTheorem} with $J$ to obtain $\eta > 0$ and $D_1$, and set $D_0 = \max(D_1, 1)$. For $D \ge D_0$, the lower bound $a D \le k$ ensures $k \ge 1$.
+  \item \textbf{Finite-palette reduction:} Replace the arbitrary colour type $P$ by the finite subtype $Q = \{c : P \mid c \in \bigcup_{v \in V} L(v)\}$, with restricted lists $L'(v) = \{q \in Q \mid q.1 \in L(v)\}$ of size $|L'(v)| = |L(v)| = k$.
+  \item \textbf{Initialization and iteration:} Initialize $s_0 = \texttt{initial\_state}(G, L', k)$ with unit weights on each $L'(v)$. At $j = 0$, $\tau_0 = \mathrm{cap}_0 = 1$, and \texttt{RoundBounds} holds directly from the hard-test size bound $|U| \le (1-b)k$ and the degree bound $\deg_G(x) \le D \le k/a$. Inductively applying \texttt{ColoringRoundTheorem} for $j = 0, \dots, J-1$ yields a state $s_J$ satisfying \texttt{RoundBounds} at round $J$.
+  \item \textbf{Finishing blow:} Apply \texttt{FinishStateTheorem} to $s_J$ (using $\tau_J / a \le 1/8$) to obtain a proper $L'$-colouring $f' : V \to Q$, and project via $f(v) = (f'(v)).1$ to obtain a proper $L$-colouring $V \to P$.
+\end{enumerate}
