@@ -1,0 +1,54 @@
+\section{Section 11 (Case A1, Steps 4--9)}
+
+We formalize Steps 4--9 of Section 11 of Kang--Kelly--K\"uhn--Methuku--Osthus
+(arXiv:2101.04698v3, pp.~40--44) in the Type A1 (non-$(\rho_1, \varepsilon_1)$-full) case,
+proving \texttt{Chain (fun p n => A1Data p n -> A1Final p n)} from
+\texttt{Sec7Bundle}, \texttt{Sec8Bundle}, and \texttt{Sec10Bundle}.
+
+\subsection{Structure of the Proof}
+\begin{enumerate}
+\item \textbf{Step 4 (Difficult colour via Lemma 7.13).}
+  If $C_{\mathrm{diff}}$ is non-empty, it consists of a single colour $c_{\mathrm{diff}}$
+  whose colour class is a single huge edge $e$. Applying Lemma~7.13 either directly yields
+  a proper $n$-edge-colouring of $H$ (giving \texttt{A1Final} immediately with $k = n$ and
+  $R = \emptyset$), or extends $\{e\}$ to a matching $M_{c_{\mathrm{diff}}} \subseteq H$
+  covering $V^{(n-1)}(H)$ and all but at most $5$ vertices of $V^{(n-2)}(H)$.
+  Removing its edges from $R_{\mathrm{abs}}$ gives a $(\rho_1, \tfrac{3}{2}\gamma_1, \xi, \varepsilon_1)$-absorber $R_1$,
+  and removing its missed vertices in $V^{(n-2)}(H)$ from $S$ gives $S_1 \subseteq U$.
+
+\item \textbf{Step 5 (Huge and medium colours via Lemma 7.12).}
+  Each $c \in C_{\mathrm{med}}$ is absorbable by smallness and each $c \in C_{\mathrm{huge}}$
+  is absorbable by typicality and non-difficult. Lemma~7.12 extends
+  $\{\varphi^{-1}(c) : c \in C_{\mathrm{huge}} \cup C_{\mathrm{med}}\}$ inside $R_1$
+  to edge-disjoint matchings covering $U$ perfectly (if $|U| \le (1 - 10\varepsilon_1)n$)
+  or nearly-perfectly with defects in $S_1$. Removing these edges and defects yields
+  a $(\rho_1, 2\gamma_1, \xi, \varepsilon_1)$-absorber $R_2$ and $S_2 \subseteq S_1$.
+
+\item \textbf{Step 6 (Main small edges via Lemma 10.6 and Lemma 8.2).}
+  Lemma~10.6 regularises $H_{\mathrm{small}} \setminus R_{\mathrm{res}}$ inside
+  $H_{\mathrm{reg}}$ with parameter $\beta/2$. Removing edges of $M_{\mathrm{diff}}$
+  gives $H^* \subseteq H_{\mathrm{reg}}$ with degrees $(1 \pm 2\beta) D$ where
+  $D = |C_{\mathrm{main}}| = \lfloor (1-\rho_1)(n-1) \rfloor$.
+  Lemma~8.2 extends $\{\varphi^{-1}(c) : c \in C_{\mathrm{main}}\}$ using $H^* \cup R_2$
+  to matchings $M^*_{\mathrm{main}}$ leaving at most $2\gamma_1 D$ edges per vertex
+  in both $R_2$ and the uncoloured small hypergraph $H_{\mathrm{rem}}$.
+  Deleting singleton edges produces matchings $M_{\mathrm{main}}$ in $H$, absorber $R_3$,
+  and defect set $S_3 \subseteq S_2$.
+
+\item \textbf{Step 7 (Leftover small edges via Lemma 8.3).}
+  By T1, all colours in $C_{\mathrm{buff}}$ are unused by $\varphi$. Applying Lemma~8.3
+  with $\gamma = 10\gamma_1^{1/2}$ covers all of $H_{\mathrm{rem}}$ using edges of
+  $H_{\mathrm{rem}} \cup R_3$ while maintaining perfect or nearly-perfect coverage of $U$
+  with defects in $S_3$.
+
+\item \textbf{Steps 8--9 (Combining matchings and degree bounds UC1, UC2, UC4).}
+  Combining $M_{\mathrm{diff}}, M_{\mathrm{hm}}, M_{\mathrm{main}}, M_{\mathrm{buff}}$
+  gives $k = n - |C_{\mathrm{final}}| \le n$ pairwise edge-disjoint matchings in $H$,
+  leaving $R_{\mathrm{final}} = R_{\mathrm{res}} \setminus \bigcup M_{\mathrm{prev}} \subseteq G$.
+  For $w \notin U$, pseudorandomness of $R_{\mathrm{res}}$ yields
+  $d_{R_{\mathrm{final}}}(w) \le |C_{\mathrm{final}}| - 1$ (UC1).
+  For $w \in U$, the singleton-budget accounting inequality~(11.24) together with the
+  cascading defect bounds $m(w) \le 2$ (general $w \in U$), $m(w) \le 1$ ($w \in V^{(n-2)}(H)$),
+  and $m(w) = 0$ ($w \in V^{(n-1)}(H)$) yields $d_{R_{\mathrm{final}}}(w) \le |C_{\mathrm{final}}| - 1$
+  (UC2 and UC4).
+\end{enumerate}
