@@ -44,6 +44,9 @@ import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L33.Mai
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L34.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Lemma92.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
+import ErdosFaberLovasz.Impl.Thm39MergeL45.Main
+import ErdosFaberLovasz.Impl.Thm39MergeL45.PermCycles
+import ErdosFaberLovasz.Impl.Thm39MergeL45.SuperregMerge
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L35.Main
 import ErdosFaberLovasz.Impl.Thm61
 import ErdosFaberLovasz.Impl.Thm61.Asm61
