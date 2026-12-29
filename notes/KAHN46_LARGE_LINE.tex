@@ -1,0 +1,57 @@
+\section{Line-Graph Degree and Codegree Bounds (\texttt{KAHN46\_LARGE\_LINE})}
+
+\subsection{Target Statement}
+
+We formalise the two line-graph bounds used in the reduction of Kahn's
+theorem to Vu's conjecture (Kahn 1996, Theorem 1.1 / Theorem 4.6 as cited in
+Kang--Kelly--K\"uhn--Methuku--Osthus, arXiv:2101.04698, Section 4.3; see also
+\texttt{docs/shared/notes/kahn46-large-vu-route.md}). The target is
+\texttt{ErdosFaberLovasz.Specs.Kahn46LargeAux.Kahn46LineGraphBounds}: for a
+finite linear hypergraph $H$ on a vertex type $V$, with $|e| \le r$ for every
+$e \in H$ and $\Delta(H) = d$, the hypergraph line graph
+$\operatorname{hyperLineGraph} H$ satisfies
+\[
+  \deg_{\operatorname{hyperLineGraph} H}(e) \le r d
+  \quad\text{for every } e \in H,
+\]
+and
+\[
+  \left|\operatorname{commonNeighbors}_{\operatorname{hyperLineGraph} H}(x,y)\right|
+    \le d + r^2
+  \quad\text{for all distinct } x,y \in H.
+\]
+
+\subsection{Proof Summary}
+
+Implemented in \texttt{src/ErdosFaberLovasz/Impl/Thm61/Kahn46LineGraph.lean}
+as \texttt{ErdosFaberLovasz.Impl.Thm61.Kahn46LineGraph.kahn46\_line\_graph\_bounds}.
+
+\begin{enumerate}
+  \item \textbf{Degree bound.} Every neighbour $f$ of an edge $e$ in the line
+    graph meets $e$ in some vertex $v \in e$. Thus the neighbours of $e$ are
+    covered by the union over $v \in e$ of the edges of $H$ containing $v$.
+    Since $\maxDegree H = d$, each vertex lies in at most $d$ edges of $H$, so
+    \[
+      \deg(e) \le \sum_{v \in e} \operatorname{vertexDegree}(H,v)
+        \le |e| \cdot d \le r d.
+    \]
+  \item \textbf{Codegree bound.} Let $x \ne y$ be distinct edges of $H$, and
+    let $z$ be a common neighbour of $x$ and $y$ in the line graph. Choose
+    $a \in x \cap z$ and $b \in y \cap z$.
+    \begin{itemize}
+      \item If $a = b$, then $a \in x \cap y$. By linearity $|x \cap y| \le 1$,
+        so all such common neighbours contain the unique vertex of $x \cap y$;
+        there are at most $d$ of them.
+      \item If $a \ne b$, then $\{a,b\} \subseteq z$. By linearity, no other
+        edge of $H$ contains the distinct pair $\{a,b\}$, so the map
+        $z \mapsto (a,b)$ is injective into $x \times y$. There are at most
+        $|x|\,|y| \le r^2$ such cases.
+    \end{itemize}
+    Hence there are at most $d + r^2$ common neighbours in total.
+\end{enumerate}
+
+The formal proof partitions the common neighbours according to whether the
+chosen witnesses $a \in x \cap z$ and $b \in y \cap z$ coincide; linearity
+yields injectivity into the product $x \times y$ on the non-coinciding part,
+and the coinciding part embeds into the edges containing the unique vertex of
+$x \cap y$.
