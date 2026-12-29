@@ -1,0 +1,12 @@
+\section*{LEM51F\_ASM: Main Assembly of Lemma 5.1}
+
+\begin{itemize}
+  \item \textbf{Target}: \texttt{ErdosFaberLovasz.Specs.Lem51Aux.Lem51AssemblyStatement} — derive \texttt{Lemma51Fixed} from \texttt{Obs52Statement}, \texttt{Prop53Statement}, \texttt{Prop54Statement}, and \texttt{Prop55Statement}.
+  \item \textbf{Parameter setup}: Fix $\delta_0 = \min(\delta_{55}, 1/1000)$ and, for $0 < \delta \le \delta_0$, take $n_0 = \max(n_{55}, 10000, \lceil(5/\delta)^2\rceil + 1)$. If $|H| \le n$, Observation~5.2 with $k=0$ concludes immediately. Otherwise write $|H| = n + t$ with $t \ge 1$ and choose $k$ minimal with $n \le k^2 + k + 1$ (so $k^2 - k + 2 \le n \le k^2 + k + 1$).
+  \item \textbf{Volume bound}: Partition $H = A_- \sqcup A_+ \sqcup B$ by edge sizes $\le k-1$, $=k$, and $\ge k+1$. Linear hypergraph pair-counting $\sum_{e\in H}|e|(|e|-1) \le n(n-1)$ yields
+  \[
+    (n-1)t \le 2k|A_+| + 3\delta n |A_-|.
+  \]
+  \item \textbf{Small-$A_-$ and small-$A_+$ regimes}: If $|A_-| \le 1/(3\delta)$, Proposition~5.5 makes every intersecting pair in $A_- \cup A_+$ useful and $4t \le |A_-| + |A_+|$, so Proposition~5.4 finishes. If $|A_+| \le \sqrt{n}|A_-|/15$, Proposition~5.5 makes every intersecting pair in $A_-$ useful and $4t \le |A_-|$, so Proposition~5.4 finishes.
+  \item \textbf{Main regime}: Take a maximum co-line matching $M$ of size $m$. If $m \ge t$, Observation~5.2 finishes. Otherwise $m < t \le |A_+|/20$ and $H \setminus V(M)$ is pairwise intersecting. Define $V_{\mathrm{bad}} = \{w : d_{A_-}(w) > 1/(3\delta)\}$. Dual linearity on $A_-$ gives $|V_{\mathrm{bad}}| \le 18\delta^2|A_-|^2$, and uniform linearity on $A_+$ gives $d_{A_+}(w) \le k+3 \le 2\sqrt{n}$, yielding $\sum_{e\in A_+}|\mathrm{badSet}(e)| \le 16200\delta^2|A_+|^2$. Removing $A^* = \{e\in A_+ : |\mathrm{badSet}(e)| > |A_+|/4\}$ (size $\le |A_+|/10$) and $V(M)$ leaves $A_{\mathrm{good}}$, from which a greedy induction extracts $t$ disjoint useful pairs in $H \setminus V(M)$ to conclude via Proposition~5.3.
+\end{itemize}
