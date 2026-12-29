@@ -50,6 +50,7 @@ import ErdosFaberLovasz.Specs.Kahn46Aux
 import ErdosFaberLovasz.Specs.Kahn46LargeAux
 import ErdosFaberLovasz.Specs.Kahn46VuAux
 import ErdosFaberLovasz.Specs.Kahn46VuColoringAux
+import ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux
 import ErdosFaberLovasz.Specs.LovaszGFFactor
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.Molloy64Tools
