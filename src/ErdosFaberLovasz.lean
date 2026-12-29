@@ -183,6 +183,7 @@ import ErdosFaberLovasz.Specs.Sec8Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbKOAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbLargeAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbSmallAbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallSetupAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallSetupHamAux
