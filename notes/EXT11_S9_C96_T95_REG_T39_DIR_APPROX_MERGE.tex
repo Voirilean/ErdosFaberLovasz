@@ -1,0 +1,8 @@
+\section{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE}
+
+We decompose \texttt{MergeKit} (Sections 4.3--4.4 of Osthus--Staden, arXiv:1206.2810) into its two independent conjuncts:
+\begin{itemize}
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_L45}: \texttt{Lemma45Statement} (Lemma 4.5 of Osthus--Staden, merging a winding $1$-factor into a directed Hamilton cycle via superregular matchings).
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46}: \texttt{Theorem46Statement} (Theorem 4.6 of Osthus--Staden / K\"uhn--Osthus--Treglown, directed Hamilton cycles in robust outexpanders of linear minimum semidegree).
+\end{itemize}
+The parent reduction in \texttt{Main.lean} combines the two subcards directly as \texttt{⟨lemma45, theorem46⟩}.
