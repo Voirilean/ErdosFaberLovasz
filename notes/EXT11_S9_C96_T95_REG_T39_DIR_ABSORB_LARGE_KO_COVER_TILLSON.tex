@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Directed Hamilton Path Decomposition of $K_m^*$ ($m \ge 8$)}
+\author{Voirilean Formalization Notes}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Target Statement}
+For every integer $m \ge 8$, there exist $m$ permutations $p_0, \dots, p_{m-1} \in S_m$ such that every ordered pair $(x, y)$ of distinct elements of $\mathrm{Fin}\,m$ appears consecutively as $(p_i(k), p_i(k+1))$ for some $i \in \mathrm{Fin}\,m$ and $k + 1 < m$. Equivalently, the complete symmetric digraph $K_m^*$ decomposes into $m$ directed Hamilton paths (Tillson's theorem, 1980).
+
+\section{Proof Overview}
+Define the Walecki zigzag base sequence $a_0, \dots, a_{2k-1}$ in $\mathbb{Z}_{2k}$ by
+\[
+a_0 = 0,\quad a_{2j+1} = j + 1 \ (0 \le j < k),\quad a_{2j} = 2k - j \ (1 \le j < k).
+\]
+Its consecutive differences $a_{s+1} - a_s \pmod{2k}$ take every nonzero value in $\mathbb{Z}_{2k}$ exactly once.
+
+\subsection{Even Case ($m = 2k$, $k \ge 4$)}
+Take the $2k$ cyclic translates $p_i(s) = (i + a_s) \bmod 2k$ for $i \in \mathrm{Fin}(2k)$. Given $x \ne y$, choose $s$ with $a_{s+1} - a_s \equiv y - x \pmod{2k}$ and set $i \equiv x - a_s \pmod{2k}$; then $p_i(s) = x$ and $p_i(s+1) = y$.
+
+\subsection{Odd Case ($m = 2k + 1$, $k \ge 4$)}
+Identify the vertices with $\mathbb{Z}_{2k} \cup \{\infty\}$ (with $\infty = 2k$). For $0 \le i < k$, let $C_i^+$ be the forward Walecki Hamilton cycle $\infty \to i + a_0 \to \dots \to i + a_{2k-1} \to \infty$, and $C_i^-$ its reverse. Since $a_s + a_{s+1} \in \{0, 1\} \pmod{2k}$ and no 2-cycles occur, every arc of $K_{2k+1}^*$ lies in some $C_i^+$ or $C_i^-$ ($0 \le i < k$).
+
+We form $2k - 2$ directed Hamilton paths by deleting one arc from each of $C_1^+, \dots, C_{k-1}^+$ (deleting $(i+k+1) \bmod 2k \to i+k$), one arc from each of $C_2^-, \dots, C_{k-1}^-$ (deleting $i+1 \to i$), and $\infty \to k$ from $C_0^-$. The remaining subgraph, consisting of $C_0^+ \cup C_1^-$ together with all $2k - 2$ deleted arcs, is covered by three explicit directed Hamilton paths:
+\begin{align*}
+P_0 &= (0, 1, \infty, k, k-1, \dots, 4, 2k-1, 3, 2, 2k-2, 2k-3, \dots, k+1), \\
+P_1 &= (1, 2k-1, a_4, a_5, \dots, a_{2k-1}, \infty, 0, 2), \\
+P_2 &= (\infty, (1+a_{2k-1}) \bmod 2k, \dots, (1+a_5) \bmod 2k, 3, 0, 2k-1, 2, 1).
+\end{align*}
+Each of the $2k + 1$ paths is injective (hence a permutation of $\mathrm{Fin}(2k+1)$), and every arc of $C_i^\pm$ ($0 \le i < k$) is verified to appear in one of these paths.
+
+\end{document}
