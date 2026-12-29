@@ -1,0 +1,43 @@
+\section*{Lemma 6.2 (Reordering Lemma) from Proposition 6.3}
+
+\textbf{Reference.} D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698,
+Section~6.1, Lemma~6.2 (pp.~14--16).
+
+\textbf{Formal declaration.}
+\texttt{ErdosFaberLovasz.Impl.Thm61.Lem62.lem62 : Prop63Statement -> Lemma62Statement}.
+
+\textbf{Proof outline.}
+Given $0 < \tau < 1$, $K \ge 1$ with $A := 1 - \tau - 7\tau^{1/4}/K > 0$, choose $r_{1,0}$
+large enough that every $s \ge r_{1,0}$ satisfies $s \ge 2$, $s > 1 + 1/\tau$,
+$s > 2(1 + K\sqrt{\tau}) + 1$, $s > 2(1 + K\sqrt{\tau})/(K^2\sqrt{\tau})$, and
+$s > 1 + 2K/\tau^{1/4}$.
+For an $n$-vertex linear hypergraph $H$ with all edges of size at least $r_1 \ge r_{1,0}$
+(empty $H$ is vacuous), we consider pairs $(\preceq, e^*)$ consisting of a strict linear
+order on $H$ and an edge $e^* \in H$ satisfying (O1) and (O2). Such a pair exists by
+sorting $H$ in non-increasing order of edge size and taking $e^*$ to be the last edge.
+We pick $(\preceq, e^*)$ minimizing $|H^{\preceq e^*}|$.
+\begin{enumerate}
+\item If $|H^{\preceq e^*}| = 1$, then $d^\preceq(e^*) = 0$ and (O1) yields (6.2:a).
+\item Otherwise $|H^{\preceq e^*}| \ge 2$. Minimality gives $d^\preceq(e^*) > (1-\tau)n$
+  (else the predecessor of $e^*$ would give a smaller prefix) and, for every
+  $e \in N^\preceq(e^*)$, $|N(e) \cap H^{\preceq e^*}| > (1-\tau)n$ (else moving $e$ to
+  the immediate successor of $e^*$ via \texttt{moveAfter} would shrink the prefix while
+  preserving (O1) and (O2)).
+\item Let $s := |e^*|$, $B := 1 + 3\tau^{1/4}K^4$, $C := 1 + K\sqrt{\tau}$,
+  $W := \{f \in H^{\preceq e^*} : |f| \le Bs\}$, and
+  $X := \{e \in N^\preceq(e^*) : |e| < Cs\}$.
+  Applying Proposition~6.3(ii) to $e^*$ with $\alpha_1 = K\sqrt{\tau}$, $\alpha_2 = 0$
+  gives $|N^\preceq(e^*) \setminus X| \le (2\sqrt{\tau}/K)n$, hence
+  $|X| \ge (1 - \tau - 2\sqrt{\tau}/K)n$.
+\item Applying Proposition~6.3(ii) to each $e \in X$ with $\alpha_1 = K^3\tau^{1/4}$,
+  $\alpha_2 = K\sqrt{\tau}$ yields $|(N(e) \cap H^{\preceq e^*}) \setminus W| \le (6\tau^{1/4}/K)n$.
+\item Setting $W' := (W \setminus N(e^*)) \setminus \{e^*\}$ (so every $f \in W'$ is
+  disjoint from $e^*$ and $W' \cap X = \emptyset$), linearity bounds
+  $|N(e) \cap N^\preceq(e^*)| \le n/(s-1) + Cs^2$ for $e \in X$ and
+  $|N(f) \cap X| \le Bs^2$ for $f \in W'$. Absorbing the single edge $e^*$ into
+  $2n/(s-1) \le (\tau^{1/4}/K)n$ gives $|N(e) \cap W'| \ge An - Cs^2$.
+\item Double-counting incidences between $X$ and $W'$ and adding $|X|$ yields
+  $|W| \ge |W'| + |X| \ge |X| A n / (Bs^2)$, whence
+  $\mathrm{vol}_H(W) \ge |W| \binom{s}{2}/\binom{n}{2} \ge A^2/B$, establishing (W2).
+\end{enumerate}

@@ -10,6 +10,7 @@ import ErdosFaberLovasz.Impl.Thm61.Cor65Assembly
 import ErdosFaberLovasz.Impl.Thm61.Cor65Common
 import ErdosFaberLovasz.Impl.Thm61.Cor65Degree
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Bridge
+import ErdosFaberLovasz.Impl.Thm61.Lem62
 import ErdosFaberLovasz.Impl.Thm61.Prop610
 import ErdosFaberLovasz.Impl.Thm61.Prop63
 import ErdosFaberLovasz.Impl.Thm61.Prop69
