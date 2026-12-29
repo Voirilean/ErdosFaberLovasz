@@ -3,6 +3,7 @@ import ErdosFaberLovasz.Impl.EdgeCountTrivial
 import ErdosFaberLovasz.Impl.Ext11.Sec10.Lemma106.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma713
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma77
+import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma78
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Lemma92.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
 import ErdosFaberLovasz.Impl.Thm61.Cor65Assembly

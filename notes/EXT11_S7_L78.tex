@@ -1,0 +1,60 @@
+\section*{Lemma 7.8: Absorption for Pseudorandom Matchings with a Large High-Degree Set}
+
+\paragraph{Statement.}
+Formalizes \texttt{ErdosFaberLovasz.Specs.Ext11Framework.Lemma78Statement}
+(Lemma~7.8 of Kang--Kelly--K\"uhn--Methuku--Osthus, \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698v3, Section~7.2).
+Given a linear multi-hypergraph $H$ on $n$ vertices, an absorber $R \subseteq G = H^{(2)}$,
+the high-degree set $U = V_{(1-\varepsilon)+}(G)$ with $|U| \ge n/100$, a defect set $S \subseteq U$
+(satisfying $|S| \ge \gamma n$ when $|U| > (1 - 2\varepsilon)n$), and $k \le \kappa n$ edge-disjoint
+matchings $N_0,\dots,N_{k-1}$ in $H$ that are each $(\rho,\varepsilon,\gamma,\kappa,\xi)$-absorbable
+by pseudorandomness with respect to $(R,S)$, there exist edge-disjoint extensions
+$N'_i \supseteq N_i$ with $N'_i \setminus N_i \subseteq R$ achieving perfect coverage of $U$
+when $|U| \le (1-2\varepsilon)n$ and nearly-perfect coverage of $U$ with defects in $S$
+when $|U| > (1-2\varepsilon)n$.
+
+\paragraph{Proof Outline.}
+We choose $c_0 = 10^{-4}$, $\gamma_0 = \rho\varepsilon / 10^4$, $\kappa_0 = \rho\varepsilon\gamma^2 / 10^5$,
+$\xi_0 = \rho\gamma / 10^5$, and $n_0 = \lceil 10^6 / (\rho\varepsilon\gamma^2) \rceil + 1$, and extend
+the matchings inductively for $t = 0, \dots, k-1$, maintaining the set $\mathrm{Used}_t \subseteq R$
+of previously used absorber edges (of maximum degree $\le t \le \kappa n$) and, in the large-$U$
+regime, the set $\mathrm{Defects}_t \subseteq S$ of previously left uncovered vertices ($|\mathrm{Defects}_t| \le t$).
+
+\begin{enumerate}
+  \item \textbf{Core deterministic perfect-matching lemma (\texttt{exists\_perfect\_matching\_on\_even}).}
+  For any even-sized set $A$ with $|A| = 2m \ge 2$ such that every $u \in A$ has degree at least
+  $1.92\,\rho m$ in $R_{\mathrm{rem}}[A]$ and $R$ is upper $(\rho,\xi,G')$-regular with
+  $\xi \le 0.01\rho$ and $\xi n \le 0.91\rho m$, let $(A_1, A_2)$ be a balanced bipartition
+  ($|A_1| = |A_2| = m$) maximizing the cut size $e_{R_{\mathrm{rem}}}(A_1, A_2)$.
+  Swapping any $u \in A_1$ and $v \in A_2$ yields
+  $d_{A_1}(u) + d_{A_2}(v) \le d_{A_1}(v) + d_{A_2}(u)$.
+  Upper regularity on $(A_1, A_2)$ gives $e_{R_{\mathrm{rem}}}(A_1, A_2) \le 1.01\rho m^2$,
+  producing low-cross-degree witnesses $u_0 \in A_1$ and $v_0 \in A_2$ and hence
+  $d_{A_2}(u) \ge 0.91\rho m$ for all $u \in A_1$ and $d_{A_1}(v) \ge 0.91\rho m$ for all $v \in A_2$.
+  Hall's marriage condition on $(A_1, A_2)$ then holds: small $X$ ($|X| \le 0.91\rho m$) and large $X$
+  ($|X| > m - 0.91\rho m$) follow immediately from minimum degree, while any counterexample $X$
+  with $|Y| = |N_{A_2}(X)| < |X|$ in the middle regime satisfies both $|Y| \ge \frac{91}{101}m$
+  (by upper regularity on $(X, Y)$) and $|A_1 \setminus X| \ge \frac{91}{101}m$
+  (by upper regularity on $(A_2 \setminus Y, A_1 \setminus X)$), contradicting $|Y| + |A_1 \setminus X| < m$.
+
+  \item \textbf{Degree inside $A \subseteq U \setminus V(N_t)$ (\texttt{deg\_in\_A\_ge}).}
+  For any subset $A \subseteq U \setminus V(N_t)$ of size at least $|U \setminus V(N_t)| - 1$,
+  high degree of $U$, typicality of $R$, pseudorandomness of $N_t$, and the bound
+  $\Delta(\mathrm{Used}_t) \le t \le \kappa n$ give $|A| \in [0.998\gamma|U|,\, 1.001\gamma|U|]$
+  and $d_{R_{\mathrm{rem}}[A]}(u) \ge 0.96\rho|A|$ for every $u \in A$.
+
+  \item \textbf{Case A ($|U| \le (1-2\varepsilon)n$, \texttt{absorb\_step\_caseA}).}
+  If $|U \setminus V(N_t)|$ is even, we apply the core lemma directly to $A = U \setminus V(N_t)$.
+  If it is odd, we pick $u^* \in U \setminus V(N_t)$ and match it to a vertex
+  $w^* \in (V \setminus U) \setminus V(N_t)$ along an edge of $R \setminus \mathrm{Used}_t$
+  (which exists since $|N_{G'}(u^*) \setminus U| \ge \varepsilon n$, so typicality and
+  pseudorandomness leave $> 0$ unused neighbors of $u^*$ outside $U \cup V(N_t)$),
+  and apply the core lemma to $A = (U \setminus V(N_t)) \setminus \{u^*\}$.
+
+  \item \textbf{Case B ($|U| > (1-2\varepsilon)n$, \texttt{absorb\_step\_caseB}).}
+  If $|U \setminus V(N_t)|$ is even, we cover all of $U \setminus V(N_t)$.
+  If it is odd, pseudorandomness on $S$ and $|S| \ge \gamma n$ yield
+  $|(S \setminus V(N_t)) \setminus \mathrm{Defects}_t| \ge \gamma^2 n - 2\kappa n > 0$,
+  allowing us to choose a fresh defect $s^* \in (S \setminus V(N_t)) \setminus \mathrm{Defects}_t$
+  and apply the core lemma to $A = (U \setminus V(N_t)) \setminus \{s^*\}$, guaranteeing
+  that each vertex in $U$ is uncovered in at most one matching $N'_i$.
+\end{enumerate}
