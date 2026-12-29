@@ -1,0 +1,40 @@
+\section*{PROP63: Proposition 6.3 (Double-counting bounds for neighbour size classes)}
+
+\textbf{Reference.} D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698,
+Section~6.1, Proposition~6.3 (pp.~14--15).
+
+\textbf{Formal declaration.}
+\texttt{ErdosFaberLovasz.Impl.Thm61.Prop63.prop63 : ErdosFaberLovasz.Specs.Thm61Tools.Prop63Statement}.
+
+\textbf{Proof summary.}
+Let $r = |e|$, $n = |V|$, $m_1 = |F_1|$, $m_2 = |F_2|$, and $F = F_1 \cup F_2$.
+Since every $f \in F_1$ satisfies $|f| \ge (1 + \alpha_1) r$ while every $f \in F_2$
+satisfies $|f| < (1 + \alpha_1) r$, the sets $F_1$ and $F_2$ are disjoint.
+Because $H$ is a linear hypergraph and every $f \in F$ lies in $N_H(e)$, we have
+$|e \cap f| = 1$ and hence $|f \setminus e| = |f| - 1$.
+Moreover, the sets $(e \cap f) \times (f \setminus e) \subseteq e \times V$ for
+$f \in F$ are pairwise disjoint: any shared pair $(v, w)$ would satisfy $v \in e$
+and $w \notin e$, giving two distinct vertices in $f_1 \cap f_2$ and contradicting linearity.
+Double counting yields
+\[
+  \sum_{f \in F} (|f| - 1) \le r n.
+\]
+Substituting the lower bounds $|f| \ge (1 + \alpha_1) r$ on $F_1$ and
+$|f| \ge r / (1 + \alpha_2)$ on $F_2$, and letting
+$S = (1 + \alpha_1) m_1 + m_2 / (1 + \alpha_2)$, we obtain
+$r S - (m_1 + m_2) \le r n$. Since $m_1 + m_2 \le (1 + \alpha_2) S$ and
+$r > 1 + \alpha_2$, this rearranges to
+\[
+  S \le \frac{r n}{r - 1 - \alpha_2} = n + \frac{(1 + \alpha_2) n}{r - 1 - \alpha_2},
+\]
+establishing the first inequality.
+
+For the second inequality, when $m_1 + m_2 \ge (1 - \tau) n$ and $\alpha_1 > 0$,
+we use the identity $\alpha_1 m_1 = S - (m_1 + m_2) + \alpha_2 \cdot \frac{m_2}{1 + \alpha_2}$
+together with $\frac{m_2}{1 + \alpha_2} \le S \le \frac{r n}{r - 1 - \alpha_2}$ to get
+\[
+  \alpha_1 m_1 \le \left(\tau + \frac{1 + \alpha_2 + \alpha_2 r}{r - 1 - \alpha_2}\right) n
+  \le \left(\tau + \frac{(1 + \alpha_2)(1 + \alpha_2 r)}{r - 1 - \alpha_2}\right) n,
+\]
+since $\alpha_2^2 r n / (r - 1 - \alpha_2) \ge 0$. Dividing by $\alpha_1 > 0$ completes the proof.

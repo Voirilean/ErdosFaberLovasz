@@ -4,6 +4,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec9.Lemma92.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Bridge
 import ErdosFaberLovasz.Impl.Thm61.Prop610
+import ErdosFaberLovasz.Impl.Thm61.Prop63
 import ErdosFaberLovasz.Impl.Thm61.Prop69
 import ErdosFaberLovasz.Specs.Cor65Aux
 import ErdosFaberLovasz.Specs.Ext11Framework
