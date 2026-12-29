@@ -1,0 +1,9 @@
+\section*{COR65\_NBR: common neighbours in the line graph}
+
+\paragraph{Statement.}
+The declaration
+\texttt{ErdosFaberLovasz.Impl.Thm61.Cor65Common.lineGraph\_common\_nbr\_bound}
+proves \texttt{Specs.Cor65Aux.LineGraphCommonNbrBound}.
+
+\paragraph{Reference and proof route.}
+This is the common-neighbour estimate in Corollary 6.5 of Kang--Kelly--K\"uhn--Methuku--Osthus, \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, Ann. Math. 198 (2023), p. 16 (arXiv:2101.04698v3). For distinct intersecting edges $e,f$, linearity gives a unique shared vertex $x$. Split the common neighbourhood into edges containing $x$ and those avoiding $x$. For the first part, the incidence-pair families $\{(x,y):y\in g\setminus\{x\}\}$ are pairwise disjoint by linearity and lie in $\{x\}\times V$; since $|g|\ge r$, this part has size at most $n/(r-1)$. For every edge in the second part, choose $u\in e\cap g$ and $v\in f\cap g$. The choices are distinct (otherwise the edge contains $x$), and the resulting pair $(u,v)\in e\times f$ determines $g$, again by linearity. This part therefore has size at most $|e||f|\le (1+\alpha)^2r^2$. Adding the two bounds proves the target.
