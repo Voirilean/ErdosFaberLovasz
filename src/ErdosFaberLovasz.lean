@@ -3,3 +3,4 @@ import ErdosFaberLovasz.Impl.EdgeCountTrivial
 import ErdosFaberLovasz.Specs.Ext11Framework
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.PaperFramework
+import ErdosFaberLovasz.Specs.Thm61Tools
