@@ -1,0 +1,13 @@
+\section*{Proof Note: \texttt{EXT11\_S9\_C96\_T95\_RED}}
+
+We prove \texttt{Theorem95Statement} from \texttt{RegularOptimalColoringStatement}, \texttt{SpanningLinearForestStatement}, and \texttt{HakimiStatement}, following Glock--K\"uhn--Osthus (arXiv:1503.00494, Theorem~1.6, pp.~15--16).
+
+\subsection*{Outline}
+
+Given $p \in (0, 1)$, set $p' = p/2$, $\alpha = p/4$, and fix $\varepsilon' = \min(c_{\mathrm{reg}}, c_{\mathrm{link}}, p/8)$ depending only on $p$. Choose $c_0 = \min(\varepsilon', p/10, p^2 \varepsilon' / 176)$ and sufficiently large $n_0$. For any even $n \ge n_0$ and lower $(p, \varepsilon)$-regular graph $G$ on $n$ vertices with $\delta \le d_G(v) \le \Delta$, $\Delta - \delta \le \nu n$, and $2(\Delta - \delta) \le \sum_v (\Delta - d_G(v))$:
+\begin{enumerate}
+  \item \textbf{Deficiency multigraph:} Set $d(v) = \Delta - d_G(v)$. Since $n$ is even and $\sum_v d_G(v) = 2|G|$, $\sum_v d(v)$ is even; the vertex of degree $\delta$ maximizes $d$ and satisfies $d(w) \le \sum_{v \ne w} d(v)$. Hakimi's theorem yields a loopless multigraph $A$ with degree sequence $d$.
+  \item \textbf{Greedy matching decomposition:} Let $m = \lfloor \alpha n / 5 \rfloor$ and $t = 2(\Delta - \delta) + \lfloor |A|/m \rfloor + 1$. Inducting on $A$, each edge $\{u, v\}$ avoids at most $2(\Delta - \delta)$ buckets incident to $u$ or $v$ and at most $|A|/m$ full buckets of size $m$, yielding $t$ matchings $M_1, \dots, M_t$ summing to $A$ with $|M_i| \le m \le \alpha n / 5$.
+  \item \textbf{Iterative forest extraction:} By our choice of $c_0$ and $n_0$, removing at most $2t$ edges per vertex preserves lower $(p/2, \varepsilon')$-regularity and minimum degree $\ge (p/4) n$. Applying \texttt{SpanningLinearForestStatement} inductively extracts edge-disjoint $2$-edge-colourable spanning linear forests $F_1, \dots, F_t \subseteq G$ with $d_{F_i}(v) = 1$ for $v \in V(M_i)$ and $2$ otherwise.
+  \item \textbf{Regular remainder and recombination:} The remainder $G_t = G \setminus \bigcup_{i=1}^t F_i$ is $(\Delta - 2t)$-regular and lower $(p/2, \varepsilon')$-regular. Applying \texttt{RegularOptimalColoringStatement} gives a proper $(\Delta - 2t)$-edge-colouring of $G_t$, which combines with the $2t$ colours of $F_1, \dots, F_t$ into a proper $\Delta$-edge-colouring of $G$.
+\end{enumerate}
