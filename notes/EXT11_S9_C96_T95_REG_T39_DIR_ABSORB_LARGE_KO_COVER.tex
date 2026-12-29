@@ -1,0 +1,8 @@
+\section{KO Cover Edges Reduction (Lemma 11.1)}
+We reduce \texttt{CoverEdgesStatement} to three flat child proof cards:
+\begin{enumerate}
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_COVER\_TILLSON}: Tillson's decomposition of $K_m^*$ into $m$ edge-disjoint directed Hamilton paths ($m \ge 8$).
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_COVER\_THM62}: Robust outexpander Hamilton cycle theorem (K\"uhn--Osthus Theorem 6.2).
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_COVER\_STEP}: Single-step path contraction and Hamilton cycle covering (\texttt{PathCoverStepStatement}).
+\end{enumerate}
+Padding $V_0$ to a superset $V_0'$ of size $m \in [8, \varepsilon n]$, applying Tillson's decomposition to $K_{V_0'}^*$, and iteratively invoking the single-step path-covering lemma $m$ times while deleting the edges of previously constructed Hamilton cycles yields $m \le \varepsilon n$ edge-disjoint directed Hamilton cycles covering every edge of $D[V_0]$.
