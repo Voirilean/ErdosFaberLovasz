@@ -1,0 +1,22 @@
+\section{Vu Colouring: Lov\'asz Local Lemma Finishing Blow}
+
+\subsection{Goal}
+Prove \texttt{FinishStateTheorem}: given a partial \texttt{ColoringState} $s$ on a finite graph $G = (V, E)$ with lists $L : V \to \mathcal{P}(C)$ and $k > 0$ satisfying \texttt{RoundBounds} with $\tau / a \le 1/8$, extend $s$ to a proper $L$-colouring $f : V \to C$ preserving all already assigned colours.
+
+\subsection{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Product distribution:} For each $x \in V$, define a probability distribution $q_x$ on $C$: if $s.\mathrm{color}(x) = \mathrm{some}\, c_0$, let $q_x = \delta_{c_0}$; if $s.\mathrm{color}(x) = \mathrm{none}$, let $q_x(c) = s.\mathrm{weight}(x, c) / k$. Let $\mu(f) = \prod_{x \in V} q_x(f(x))$ be the product law on $\Omega = V \to C$. Every $f$ with $\mu(f) > 0$ satisfies $f(x) \in L(x)$, preserves all pre-assigned colours, and has no monochromatic edge incident to a pre-coloured vertex (by \texttt{s.proper} and \texttt{s.blocked}).
+  \item \textbf{Bad events and weights:} Fix a linear order on $V$ and define the finite set $\mathcal{B}$ of triples $e = (x, y, c)$ with $xy \in E(G)$, $x < y$, $s.\mathrm{color}(x) = s.\mathrm{color}(y) = \mathrm{none}$, and $s.\mathrm{weight}(x, c), s.\mathrm{weight}(y, c) > 0$. Let $A_e = \{f \in \Omega \mid f(x) = c \land f(y) = c\}$, so $P(A_e) = q_x(c) q_y(c)$, and set the LLL weight $x_e = 2 q_x(c) q_y(c)$.
+  \item \textbf{Verification of the asymmetric LLL condition:} By \texttt{RoundBounds} and $\tau / a \le 1/8$, whenever $q_v(c) > 0$ we have $\sum_{w \in N_G(v)} q_w(c) \le \tau / a \le 1/8$. Consequently, $x_e \le 2 (1/8)^2 = 1/32 < 1$, and for each vertex $v \in V$,
+  \[
+    \sum_{e' \in \mathcal{B},\, v \in \mathrm{supp}(e')} x_{e'}
+    \le \sum_{c' : q_v(c') > 0} 2 q_v(c') \sum_{w \in N_G(v)} q_w(c')
+    \le \frac{1}{4} \sum_{c'} q_v(c') = \frac{1}{4}.
+  \]
+  Summing over $v \in \{x, y\}$ gives $\sum_{e' \in \Gamma(e)} x_{e'} \le 1/2$, whence by Weierstrass's inequality
+  \[
+    \prod_{e' \in \Gamma(e)} (1 - x_{e'}) \ge 1 - \sum_{e' \in \Gamma(e)} x_{e'} \ge \frac{1}{2},
+  \]
+  and therefore $P(A_e) \le x_e \prod_{e' \in \Gamma(e)} (1 - x_{e'})$.
+  \item \textbf{Conclusion:} By the finite asymmetric Lov\'asz Local Lemma on $(\Omega, \mu)$, $P(\bigcap_{e \in \mathcal{B}} A_e^c) > 0$, so there exists $f \in \Omega$ with $\mu(f) > 0$ avoiding all bad events $A_e$. Such $f$ is a proper $L$-colouring extending $s$.
+\end{enumerate}
