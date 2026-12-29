@@ -1,0 +1,46 @@
+\section*{Molloy--Reed Theorem 6.4: Talagrand's Inequality for Certifiable Lipschitz Functions}
+
+\paragraph{Statement.}
+Formalizes \texttt{ErdosFaberLovasz.Specs.Molloy64Tools.TalagrandStatement}:
+for any finite set $V$, integers $k \ge 1$ and $r \ge 1$, a $1$-Lipschitz, $r$-certifiable
+function $f : (V \to \mathrm{Fin}\,k) \to \mathbb{N}$ on the uniform product space
+$V \to \mathrm{Fin}\,k$, and any real $t \ge 30(\sqrt{r\,\mathbb{E}[f]} + r)$,
+\[
+  \Pr\bigl[|f - \mathbb{E}[f]| \ge t\bigr]
+  \le 4 \exp\!\left(-\frac{t^2}{32\,r\,(\mathbb{E}[f] + t)}\right).
+\]
+
+\paragraph{Proof Outline.}
+\begin{enumerate}
+  \item \textbf{Calculus and weighted H\"older inequalities.}
+  We prove $e^{2u - u^2} \le 2e^u - 1$ for $u \in [0, 1]$ via monotonicity of its derivative
+  and $1 - u \le e^{-u}$, and deduce that for every $r \in (0, 1]$ there exists
+  $\lambda \in [0, 1]$ with $r^{-\lambda} e^{(1-\lambda)^2 / 4} \le 2 - r$.
+  Weighted AM--GM yields the finite H\"older inequality
+  $\sum u_x^\lambda v_x^{1-\lambda} \le (\sum u_x)^\lambda (\sum v_x)^{1-\lambda}$.
+
+  \item \textbf{Talagrand's convex distance inequality (\texttt{talagrand\_convex\_dist\_ineq}).}
+  On $\mathrm{Fin}\,n \to \mathrm{Fin}\,k$, define the convex distance
+  $d_T(\sigma, A) = \sup_{\|\alpha\|_2 \le 1,\,\alpha \ge 0} \min_{\tau \in A} \sum_{\tau_i \ne \sigma_i} \alpha_i$.
+  Induction on $n$ proves $\mathbb{E}[\exp(d_T(\sigma, A)^2 / 4)] \le 1 / \Pr[A]$:
+  slicing $A$ by the first coordinate into $A_c$ and its projection $A_{\mathrm{all}}$,
+  Cauchy--Schwarz and convexity of $z \mapsto z^2$ give
+  $d_T((c, \sigma'), A)^2 \le \lambda d_T(\sigma', A_c)^2 + (1-\lambda) d_T(\sigma', A_{\mathrm{all}})^2 + (1-\lambda)^2$,
+  after which weighted H\"older and $x(2-x) \le 1$ close the induction.
+
+  \item \textbf{Certifiable $1$-Lipschitz reduction (\texttt{talagrand\_two\_sets}).}
+  Transporting via $V \simeq \mathrm{Fin}\,|V|$, for integers $b < m$, any $\sigma$ with
+  $f(\sigma) \ge m$ has a certificate $S$ of size $|S| \le rm$. Changing coordinates in
+  $D = \{x \in S : \tau(x) \ne \sigma(x)\}$ from any $\tau$ with $f(\tau) \le b$ to $\sigma$
+  forces $|D| \ge m - b$ by $1$-Lipschitzness, so the uniform weight $\alpha = |S|^{-1/2}\mathbf{1}_S$
+  yields $d_T(\sigma, \{f \le b\}) \ge (m - b) / \sqrt{rm}$, and therefore
+  $\Pr[f \le b]\cdot\Pr[f \ge m] \le \exp(-(m-b)^2 / (4rm))$.
+
+  \item \textbf{Median-to-mean transfer (\texttt{abs\_mean\_sub\_median\_le} and \texttt{talagrand}).}
+  Let $M$ be the least integer with $\Pr[f \le M] \ge 1/2$ (so also $\Pr[f \ge M] \ge 1/2$
+  and $M \le 2\mathbb{E}[f]$ by Markov's inequality). Writing $\mathbb{E}[f] - M = \mathbb{E}[(f-M)_+] - \mathbb{E}[(M-f)_+]$
+  and summing the exponential tails of $(f-M)_+$ and $(M-f)_+$ via a geometric series from
+  $\lfloor 4L \rfloor + 1$ with $L = \sqrt{rM} + r$ yields $|\mathbb{E}[f] - M| \le 8L \le \frac{2}{5}t$.
+  Applying the upper and lower median tails at $s = \lceil t - |\mathbb{E}[f] - M| \rceil \ge \frac{3}{5}t$
+  gives the final two-sided bound around $\mathbb{E}[f]$.
+\end{enumerate}
