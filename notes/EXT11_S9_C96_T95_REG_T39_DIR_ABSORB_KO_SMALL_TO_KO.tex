@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\title{Section 11 assembly: small-degree absorber $+$ approximate decomposition $+$ edge cover $\Rightarrow$ DirectedKO}
+\author{Card \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_KO\_SMALL\_TO\_KO}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target statement}
+
+The card proves, in
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbKOAux},
+\[
+  \texttt{SmallToKOStatement} \;:=\;
+  \texttt{SmallDegreeRobustAbsorberStatement} \to
+  \texttt{ApproxKOStatement} \to
+  \texttt{CoverEdgesStatement} \to
+  \texttt{DirectedKOStatement}.
+\]
+
+Here \texttt{DirectedKOStatement} is Theorem~1.1 of K\"uhn--Osthus
+(\emph{Hamilton decompositions of regular expanders: applications},
+arXiv:1203.0659; equivalently Theorem~1.2 of
+\emph{Hamilton decompositions of regular expanders: a proof of Kelly's
+conjecture for large tournaments}, arXiv:1202.6219).  The three
+hypotheses formalize:
+\begin{itemize}
+  \item Lemma~11.2 of arXiv:1202.6219 (K\"uhn--Osthus) in its
+    small-degree regime $1 \le k \le \gamma n$
+    (\texttt{SmallDegreeRobustAbsorberStatement});
+  \item Theorem~1.3 of arXiv:1202.6219 / arXiv:1203.0659 (approximate
+    Hamilton decomposition, \texttt{ApproxKOStatement});
+  \item Lemma~11.1 of arXiv:1202.6219 (cover all arcs inside a small
+    exceptional set by at most $\varepsilon n$ Hamilton cycles,
+    \texttt{CoverEdgesStatement}).
+\end{itemize}
+
+\section*{Proof outline (K\"uhn--Osthus, Section 11)}
+
+The proof follows the assembly at the end of Section~11 of
+arXiv:1202.6219 (Proof of Theorem~1.2), specialized to the three
+abstract hypotheses.
+
+\paragraph{Parameter choice.}
+Given $\alpha \in (0,1)$ set
+\[
+  \tau := \min\bigl(\tau_{\mathrm{abs}}(\alpha),\;
+  \tau_{\mathrm{approx}}(\alpha/2),\; \alpha/4\bigr).
+\]
+For $\nu \le \tau$ choose
+\[
+  \delta_0 := \min(\alpha/64,\nu/64,1/2),\qquad
+  \varepsilon := \min(\alpha/32,\nu/32,1/2),\qquad
+  \eta := \min(\gamma,1/2),
+\]
+where $\gamma$ is the small-degree threshold supplied by the absorber
+hypothesis for $\delta_0$.  Let $N_\gamma$ satisfy
+$\gamma N_\gamma \ge 1$ and take
+$n_0 := \max(n_{\mathrm{abs}}, n_{\mathrm{cover}}, n_{\mathrm{approx}}, N_\gamma)$.
+The extra threshold $N_\gamma$ guarantees that in the degenerate case
+$k=0$ the leftover Hamilton cycle has degree $1 \le \gamma n$.
+
+\paragraph{Blocks.}
+Let $D$ be an $r$-regular loopless robust $(\nu,\tau)$-outexpander on
+$n$ vertices with $r \ge \alpha n$.
+
+\begin{enumerate}
+  \item Apply the small-degree absorber hypothesis to $D$ with
+    $\delta_0$.  This yields a regular absorber $A \subseteq D$ of
+    degree $r_a \le \delta_0 n$ and an exceptional set $V_0$ with
+    $|V_0| \le \delta_0 n$ absorbing every $h$-regular subdigraph
+    disjoint from $A$ with no arcs inside $V_0$, for
+    $1 \le h \le \gamma n$.
+  \item Put $R := D \setminus A$.  Since $r_a \le \delta_0 n$ and
+    $\delta_0 \le \nu/2$, $R$ is still a robust
+    $(\nu/2,\tau)$-outexpander (each vertex loses exactly $r_a$
+    in-neighbours) of degree $r - r_a \ge \alpha n - \delta_0 n \ge
+    \alpha n/2$.
+  \item Apply the cover hypothesis to $R$ with parameters
+    $(\alpha/2,\varepsilon,\nu/2,\tau)$ and exceptional set $V_0$.
+    This gives $t \le \varepsilon n$ pairwise disjoint Hamilton cycles
+    $C^{\mathrm{cov}}_0,\dots,C^{\mathrm{cov}}_{t-1}$ of $R$ covering
+    every arc of $R$ inside $V_0$.  Put $U := \bigcup_i C^{\mathrm{cov}}_i$
+    and $R_1 := R \setminus U$.
+  \item $R_1$ is $(r - r_a - t)$-regular and still a robust
+    $(\nu/2,\tau)$-outexpander: each vertex loses $r_a + t \le
+    (\delta_0+\varepsilon)n \le \nu n/2$ in-neighbours, and the
+    semidegree is at least
+    $r - r_a - t \ge \alpha n - (\alpha/64+\alpha/32)n \ge \alpha n/2$.
+    Moreover $R_1$ contains no arc inside $V_0$.
+  \item Apply the approximate decomposition hypothesis to $R_1$ with
+    parameters $(\alpha/2,\nu/2,\tau,\eta)$.  This yields $k$ pairwise
+    disjoint Hamilton cycles $C^{\mathrm{ap}}_0,\dots,C^{\mathrm{ap}}_{k-1}$
+    of $R_1$ with $(1-\eta)(r-r_a-t) \le k \le r-r_a-t$.
+    The leftover degree $d := r - r_a - t - k$ satisfies
+    $d \le \eta(r-r_a-t) \le \eta n \le \gamma n$.
+  \item \textbf{Degenerate case $d=0$.}  Then $k = r - r_a - t \ge 1$
+    and we choose $H := C^{\mathrm{ap}}_{k-1}$ (a single Hamilton
+    cycle, i.e.\ a $1$-regular subdigraph) and use the remaining $k-1$
+    cycles as the approximate block.  Since $N_\gamma$ was included in
+    $n_0$, we have $1 \le \gamma n$, so $H$ satisfies the absorber's
+    degree hypothesis.
+  \item \textbf{Non-degenerate case $d \ge 1$.}  Set
+    $H := R_1 \setminus \bigcup_i C^{\mathrm{ap}}_i$, a $d$-regular
+    subdigraph with $1 \le d \le \gamma n$, and keep all $k$ cycles.
+  \item In both cases $H \subseteq R_1 \subseteq R = D\setminus A$,
+    so $H$ is disjoint from $A$ and has no arcs inside $V_0$.  The
+    absorber hypothesis therefore gives a Hamilton decomposition of
+    $A \cup H$ into $r_a + h$ directed Hamilton cycles, where
+    $h = \max(d,1)$.
+\end{enumerate}
+
+\paragraph{Assembling the decomposition.}
+The cycles of the three blocks are pairwise edge-disjoint and their
+union is all of $D$:
+\[
+  D = (A \cup H) \,\sqcup\, \bigcup_i C^{\mathrm{ap}}_i \,\sqcup\,
+      \bigcup_i C^{\mathrm{cov}}_i .
+\]
+The total number of cycles is
+\[
+  (r_a + h) + k' + t = r,
+\]
+where $k' := k$ and $h := d$ if $d \ge 1$, and $k' := k-1$ and
+$h := 1$ if $d = 0$ (using $k = r - r_a - t$ in the latter case).
+Combining the three decompositions with the finite-digraph bookkeeping
+lemmas (union of decompositions of disjoint subdigraphs) yields
+\texttt{HasDirHamiltonDecomposition}$(D,r)$, proving
+\texttt{DirectedKOStatement}.
+
+\section*{Formalization notes}
+
+The implementation in
+\texttt{Impl/.../Absorb/Large/KO/Absorb/SmallToKO/Main.lean} contains
+the following reusable private lemmas:
+\begin{itemize}
+  \item basic degree bookkeeping for \texttt{dOut}/\texttt{dIn}
+    (union of disjoint arc sets, set difference for subsets, and
+    $d^+(D) \le |V(D)|$);
+  \item regularity of $D \setminus A$ for a regular subdigraph $A$,
+    and of a disjoint union of regular subdigraphs;
+  \item every directed Hamilton cycle has in- and out-degree $1$ at
+    every vertex, and a union of $t$ pairwise disjoint Hamilton
+    cycles is $t$-regular;
+  \item deletion stability of robust outexpansion: deleting a
+    subdigraph with at most $q$ in-arcs at each vertex preserves
+    $(\nu',\tau)$-expansion whenever $(q : \mathbb{R}) \le
+    (\nu-\nu')|V|$;
+  \item \texttt{hasDirHamiltonDecomposition\_union}: decompositions of
+    two disjoint subdigraphs combine into a decomposition of their
+    union.
+\end{itemize}
+No \texttt{sorry}, \texttt{admit}, \texttt{axiom} or
+\texttt{native\_decide} is used.  The target theorem
+\texttt{small\_to\_ko} is proved with the default axioms of Lean 4 and
+Mathlib.
+
+\end{document}
