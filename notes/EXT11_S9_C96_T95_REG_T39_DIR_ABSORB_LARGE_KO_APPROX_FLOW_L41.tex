@@ -1,0 +1,27 @@
+\section*{Lemma 4.1 (Osthus--Staden): Prescribed Almost Regular Degree Sequence in a Robust Outexpander}
+
+\begin{proof}
+We take $n_0 = 3$. Given a robust $(\nu,\tau)$-outexpander $G$ on $n \ge 3$ vertices with minimum semidegree $\delta^0(G) \ge \alpha n$, a multidigraph $Q$ with $Q(x,y) \ge q$ on all $(x,y) \in G$, and balanced degree sequences $n^+, n^- : V \to \mathbb{N}$ satisfying $(1-\varepsilon)\rho n \le n^\pm(x) \le (1+\varepsilon)\rho n$ with $\rho \le q \nu^2 / 3$, we establish the existence of a spanning sub-multidigraph $Q' \le Q$ with $d_{Q'}^+(x) = n^+(x)$ and $d_{Q'}^-(y) = n^-(y)$ in two steps.
+
+\paragraph{1. Supply--demand criterion.}
+By considering a maximum-weight feasible sub-multidigraph $Q' \le Q$ (with $d_{Q'}^+ \le n^+$ and $d_{Q'}^- \le n^-$) and running BFS alternating-path layers from $\{a : d_{Q'}^+(a) < n^+(a)\}$, any unsaturated vertex in the reachable right-hand layer yields a vertex-disjoint alternating path whose augmentation increases the total weight by $1$, contradicting maximality. Hence a desired $Q'$ exists whenever
+\[
+\sum_{x \in S} n^+(x) \le \sum_{x \in S, y \in T} Q(x,y) + \sum_{y \in V \setminus T} n^-(y)
+\qquad \forall S, T \subseteq V.
+\]
+
+\paragraph{2. Verification of the cut condition.}
+Write $s = |S|$, $t = |T|$, and note $\sum_{x \in S, y \in T} Q(x,y) \ge q\, e_G(S,T)$.
+\begin{itemize}
+\item If $s + t - n + 2\varepsilon n \le 0$, then $\sum_{x \in S} n^+(x) - \sum_{y \notin T} n^-(y) \le \rho n\bigl(s(1+\varepsilon) - (n-t)(1-\varepsilon)\bigr) \le \rho n(s+t-n+2\varepsilon n) \le 0$.
+\item Otherwise $s + t > (1 - 2\varepsilon)n$. If $s \le \tau n$, then $|V \setminus T| < (\tau + 2\varepsilon)n$, so every $x \in S$ has at least $(\alpha - \tau - 2\varepsilon)n$ out-neighbours in $T$, giving $q\,e_G(S,T) \ge q s (\alpha - \tau - 2\varepsilon)n \ge \frac{2}{3} q s \nu^2 n \ge \sum_{x \in S} n^+(x)$.
+\item If $s \ge (1-\tau)n$, then $|V \setminus S| \le \tau n$, so every $y \in T$ has at least $(\alpha - \tau)n$ in-neighbours in $S$, giving $q\,e_G(S,T) \ge q t (\alpha - \tau)n \ge \sum_{y \in T} n^-(y) \ge \sum_{x \in S} n^+(x) - \sum_{y \notin T} n^-(y)$.
+\item Finally, if $\tau n < s < (1-\tau)n$, robust outexpansion gives $|RN_{\nu,G}^+(S)| \ge s + \nu n$, so $R := RN_{\nu,G}^+(S) \cap T$ has size $|R| \ge (s + t - n) + \nu n$. Every vertex of $R$ has at least $\nu n$ in-neighbours in $S$, whence
+\[
+\sum_{x \in S, y \in T} Q(x,y) \ge q \nu n\bigl((s+t-n)+\nu n\bigr)
+\ge \frac{q\nu^2}{3} n\bigl((s+t-n)+2\varepsilon n\bigr)
+\ge \sum_{x \in S} n^+(x) - \sum_{y \notin T} n^-(y).
+\qedhere
+\]
+\end{itemize}
+\end{proof}
