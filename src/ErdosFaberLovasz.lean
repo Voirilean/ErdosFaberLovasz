@@ -8,6 +8,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec10.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec10.Prop103.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec10.Prop103.Prob
 import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Step10
+import ErdosFaberLovasz.Impl.Ext11.Sec11.TypeA1.Steps13
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma712
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma713
 import ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma77
