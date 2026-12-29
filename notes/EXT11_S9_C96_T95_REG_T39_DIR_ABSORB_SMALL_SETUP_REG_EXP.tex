@@ -1,0 +1,56 @@
+\section{Proof of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_REG\_EXP}}
+
+We formalize the expander half of K\"uhn--Osthus Lemma~5.1
+(\texttt{arXiv:1202.6219}; originally Lemma~14 of K\"uhn--Osthus--Treglown,
+\emph{Hamiltonian degree sequences in digraphs}, JCTB 100 (2010)),
+proving \texttt{ReducedExpanderStatement} in \texttt{Main.lean}
+(\texttt{reduced\_expander}).
+
+Let $n = |V|$, and let $(D, G', P)$ be a clean regularity partition with
+parameters $d, \varepsilon$, clusters $V_i = P.\mathrm{cl}\,i$ of size $m \ge 1$
+($i \in \mathrm{Fin}\,L$), and exceptional set $V_0 = P.\mathrm{exc}$, so that
+$n = |V_0| + Lm$ and $|V_0| \le \varepsilon n$. Let
+$R = \mathrm{reducedDigraph}\,\varepsilon\,d\,P\,D$; thus $(i,j) \in R$ iff
+$i \ne j$, $(V_i, V_j)_D$ is $\varepsilon$-regular and has density at least $d$.
+
+\paragraph{Step 1: the cluster union is a valid expander set.}
+Let $S \subseteq \mathrm{Fin}\,L$ satisfy $2\tau L \le |S| \le (1-2\tau)L$ and
+put $U = \bigcup_{i \in S} V_i$; then $|U| = |S| m$. Since
+$(1-\varepsilon)n \le Lm \le n$ and $\varepsilon \le \frac12$, we get
+$\tau n \le 2\tau(1-\varepsilon)n \le |U| \le (1-2\tau)n \le (1-\tau)n$.
+As $D$ is a robust $(\nu,\tau)$-outexpander,
+$|RN^+_{\nu,D}(U)| \ge |U| + \nu n$.
+
+\paragraph{Step 2: vertices of the robust outneighbourhood outside $V_0$ land in
+$T = RN^+_{\nu/2, R}(S)$.}
+Let $x \in RN^+_{\nu,D}(U) \setminus V_0$ and let $j$ be the cluster index with
+$x \in V_j$. Since $G' \subseteq D$ and
+$d^-_{G'}(x) > d^-_D(x) - (d+\varepsilon)n$, the number of $G'$-in-neighbours of
+$x$ inside $U$ satisfies
+\[
+  |N^-_{G'}(x) \cap U| \ge |N^-_D(x)\cap U| - (d+\varepsilon)n
+  \ge (\nu - d - \varepsilon)n \ge \tfrac{\nu}{2}\, n .
+\]
+Every such in-neighbour lies in some $V_i$ with $i \in S$. If $i = j$ this is
+impossible because $G'$ has no arcs inside a cluster; if $i \ne j$ then the
+arc-wise clause of the clean partition gives $(i,j) \in R$. Hence, setting
+$A = N^-_R(j)\cap S$, we have $N^-_{G'}(x)\cap U \subseteq \bigcup_{i \in A} V_i$,
+and since $|V_i| = m$,
+\[
+  \tfrac{\nu}{2}\, n \le |N^-_{G'}(x)\cap U| \le |A|\, m ,
+\]
+while $n \ge Lm$; therefore $|A| \ge \frac{\nu}{2} L$, i.e.\ $j \in T$.
+
+\paragraph{Step 3: counting.}
+Step 2 gives $RN^+_{\nu,D}(U) \subseteq V_0 \cup \bigcup_{j\in T} V_j$, hence
+\[
+  |S| m + \nu n \le |RN^+_{\nu,D}(U)| \le |V_0| + |T| m \le \varepsilon n + |T| m .
+\]
+Using $\varepsilon \le \nu/2$ and $n \ge Lm$,
+\[
+  |T|\, m \ge |S| m + (\nu-\varepsilon)n \ge |S| m + \tfrac{\nu}{2} n
+  \ge \bigl(|S| + \tfrac{\nu}{2} L\bigr) m .
+\]
+Dividing by $m > 0$ yields $|RN^+_{\nu/2, R}(S)| \ge |S| + \frac{\nu}{2} L$.
+Finally $\frac{\nu}{2} \le \tau \le 2\tau$ and $2\tau < 1$ by hypothesis, so
+$R$ is a robust $(\nu/2, 2\tau)$-outexpander.
