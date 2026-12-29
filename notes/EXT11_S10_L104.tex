@@ -1,0 +1,12 @@
+\section{Lemma 10.4: Regularising Reservoir (\texttt{EXT11\_S10\_L104})}
+
+We decompose Lemma~10.4 of Kang--Kelly--K\"uhn--Methuku--Osthus (arXiv:2101.04698v3, Section~10.1, pp.~35--36)
+into two flat parallel sub-cards:
+\begin{enumerate}
+  \item \texttt{EXT11\_S10\_L104\_LOV}: Theorem~4.7 (Lov\'asz's $(g,f)$-factor theorem, p.~10),
+  formalised as \texttt{ErdosFaberLovasz.Specs.LovaszGFFactor.LovaszGFFactorStatement}.
+  \item \texttt{EXT11\_S10\_L104\_RED}: Section~10.1 construction of $R_{\mathrm{reg}} = R' \cup R''$
+  and verification of the regularising reservoir bounds assuming Theorem~4.7.
+\end{enumerate}
+The main declaration \texttt{ErdosFaberLovasz.Impl.Ext11.Sec10.Lemma104.Main.lemma104}
+directly combines these two results.
