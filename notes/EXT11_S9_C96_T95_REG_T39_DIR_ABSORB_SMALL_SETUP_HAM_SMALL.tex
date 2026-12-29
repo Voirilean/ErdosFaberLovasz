@@ -1,0 +1,74 @@
+\section{Hamilton Cycles in Robust Outexpanders: the Small-$\tau$ Regime}
+
+\paragraph{Target statement.}
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallSetupHamAux.SmallTauHamStatement}:
+for every $\alpha \in (0,1)$ there is $\tau_0 \in (0, 1/2)$ such that for all reals
+$0 < \tau \le \tau_0$ and $0 < \nu \le \tau$ there is $L_{\mathrm{ham}} \ge 7$ such that, for every
+$L \ge L_{\mathrm{ham}}$, every loopless robust $(\nu,\tau)$-outexpander $R$ on $\mathrm{Fin}\,L$
+with minimum semidegree at least $\alpha L$ contains a spanning directed Hamilton cycle in the
+rotation form: there is a bijection $f : \mathrm{Fin}\,L \simeq \mathrm{Fin}\,L$ with
+$(f(i), f(i+1 \bmod L)) \in R$ for all $i \in \mathrm{Fin}\,L$.
+This is Theorem 16 of D.~K\"uhn, D.~Osthus and A.~Treglown, \emph{Hamiltonian degree sequences
+in digraphs}, J. Combin. Theory Ser.~B 100 (2010) 367--380; equivalently Theorem 6.2 of
+D.~K\"uhn and D.~Osthus (arXiv:1202.6219) and Theorem 4.6 of D.~Osthus and K.~Staden
+(arXiv:1206.2810).
+
+\paragraph{Reduction.}
+The card is split into a single child card, which supplies the extraction statement
+\texttt{ErdosFaberLovasz.Specs.Thm39MergeT46Aux.ConnectedFactorStatement} (the contract of the
+card \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_FAC}): from a diregularity
+partition of a robust outexpander whose reduced digraph is a robust
+$(\nu/4, 3\tau)$-outexpander, it produces a spanning 1-factor $F \subseteq G$ together with
+pairwise disjoint $(\varepsilon_{\mathrm{out}}, d_i)$-superregular cluster pairs $(A_i, B_i)$
+in $G'$ on which $F$ restricts to perfect matchings and across which $F$ is connected.
+The reduction proof \texttt{Impl/\dots/Absorb/Small/Setup/Ham/Small/Main.lean} has two parts.
+
+\emph{Part 1: assembly of Theorem 4.6 of Osthus--Staden in the regime $100\tau \le \alpha$.}
+Given $\alpha \in (0,1)$, $0 < \nu \le \tau$ with $100\tau \le \alpha$, set
+\[
+ d := \min\{\alpha/100,\ \nu/20\},\qquad
+ \varepsilon_{\mathrm{out}} := d^{10}/10^{6},\qquad
+ \varepsilon := \min\Big\{\min\{\nu^{2}/400,\ d/200\},\ \min\{\nu^{2}\varepsilon_{\mathrm{out}}^{2}/10^{6},\ 1/2\}\Big\}.
+\]
+Then $0 < d < 1$, $d \le \alpha/100$, $20d \le \nu$, $0 < \varepsilon_{\mathrm{out}} < 1$,
+$10^{6}\varepsilon_{\mathrm{out}} \le d^{10}$, and $0 < \varepsilon < 1$ with
+$200\varepsilon \le \nu^{2}$, $100\varepsilon \le d$ and
+$10^{6}\varepsilon \le \nu^{2}\varepsilon_{\mathrm{out}}^{2}$; moreover $12\tau \le 1$.
+Let $M_0$ be the number-of-clusters threshold of Lemma 3.5 below, put
+$M' := \max\{1, M_0\}$, and let $m_0 \ge 3$ be the cluster-size threshold of the merging lemma.
+For $n \ge n_0$, where $n_0$ is the maximum of the three thresholds below, one applies:
+\begin{enumerate}
+  \item Lemma 3.3 (degree form of the diregularity lemma, mainline
+        \texttt{Impl.Thm39MergeT46.L33.Main.lemma33}) with parameters $(\varepsilon, M')$:
+        it gives $L$, $m$, an equal partition $P$ of $V$ into $L$ clusters of size $m$ and a
+        subdigraph $G' \subseteq G$ with $M' \le L \le M$, $|P.\mathrm{exc}| \le \varepsilon n$,
+        no arcs inside a cluster, out- and in-degrees of $G'$ at least those of $G$ minus
+        $(d+\varepsilon)n$, and $\varepsilon$-regular pairs of density $0$ or at least $d$;
+  \item Lemma 3.5 (mainline \texttt{Impl.Thm39MergeT46.L35.Main.lemma35}) with parameters
+        $(\varepsilon, d, d, \nu, \tau)$: since $G$ is a robust $(\nu,\tau)$-outexpander, the
+        upper reduced digraph $R' := \texttt{reducedHighGraph}\ \varepsilon\ d\ P\ G'$ is a
+        robust $(\nu/4, 3\tau)$-outexpander;
+  \item the child statement \texttt{ConnectedFactorStatement} with
+        $(\alpha, \nu, \tau, d, \varepsilon, \varepsilon_{\mathrm{out}}, M', M, m_0)$:
+        it gives a spanning 1-factor $F \subseteq G$ and pairwise disjoint
+        $(\varepsilon_{\mathrm{out}}, d_i)$-superregular pairs $(A_i, B_i)$ in $G'$ with
+        $d \le d_i \le 1$, $|A_i| = |B_i| \ge m_0$, $F$ matching $A_i$ onto $B_i$, and the
+        connectivity condition on $F$-invariant sets;
+  \item the superregular merging lemma (mainline
+        \texttt{Impl.Thm39MergeT46.Mrg.Main.superreg\_merge}) with parameters
+        $(\varepsilon_{\mathrm{out}}, d)$ and the same $m_0$: the connected 1-factor with
+        superregular cluster matchings yields a directed Hamilton cycle $C$ of $G$.
+\end{enumerate}
+This proves \texttt{Theorem46Statement} from \texttt{ConnectedFactorStatement}.
+
+\emph{Part 2: bridge to the small-$\tau$ regime and to the rotation form.}
+Take $\tau_0 := \min\{\alpha/100, 1/4\}$; then $0 < \tau_0 < 1/2$ and $100\tau \le \alpha$
+whenever $\tau \le \tau_0$. Theorem 4.6 with $n_0 \ge 3$ therefore applies to every
+$L \ge \max\{7, n_0\}$ and produces a directed Hamilton cycle $C$ of $R$. By definition of
+\texttt{IsDirHamiltonCycle} there is a bijection
+$f : \mathrm{Fin}\,(\mathrm{card}\,\mathrm{Fin}\,L) \simeq \mathrm{Fin}\,L$ with
+$C = \{(f(x), f(x+1 \bmod \mathrm{card}\,\mathrm{Fin}\,L))\}$. Transporting $f$ along
+$\mathrm{card}\,\mathrm{Fin}\,L = L$ and using that the cyclic successor on
+$\mathrm{Fin}\,(\mathrm{card}\,\mathrm{Fin}\,L)$ agrees with \texttt{cycSucc} on
+$\mathrm{Fin}\,L$ gives the required bijection $f' : \mathrm{Fin}\,L \simeq \mathrm{Fin}\,L$
+with $(f' i, f'(\mathrm{cycSucc}\ i)) \in C \subseteq R$.
