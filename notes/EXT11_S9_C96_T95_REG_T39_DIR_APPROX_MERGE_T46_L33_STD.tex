@@ -1,0 +1,56 @@
+\section*{Standard Diregularity Lemma (Alon--Shapira)}
+
+We formalize the standard Alon--Shapira diregularity lemma
+(\texttt{StandardDiregularityStatement} in
+\texttt{ErdosFaberLovasz.Specs.DiregularityAux}): for every
+$\varepsilon \in (0, 1)$ and $M' \ge 1$, there exist $M \ge M'$ and
+$n_0 \ge 3$ such that every digraph $D$ on $n \ge n_0$ vertices admits an
+\texttt{EqualPartition} $P$ into $L$ equal-sized clusters $V_1,\dots,V_L$
+of size $m$ and an exceptional set $V_0 = P.\mathrm{exc}$ satisfying
+$M' \le L \le M$, $|V_0| \le \varepsilon n$, and at most
+$\varepsilon L^2$ ordered off-diagonal pairs $(i,j)$ failing
+$\varepsilon$-regularity.
+
+\subsection*{Proof Outline (Directed Energy Increment)}
+
+\begin{enumerate}
+\item \textbf{Directed index (energy).}
+For an equal partition $P$ with $L \ge 1$ clusters of size $m \ge 1$, set
+\[
+  q(P) \;=\; \frac{1}{L^2} \sum_{i,j \in \mathrm{Fin}\,L} d_D(V_i, V_j)^2 \;\in\; [0, 1].
+\]
+For any fiber partitions of $(A, B)$ induced by maps $f : V \to \alpha$
+and $g : V \to \beta$, the variance identity gives
+\[
+  \sum_{a,b} \frac{|A_a||B_b|}{|A||B|}\, d_D(A_a, B_b)^2
+  \;=\; d_D(A, B)^2 + \sum_{a,b} \frac{|A_a||B_b|}{|A||B|}\bigl(d_D(A_a, B_b) - d_D(A, B)\bigr)^2.
+\]
+Hence weighted energy is monotone under arbitrary refinements, and any
+$\varepsilon$-irregular pair $(A, B)$ with witness $(X, Y)$ gains at
+least $\varepsilon^4$ under any refinement of $\{X, A \setminus X\}$ and
+$\{Y, B \setminus Y\}$.
+
+\item \textbf{Refinement and equitabilisation step.}
+If $P$ has strictly more than $\varepsilon L^2$ irregular ordered
+off-diagonal pairs, pick witness sets $X_{i,j} \subseteq V_i$ and
+$Y_{i,j} \subseteq V_j$ for each such pair. Recording membership in all
+$X_{i,j}$ and $Y_{j,i}$ partitions each $V_i$ into at most $4^L$ atoms
+$A_{i,a}$, raising weighted energy above $q(P) + \varepsilon^5$.
+Choosing a parameter $t \ge \max(\lceil 8/\varepsilon^5 \rceil, \lceil 4T/\varepsilon \rceil, 2)$
+where $T = \lceil 2/\varepsilon^5 \rceil$, and setting
+$m' = \lfloor m / (t \cdot 4^L) \rfloor$ and $s = (t - 1) 4^L$, each
+cluster $V_i$ yields at least $s$ disjoint blocks of exact size $m'$
+contained inside single atoms. Keeping exactly $s$ blocks per cluster
+produces an equal partition $P'$ with $L' = L \cdot s$ clusters of size
+$m'$. Discarding the remaining $m - s m' \le (2/t) m$ vertices per
+cluster adds at most $(2/t) n$ vertices to the exceptional set and
+reduces the weighted energy by at most $1 - (s m'/m)^2 \le 4/t \le \varepsilon^5 / 2$,
+yielding $q(P') > q(P) + \varepsilon^5 / 2$.
+
+\item \textbf{Termination.}
+Starting from $L_0 = M'$ with $|V_0| < L_0 \le (\varepsilon/2) n$, the
+energy $q(P_k) \in [0, 1]$ can increase by more than $\varepsilon^5/2$
+at most $T$ times, so the iteration terminates at some $k \le T$ with
+$M' \le L_k \le L_T =: M$, $|P_k.\mathrm{exc}| \le \varepsilon n$, and
+at most $\varepsilon L_k^2$ irregular pairs.
+\end{enumerate}
