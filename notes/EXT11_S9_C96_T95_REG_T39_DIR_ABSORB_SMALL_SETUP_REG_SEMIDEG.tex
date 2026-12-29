@@ -1,0 +1,13 @@
+\section{Proof of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_REG\_SEMIDEG}}
+
+We formalize the minimum semidegree bound of K\"uhn--Osthus Lemma~5.1 (\texttt{arXiv:1202.6219}), proving \texttt{ReducedSemiDegStatement} in \texttt{Main.lean}.
+
+Fix any cluster index $i \in \mathrm{Fin}\,L$. Since $|V_i| = m > 0$, choose $x \in V_i$. By $r$-regularity of $D$ and the clean regularity partition hypothesis,
+\[
+  d^+_{G'}(x) > r - (d + \varepsilon)n \ge (\alpha - d - \varepsilon)n.
+\]
+Partition the out-arcs of $x$ in $G'$ into those ending in the exceptional set $V_0$ (at most $|V_0| \le \varepsilon n$ arcs) and those ending in $V \setminus V_0$. Every arc $(x, y) \in G'$ with $y \in V_j$ satisfies $j \ne i$ (no intra-cluster arcs in $G'$) and $(i, j) \in R$, and each cluster $V_j$ receives at most $|V_j| = m$ such arcs. Hence
+\[
+  d^+_R(i) \cdot m + \varepsilon n \ge d^+_{G'}(x) > (\alpha - d - \varepsilon)n,
+\]
+so $d^+_R(i) \cdot m > (\alpha - d - 2\varepsilon)n \ge (\alpha/2)n \ge (\alpha/2)Lm$ (using $Lm \le n$ from pairwise disjointness of the $L$ clusters). Dividing by $m > 0$ yields $d^+_R(i) \ge (\alpha/2)L$. The in-degree bound $d^-_R(i) \ge (\alpha/2)L$ is completely symmetric.
