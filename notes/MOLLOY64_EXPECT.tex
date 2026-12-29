@@ -1,0 +1,25 @@
+\section{Expectation Lower Bound for Retained Repeated Colours (\texttt{MOLLOY64\_EXPECT})}
+
+\subsection{Goal}
+Let $G = (V, E)$ be a finite simple graph with maximum degree $\Delta(G) \le \Delta$, let $k \ge 1$, and let $\sigma : V \to \mathrm{Fin}\,k$ be chosen uniformly at random. For each vertex $v \in V$, let $A_v(\sigma)$ be the number of colours appearing on at least one non-edge inside $N_G(v)$, and let $D_v(\sigma)$ be the number of colours in $A_v(\sigma)$ that appear on some neighbour $u \in N_G(v)$ together with a neighbour $z \in N_G(u)$. Writing $\overline{e}(v) = \binom{|N_G(v)|}{2} - e(G[N_G(v)])$ for the number of non-edges in $N_G(v)$, we prove:
+\[
+  \frac{\overline{e}(v)}{k}\left(1 - \frac{1}{k}\right)^{3\Delta}
+  \;\le\; \mathbb{E}[A_v] - \mathbb{E}[D_v].
+\]
+
+\subsection{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Counting non-edges in $N_G(v)$.} Let $\mathcal{N}_v$ be the set of $2$-element non-adjacent subsets $s = \{u, w\} \subseteq N_G(v)$. The complement of $\mathcal{N}_v$ inside $\binom{N_G(v)}{2}$ is in bijection with the edge set of $G[N_G(v)]$ via $s(a, b) \mapsto \{a, b\}$, so $|\mathcal{N}_v| = \overline{e}(v)$.
+  \item \textbf{Pointwise lower bound.} For each $s \in \mathcal{N}_v$, define the forbidden set $F(s) := \bigl(N_G(v) \cup \bigcup_{x \in s} N_G(x)\bigr) \setminus s$. Since $|s| = 2$ and every vertex has degree at most $\Delta$, we have $|F(s)| \le 3\Delta$. Say that $(s, c)$ is \emph{good} for $\sigma$ if $\sigma(x) = c$ for all $x \in s$ and $\sigma(z) \ne c$ for all $z \in F(s)$.
+  \begin{itemize}
+    \item If $(s, c)$ is good for $\sigma$, then $c$ lies in the set $A_v(\sigma) \setminus D_v(\sigma)$: $s$ witnesses $c \in A_v(\sigma)$, and any neighbour $x \in N_G(v)$ with $\sigma(x) = c$ must lie in $s$ (otherwise $x \in F(s)$), whence any neighbour $z \in N_G(x)$ lies outside $s$ (as $s$ is a non-edge) and thus in $F(s)$, giving $\sigma(z) \ne c$.
+    \item For fixed $\sigma$ and $c$, at most one $s \in \mathcal{N}_v$ makes $(s, c)$ good, because any two distinct $2$-element subsets $s_1, s_2 \subseteq N_G(v)$ admit $x \in s_2 \setminus s_1 \subseteq F(s_1)$.
+  \end{itemize}
+  Summing indicators over all $s \in \mathcal{N}_v$ and $c \in \mathrm{Fin}\,k$ therefore yields at most $|A_v(\sigma) \setminus D_v(\sigma)| = A_v(\sigma) - D_v(\sigma)$.
+  \item \textbf{Averaging over $\sigma$.} For fixed $s \in \mathcal{N}_v$ and $c \in \mathrm{Fin}\,k$, the colourings $\sigma$ for which $(s, c)$ is good form a product set with $1$ choice on $s$, $k - 1$ choices on $F(s)$ (disjoint from $s$), and $k$ choices elsewhere. Dividing by $k^{|V|}$ gives probability
+  \[
+    \frac{1}{k^2}\left(1 - \frac{1}{k}\right)^{|F(s)|}
+    \;\ge\; \frac{1}{k^2}\left(1 - \frac{1}{k}\right)^{3\Delta}.
+  \]
+  Summing over all $k$ colours $c$ and all $\overline{e}(v)$ non-edges $s \in \mathcal{N}_v$ gives the desired lower bound on $\mathbb{E}[A_v] - \mathbb{E}[D_v]$.
+\end{enumerate}
