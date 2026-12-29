@@ -46,6 +46,7 @@ import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecompAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuFinish
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuReg
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuTestsOverlap
 import ErdosFaberLovasz.Impl.Thm61.Lem62
 import ErdosFaberLovasz.Impl.Thm61.Molloy64
 import ErdosFaberLovasz.Impl.Thm61.Molloy64.Expect

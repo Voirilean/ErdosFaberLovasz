@@ -1,0 +1,29 @@
+\section{Proof of \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION\_TESTS\_OVERLAP}}
+
+We prove \texttt{CooccurrenceSizeTheorem} in
+\texttt{ErdosFaberLovasz.Impl.Thm61.Kahn46VuTestsOverlap}:
+given $x \neq x'$ and a set $F$ of piece indices where both $x$ and $x'$ are good and satisfy
+$\mathrm{part}(d, i, x) = \mathrm{part}(d, i, x')$, let
+$H_i = \mathrm{highUnion}(d, i, \mathrm{part}(d, i, x))$ and $U = \bigcup_{i \in F} H_i$.
+
+\begin{enumerate}
+  \item \textbf{Pairwise overlap bound}: For $j < i$ in $F$, either $|P_i \cap P_j| \le \omega D$
+  (so $|H_i \cap H_j| \le \omega D$), or $|P_i \cap P_j| > \omega D$, in which case refinement
+  gives $\mathrm{part}(d, i, x) \subseteq P_j$ while eligibility forbids any high partner $B$ of
+  $\mathrm{part}(d, i, x)$ from also lying in $P_j$, forcing $B \cap P_j = \emptyset$ and hence
+  $H_i \cap H_j = \emptyset$.
+
+  \item \textbf{Sum-of-sizes bound}: By double counting over $z \in U$ and comparing each vertex's
+  multiplicity to pairs $j < i$ with $z \in H_i \cap H_j$,
+  $\sum_{i \in F} |H_i| \le |U| + \sum_{i \in F} \sum_{j \in F, j < i} |H_i \cap H_j| \le |U| + r^2 \omega D \le |U| + D$.
+
+  \item \textbf{Row-error bound}: For any $v \in \{x, x'\}$, summing the high-density defect
+  $1 - \mathrm{crossDensity}(A, B) \le \delta$ and regular row error over $i \in F$ gives
+  $|U \setminus N_G(v)| \le \delta \sum_{i \in F} |H_i| + 8 r \sqrt{\rho} D \le \delta |U| + 2 \delta D$.
+  Combined with $|U| \le |N_G(v)| + |U \setminus N_G(v)| \le D + \delta |U| + 2 \delta D$ and
+  $\delta \le 1/4$, we obtain $|U| \le 2D$ and $|U \setminus N_G(v)| \le 4 \delta D$.
+
+  \item \textbf{Co-occurrence bound}: Since
+  $U \subseteq (N_G(x) \cap N_G(x')) \cup (U \setminus N_G(x)) \cup (U \setminus N_G(x'))$
+  and $x \neq x'$, we conclude $|U| \le \mathrm{maxCodegree}(G) + 8 \delta D \le s$.
+\end{enumerate}
