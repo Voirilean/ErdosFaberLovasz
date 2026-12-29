@@ -1,0 +1,17 @@
+\section{Proof of \texttt{MergeKit} (Lemma 4.5 and Theorem 4.6)}
+
+The goal \texttt{MergeKit} is the conjunction of \texttt{Lemma45Statement} and \texttt{Theorem46Statement} from Osthus--Staden (arXiv:1206.2810).
+
+\begin{itemize}
+  \item \textbf{Lemma 4.5:} Reused directly from the verified implementation \texttt{ErdosFaberLovasz.Impl.Thm39MergeL45.Main.lemma45}.
+  \item \textbf{Theorem 4.6:} Given a loopless robust $(\nu, \tau)$-outexpander $G$ of linear minimum semidegree $\ge \alpha n$ with $0 < \nu \le \tau$ and $100\tau \le \alpha$:
+  \begin{enumerate}
+    \item Choose parameters $d = \min(\alpha/100, \nu/20)$, $\varepsilon_{\mathrm{out}} = \min(d^{10}/10^6, 1/2)$, $\varepsilon = \min(\nu^2 \varepsilon_{\mathrm{out}}^2 / 10^6, \nu^2/200, d/1000, 1/2)$, and $\eta_{\mathrm{use}} = 10000\varepsilon / \nu^2$.
+    \item Apply the degree-form diregularity lemma (\texttt{Thm39MergeT46.L33.Main.lemma33}) and robust outexpansion of the reduced digraph (\texttt{Thm39MergeT46.L35.Main.lemma35}) to obtain an equal partition $P$ into $L$ clusters of size $m$ and a cleaned subgraph $G' \subseteq G$ whose upper reduced digraph $R$ is a loopless robust $(\nu/4, 3\tau)$-outexpander with minimum semidegree $\ge (\alpha/2) L$.
+    \item Apply \texttt{Thm39MergeT46.Fac.Red.Main.reduced\_factor\_and\_shift} to get a 1-factor $\sigma$ of $R$ and short left-shifted walks in $R$, and \texttt{Thm39MergeT46.Fac.Trim.Main.superreg\_trim} to trim each cluster $P.\mathrm{cl}(i)$ to $V'(i)$ of size $m' \ge (1 - 5\varepsilon)m$ such that $(V'(i), V'(\sigma(i)))$ is $(10\varepsilon, d_{\mathrm{pair}}(i))$-superregular.
+    \item In \texttt{Walks.lean}, \texttt{PathAbsorb.lean}, and \texttt{BuildPath.lean}, use right-shifted walks (reversing and applying $\sigma^{-1}$ on left-shifted walks) to: (a) insert one connectivity arc across each consecutive pair of left-shifted walks from cluster $0$ to every cluster $b \in \mathrm{Fin}\, L$, balancing each arc via a short right-shifted walk; and (b) absorb every exceptional vertex $v \notin \bigcup_i V'(i)$ via a path $s \to v \to t$ and a short right-shifted balancing walk avoiding heavily used clusters, keeping per-cluster usage $\le \eta_{\mathrm{use}} m'$.
+    \item Set $A_i = V'(i) \setminus \mathrm{usedOut}$ and $B_i = V'(\sigma(i)) \setminus \mathrm{usedIn}$, which satisfy $|A_i| = |B_i| \ge (1 - \eta_{\mathrm{use}}) m'$. By \texttt{SuperregSub.lean}, each $(A_i, B_i)$ is $(\varepsilon_{\mathrm{out}}, d_{\mathrm{pair}}(i))$-superregular and $(20\varepsilon)$-regular with density $\ge d_{\mathrm{pair}}(i)/2$ and minimum degree $\ge (d_{\mathrm{pair}}(i)/4)|A_i|$.
+    \item Apply \texttt{Thm39MergeT46.Fac.Hall.Main.regular\_hall\_matching} to each $(A_i, B_i)$ to obtain a perfect matching $M_i \subseteq G'$. Setting $F = F_{\mathrm{path}} \cup \bigcup_i M_i$ yields a spanning 1-factor $F \subseteq G$ connected across the pairs $(A_i, B_i)$.
+    \item Finally, apply \texttt{Thm39MergeT46.Mrg.Main.superreg\_merge} to merge $F$ into a directed Hamilton cycle $C$ of $G$.
+  \end{enumerate}
+\end{itemize}
