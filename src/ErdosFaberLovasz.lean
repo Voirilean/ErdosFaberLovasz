@@ -171,6 +171,7 @@ import ErdosFaberLovasz.Specs.Thm39OrientAux
 import ErdosFaberLovasz.Specs.Thm39Orientation
 import ErdosFaberLovasz.Specs.Thm39RegPartAux
 import ErdosFaberLovasz.Specs.Thm39SecFiveFinAux
+import ErdosFaberLovasz.Specs.Thm39SecFiveFinPrep
 import ErdosFaberLovasz.Specs.Thm61Fixed
 import ErdosFaberLovasz.Specs.Thm61Tools
 import ErdosFaberLovasz.Specs.Thm95Aux
