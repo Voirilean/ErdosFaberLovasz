@@ -1,0 +1,15 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_ORI\_EUL: Even-Degree Graph Orientation}
+
+We prove \texttt{ErdosFaberLovasz.Specs.Thm39OrientAux.EvenGraphOrientStatement}: every finite $2$-graph $H$ on a finite vertex set $V$ all of whose vertex degrees are even admits an orientation $D \subseteq V \times V$ satisfying
+\[
+  d^+_D(v) = d^-_D(v) = \frac{\deg_H(v)}{2} \qquad \text{for every } v \in V.
+\]
+
+\subsection*{Proof Outline}
+We proceed by induction on $|H|$ (via an upper bound $N \ge |H|$):
+\begin{enumerate}
+  \item \textbf{Base case ($H = \emptyset$).} Take $D = \emptyset$; all degrees are $0$ and the orientation conditions hold vacuously.
+  \item \textbf{Cycle extraction (\texttt{exists\_cycle\_of\_even\_nonempty}).} When $H \neq \emptyset$, pick an edge $\{v_0, v_1\} \in H$ so a simple path of length $2$ exists, and choose a longest simple path $L = (u_0, \dots, u_{k-1})$ in $H$ (using \texttt{Nat.findGreatest} bounded by $|V|$). Since $k \ge 2$, the last vertex $u = u_{k-1}$ has a neighbour $p = u_{k-2}$ in $H$, so $\deg_H(u) \ge 1$; parity gives $\deg_H(u) \ge 2$, yielding another neighbour $w \neq p$ of $u$. By maximality of $L$, $w$ must lie in $L$ at some index $i \le k - 3$, so the suffix $C = L.\mathrm{drop}\,i$ is a simple cycle of length $m \ge 3$ with closing edge $\{u, w\} \in H$.
+  \item \textbf{Orienting a simple cycle (\texttt{cycle\_orientation}).} Orienting $C$ cyclically via $k \mapsto (C[k], C[(k+1)\bmod m])$ produces a nonempty edge subset $E_C \subseteq H$ and arc set $D_C$ forming an orientation of $E_C$ (no reversed arcs since $m \ge 3$) with $d^+_{D_C}(x) = d^-_{D_C}(x) = 1 = \deg_{E_C}(x)/2$ for $x \in C$ and $0$ otherwise.
+  \item \textbf{Inductive assembly.} Removing $E_C$ yields $H' = H \setminus E_C$ with $|H'| < |H|$ and all vertex degrees still even. Applying the induction hypothesis to $H'$ gives an orientation $D'$ disjoint from $D_C$; taking $D = D' \cup D_C$ yields the required balanced orientation of $H$.
+\end{enumerate}
