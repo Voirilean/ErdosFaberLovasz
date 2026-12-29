@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+\title{Section 10.1, Proposition 10.3: the pseudorandom reservoir and absorber}
+\author{Erd\H{o}s--Faber--Lov\'asz formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Reference.}
+This note accompanies the formalization of Proposition~10.3 of
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
+arXiv:2101.04698v3, Section~10.1, pp.~34--35, together with the
+weight-one case of the weighted Chernoff inequality (Theorem~4.1 of the paper).
+
+\paragraph{Statement formalized.}
+The Lean target is \texttt{ErdosFaberLovasz.Specs.Ext11Framework.Prop103Statement}
+and is proved by
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec10.Prop103.Main.prop103}.
+For $0<\rho,\varepsilon,\xi<1$ and a linear hypergraph $H$ on $n$ vertices,
+put $G:=H^{(2)}$, let $U:=V^{(1-\varepsilon)}_+(G)$ be the set of vertices of
+$G$ of degree at least $(1-\varepsilon)n$, and let $G'\subseteq G$ consist of
+the edges incident to $U$. For any family $\mathcal{F}$ of subsets of $V(H)$
+with $|\mathcal{F}|\le n^{\log n}$ there exists $R_{\mathrm{rnd}}\subseteq E(G)$
+such that:
+\begin{itemize}\itemsep2pt
+\item $R_{\mathrm{rnd}}\cap E(G')$ is a $(\rho,\xi,\xi,\varepsilon)$-absorber for $\mathcal{F}$,
+\item $R_{\mathrm{rnd}}\cap E(G')$ is lower $(\rho,\xi,G')$-regular,
+\item $R_{\mathrm{rnd}}$ is a $(\rho,\xi,\varepsilon,\mathcal{F})$-pseudorandom reservoir.
+\end{itemize}
+
+\paragraph{Proof outline (formalized in \texttt{Prop103.Prob} and \texttt{Prop103.Main}).}
+Choose each edge of $G$ independently with probability $\rho$. The probabilistic
+part is developed from first principles in the finite product Bernoulli model.
+
+\begin{enumerate}\itemsep2pt
+\item \emph{Binomial Chernoff bound.} With
+\[
+  w_{p,m}(k)=\binom{m}{k}p^k(1-p)^{m-k},
+\]
+the identities $\sum_{k\le m}w_{p,m}(k)=1$ and
+$\sum_{k\le m}w_{p,m}(k)e^{\lambda k}=(1-p+pe^{\lambda})^m$ are proved
+(\texttt{sum\_binomWeight}, \texttt{sum\_binomWeight\_mul\_exp}).
+Using $1+x\le e^x$ and the quadratic Taylor bound
+$|e^x-1-x|\le x^2$ for $|x|\le 1$, Markov's inequality with the parameter
+$\lambda=t/(2(pm+t))$ yields the two-sided bound
+\[
+  \sum_{\substack{k\le m\\ |k-pm|>t}} w_{p,m}(k)
+  \;\le\; 2\exp\!\Bigl(-\frac{t^2}{4(pm+t)}\Bigr)
+\]
+(\texttt{binom\_two\_sided}, with the one-sided bounds
+\texttt{binom\_upper\_tail}, \texttt{binom\_lower\_tail}). This is the
+weight-one instance of Theorem~4.1 of the paper.
+
+\item \emph{Weighted subsets and the union bound.}
+For $R\subseteq E$ the product weight is
+$w_{E,p}(R)=p^{|R|}(1-p)^{|E|-|R|}$, with total weight $1$
+(\texttt{sum\_subsetWeight\_powerset}). For $A\subseteq E$ and $k\le |A|$
+the total weight of the subsets with $|R\cap A|=k$ equals $w_{p,|A|}(k)$
+(\texttt{sum\_subsetWeight\_inter\_eq}). Consequently, if a finite family
+$I$ of pairs $(A,t)$ satisfies
+\[
+  \sum_{(A,t)\in I}2\exp\!\Bigl(-\frac{t^2}{4(\rho|A|+t)}\Bigr)<1,
+\]
+some $R\subseteq E$ avoids every deviation event
+$|\,|R\cap A|-\rho|A|\,|\le t$ (\texttt{GoodSubsetStatement} and the theorem
+\texttt{goodSubset}). This is the finite union-bound argument of the paper.
+
+\item \emph{Choosing the events.}
+The family consists of the degree events $(E_G(v),\xi n)$
+(\texttt{degEvents}), the two typicality events
+$(E_{G'}(w,X),\xi n)$ and $(E_{G'}(w,V\setminus X),\xi n)$ for
+$X\in\mathcal{F}$, $w\in V$ (\texttt{typEvents}), and the regularity events
+$(E_{G'}(S,T),\xi|S||T|)$ over disjoint $S,T$ with
+$|S|,|T|\ge \xi n$ (\texttt{regEvents}). All defining edge sets have
+cardinality at most $n$, $n$, respectively $|S||T|$, so the Chernoff bound
+gives exponent at least $\xi^2 n/(4(\rho+\xi))$ for each degree/typicality
+event and at least $\xi^4n^2/8$ for each regularity event
+(\texttt{exp\_tail\_le\_of\_le}, \texttt{exp\_tail\_reg\_le}).
+
+\item \emph{Total cost.}
+Since $|\mathcal F|\le n^{\log n}=e^{(\log n)^2}$ and the number of regular
+pairs is at most $4^n$, the total cost is at most
+\[
+  2n e^{-c_1 n}+4n e^{(\log n)^2-c_1 n}+2\cdot 4^n e^{-c_2 n^2},
+  \qquad c_1=\frac{\xi^2}{4(\rho+\xi)},\quad c_2=\frac{\xi^4}{8}.
+\]
+Elementary estimates ($e^x\ge x^2/4$ for $x\ge0$, $(\log n)^2\le16\sqrt n$
+for $n\ge1$, and $4^n\le e^{3n}$) show that this is $<1$ once
+$n\ge\max\{1024/c_1^2,\,10/c_2\}$ (and $n\ge1$)
+(\texttt{events\_cost\_lt\_one}). Choosing $n_0$ beyond this threshold,
+the union bound provides $R_{\mathrm{rnd}}$ satisfying all deviation events;
+the definitions of absorber, lower regularity and pseudorandom reservoir are
+then verified directly (\texttt{prop103}).
+\end{enumerate}
+
+All developments are purely finite; no measure-theoretic probability is
+required, and all exponential tail estimates are proved from Mathlib's
+elementary real analysis.
+
+\end{document}
