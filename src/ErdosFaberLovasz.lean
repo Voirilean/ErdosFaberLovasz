@@ -90,7 +90,11 @@ import ErdosFaberLovasz.Impl.Thm39MergeL45.Main
 import ErdosFaberLovasz.Impl.Thm39MergeL45.PermCycles
 import ErdosFaberLovasz.Impl.Thm39MergeL45.SuperregMerge
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Hall.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.PathAbsorb
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.PotentialHelpers
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Red.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.RightShift
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Trim.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Deg.Main
