@@ -1,0 +1,21 @@
+\section{Lowering the Robustness Scale of a Robust Outexpander}
+
+Let $\alpha \in (0, 1)$, $0 < \nu \le \tau < \tfrac{1}{2}$ with $2\tau \le \alpha$, and $0 < \tau_1 \le \tau$. Set
+\[
+  \nu_1 = \min\!\left(\nu, \tau_1, \frac{\alpha\tau_1}{4}\right).
+\]
+Then $0 < \nu_1 \le \min(\nu, \tau_1)$ and $\nu_1 \le \tfrac{\alpha}{8}$. Let $R$ be a loopless robust $(\nu, \tau)$-outexpander on $\mathrm{Fin}\,L$ with $\delta^0(R) \ge \alpha L$. For $L = 0$ the statement holds vacuously. For $L > 0$, let $S \subseteq \mathrm{Fin}\,L$ satisfy $\tau_1 L \le |S| \le (1 - \tau_1)L$, and write $\mathrm{RN} = RN^+_{\nu_1, R}(S)$.
+
+\begin{enumerate}
+  \item \textbf{Middle range ($\tau L \le |S| \le (1 - \tau)L$):} Since $\nu_1 \le \nu$, we have $RN^+_{\nu, R}(S) \subseteq \mathrm{RN}$, whence $|\mathrm{RN}| \ge |S| + \nu L \ge |S| + \nu_1 L$.
+  \item \textbf{Small range ($\tau_1 L \le |S| < \tau L$):} Double-counting arcs leaving $S$ gives
+  \[
+    \alpha L |S| \le \sum_{u \in S} d^+(u) = \sum_{v} |N^-(v) \cap S| \le |\mathrm{RN}|\cdot|S| + L\cdot \nu_1 L.
+  \]
+  Because $\nu_1 \le \tfrac{\alpha\tau_1}{4}$ and $|S| \ge \tau_1 L$, we have $L \cdot \nu_1 L \le \tfrac{\alpha}{4} L |S|$. Moreover $|S| + \nu_1 L \le (\tfrac{1}{2} + \tfrac{1}{8})\alpha L = \tfrac{5}{8}\alpha L$, so $(|S| + \nu_1 L)|S| + L\cdot \nu_1 L \le \tfrac{7}{8}\alpha L |S| \le \alpha L |S|$, implying $|\mathrm{RN}| \ge |S| + \nu_1 L$.
+  \item \textbf{Large range ($(1 - \tau)L < |S| \le (1 - \tau_1)L$):} If some $v \notin \mathrm{RN}$, then
+  \[
+    \alpha L \le d^-(v) \le |N^-(v) \cap S| + |V \setminus S| < \nu_1 L + \tau L \le \tfrac{5}{8}\alpha L,
+  \]
+  a contradiction. Thus $\mathrm{RN} = \mathrm{Fin}\,L$, giving $|\mathrm{RN}| = L \ge |S| + \tau_1 L \ge |S| + \nu_1 L$.
+\end{enumerate}
