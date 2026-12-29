@@ -1,0 +1,12 @@
+\section{Section 11 (Case A1, Step 10): Vizing Colouring and Final Gluing (\texttt{EXT11\_S11\_A1\_STEP10})}
+
+\subsection{Goal}
+Given the Section 9 bundle (\texttt{Sec9Bundle}, in particular Vizing's theorem \texttt{h9.vizing}) and the output \texttt{A1Final p n} of Steps 4--9 of Section 11 (Case A1), we deduce \texttt{P11TypeA1 p n}: every linear hypergraph $H$ on $n$ vertices with minimum edge size at least $2$ admitting a Type~A colouring of its medium/large edges and not $(\rho_1, \varepsilon_1)$-full has a proper $n$-edge-colouring.
+
+\subsection{Proof}
+From \texttt{A1Final p n} we obtain $k \le n$, pairwise edge-disjoint matchings $M_0, \dots, M_{k-1} \subseteq H$, and a residual $2$-graph $R \subseteq H^{(2)}$ disjoint from every $M_i$, covering all edges of $H$ and satisfying $\Delta(R) \le n - k - 1$.
+\begin{itemize}
+  \item If $k = n$, then $n - k - 1 = 0$, so every vertex has degree $0$ in $R$; since every edge of $R \subseteq H^{(2)}$ has size $2$, we have $R = \emptyset$. Thus every edge $e \in H$ lies in some matching $M_i$ ($i \in \mathrm{Fin}\,n$). Assigning $e$ colour $i$ yields a proper $n$-edge-colouring because each $M_i$ is a matching.
+  \item If $k < n$, then $(n - k - 1) + 1 = n - k$. Applying Vizing's theorem (\texttt{h9.vizing}) to the $2$-graph $R$ with degree bound $D = n - k - 1$ gives a proper $(n - k)$-edge-colouring $c_R : R \to \mathrm{Fin}\,(n - k)$. We define $\psi : H \to \mathrm{Fin}\,n$ by setting $\psi(e) = k + c_R(e) \in \{k, \dots, n - 1\}$ for $e \in R$, and $\psi(e) = i \in \{0, \dots, k - 1\}$ for $e \notin R$ where $e \in M_i$. Colours on $R$ and on $H \setminus R$ are disjoint, $c_R$ is proper on $R$, and each $M_i$ is a matching, so $\psi$ is a proper $n$-edge-colouring of $H$.
+\end{itemize}
+Since this implication holds for all parameter tuples $p$ and all $n \in \mathbb{N}$, it immediately lifts to \texttt{Chain (fun p n => A1Final p n -> P11TypeA1 p n)}.
