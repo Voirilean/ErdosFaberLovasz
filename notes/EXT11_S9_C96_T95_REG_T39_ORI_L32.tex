@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Lemma 3.2 (K\"uhn--Osthus): Random Edge Split of a Robust Outexpander}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+Let $\alpha, \tau, \nu, \eta, \lambda \in (0,1)$ with $\nu \le \tau$. There exists $n_0 \ge 3$ such that for every loopless digraph $D$ on $n \ge n_0$ vertices that is a robust $(\nu,\tau)$-outexpander with $\delta^+(D), \delta^-(D) \ge \alpha n$, there exist arc-disjoint spanning subdigraphs $D_1, D_2$ with $D_1 \cup D_2 = D$ such that:
+\begin{enumerate}
+  \item $|d^+_{D_1}(v) - \lambda d^+_D(v)| \le \eta \lambda d^+_D(v)$ and $|d^-_{D_1}(v) - \lambda d^-_D(v)| \le \eta \lambda d^-_D(v)$ for every $v \in V$;
+  \item $D_1$ is a robust $(\lambda \nu / 2, \tau)$-outexpander;
+  \item $D_2$ is a robust $((1-\lambda)\nu / 2, \tau)$-outexpander.
+\end{enumerate}
+
+\section*{Proof Architecture}
+We work on the finite product probability space $\Omega = \{ \omega : D \to \mathrm{Bool} \}$ where each arc $a \in D$ is placed independently in $D_1(\omega)$ with probability $\lambda$ and in $D_2(\omega) = D \setminus D_1(\omega)$ with probability $1-\lambda$.
+
+\begin{enumerate}
+  \item \textbf{Chernoff bounds on finite Bernoulli products.} For any subset $A \subseteq D$ with $\mu = p|A|$, the MGF satisfies $\mathbb{E}[e^{t X_A}] \le \exp(\mu(e^t - 1))$. Using $e^{-x} \le 1 - x + x^2/2$ ($x \ge 0$) with $t = -\delta$ gives $\mathbb{P}(X_A \le (1-\delta)\mu) \le e^{-\delta^2 \mu / 2}$ for $\delta \in (0,1]$. Using $e^x \le 1 + x + x^2$ ($0 \le x \le 1/2$) with $t = \delta/2$ gives $\mathbb{P}(X_A \ge (1+\delta)\mu) \le e^{-\delta^2 \mu / 4}$ for $\delta \in (0,1)$.
+  \item \textbf{Degree concentration.} Applying the two-sided Chernoff bound to the out-arcs and in-arcs of each vertex $v \in V$ (each of size at least $\alpha n$) and union bounding over $v \in V$ gives failure probability at most $4n \exp(-\eta^2 \lambda \alpha n / 4)$.
+  \item \textbf{Robust outexpansion.} Fix $S \subseteq V$ with $\tau n \le |S| \le (1-\tau)n$ and let $U = \mathrm{RN}_{\nu, D}(S)$, so $|U| \ge |S| + \nu n$. If $|\mathrm{RN}_{\lambda \nu / 2, D_1}(S)| < |S| + (\lambda \nu / 2) n$, then at least $m = \lceil \nu n / 2 \rceil$ vertices $u \in U$ fail to have at least $(\lambda \nu / 2) n$ in-neighbours in $S$ inside $D_1$. Since the in-arc sets from $S$ into distinct vertices $u \in U$ are pairwise disjoint, these failure events are mutually independent, each having probability at most $\exp(-\lambda \nu n / 8)$ by the lower-tail Chernoff bound with $\delta = 1/2$. Summing over all $m$-subsets of $U$ (at most $2^n$ subsets) and all $S \subseteq V$ (at most $2^n$ sets) yields total failure probability at most $4^n \exp(-\lambda \nu^2 n^2 / 16)$ for $D_1$, and symmetrically $4^n \exp(-(1-\lambda)\nu^2 n^2 / 16)$ for $D_2$.
+  \item \textbf{Threshold $n_0$.} For $n \ge n_0 := \max(3, \lceil 25 / c_1^2 \rceil, \lceil 4 / c_2 \rceil, \lceil 4 / c_3 \rceil)$ with $c_1 = \eta^2 \lambda \alpha / 4$, $c_2 = \lambda \nu^2 / 16$, $c_3 = (1-\lambda)\nu^2 / 16$, each of the three bad-event probabilities is strictly less than $1/3$, so the total failure probability is strictly less than $1$ and a good partition $(D_1, D_2)$ exists.
+\end{enumerate}
+
+\end{document}
