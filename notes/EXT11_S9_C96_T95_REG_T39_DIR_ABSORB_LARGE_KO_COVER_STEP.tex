@@ -1,0 +1,9 @@
+\section{Single-Step Path Contraction and Hamilton Cycle Covering}
+We prove \texttt{PathCoverStepStatement} by contracting maximal contiguous $D$-paths along the embedding $f_0 : \mathrm{Fin}\, m \hookrightarrow V$.
+Let $W \subseteq V$ consist of all vertices outside $\mathrm{im}(f_0)$ together with the start vertices of maximal contiguous $D$-paths along $f_0$, so $n - m \le |W| \le n$ with $m \le \varepsilon n$.
+Equipping $W$ with the contracted loopless digraph $D_c$ where $(u, v) \in D_c \iff u \neq v \land (\mathrm{tail}(u), v) \in D$, we verify:
+\begin{enumerate}
+  \item Minimum semidegree $\delta^0(D_c) \ge (\alpha - 2\varepsilon)|W|$ by counting in- and out-neighbors outside $\mathrm{im}(f_0)$.
+  \item Robust $(\nu - 3\varepsilon, \tau + 2\varepsilon)$-outexpansion of $D_c$ by projecting any $S' \subseteq W$ to $S = S' \setminus \mathrm{im}(f_0)$ and mapping $R^+_{\nu-\varepsilon, D}(S) \setminus \mathrm{im}(f_0)$ into $R^+_{\nu-3\varepsilon, D_c}(S')$.
+\end{enumerate}
+Applying the robust outexpander Hamilton cycle theorem to $D_c$ yields a directed Hamilton cycle on $W$, which uncontracts via list flattening into a directed Hamilton cycle $C \subseteq D$ on $V$ containing every $D$-edge $(f_0(k), f_0(k+1))$.
