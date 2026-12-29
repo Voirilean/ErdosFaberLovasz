@@ -100,6 +100,7 @@ import ErdosFaberLovasz.Impl.Thm39MergeT46.L33.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Deg.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Std.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L35.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.OneFactorMerge
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.SuperregHam

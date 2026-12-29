@@ -1,0 +1,26 @@
+\section*{Theorem 4.6 of Osthus--Staden (K\"uhn--Osthus--Treglown)}
+
+We decompose the proof of \texttt{Theorem46Statement} (existence of a directed
+Hamilton cycle in every sufficiently large robust $(\nu, \tau)$-outexpander of
+linear minimum semidegree $\delta^0(G) \ge \alpha n$) into four independent
+subcards:
+\begin{enumerate}
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_L33}:
+        the degree form of the diregularity lemma (\texttt{Lemma33Statement});
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_L35}:
+        robust $(\nu/4, 3\tau)$-outexpansion of the reduced digraph
+        (\texttt{Lemma35Statement});
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_FAC}:
+        extracting a spanning $1$-factor $F \subseteq G$ connected across
+        pairwise-disjoint superregular cluster pairs $(A_i, B_i)$ via a
+        $1$-factor of the reduced digraph and balanced shifted walks
+        (\texttt{ConnectedFactorStatement});
+  \item \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_MRG}:
+        iteratively merging the cycles of $F$ across each superregular pair
+        $(A_i, B_i)$ into a single directed Hamilton cycle of $G$
+        (\texttt{SuperregMergeStatement}).
+\end{enumerate}
+The reduction file \texttt{Thm39MergeT46/Main.lean} chooses
+$d = \min(\alpha/100, \nu/20)$, $\varepsilon_{\mathrm{out}} = d^{10}/10^6$, and
+$\varepsilon = \min(\nu^2/200, d/100, \nu^2 \varepsilon_{\mathrm{out}}^2/10^6)$,
+chains the four lemmas in sequence, and yields a directed Hamilton cycle of $G$.
