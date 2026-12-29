@@ -1,0 +1,8 @@
+\section{Packaging \texttt{FullPrepCert} from \texttt{PrepCore} and \texttt{PrepReservoir}}
+
+Given a slice core \texttt{core} and a superregular reservoir \texttt{res}, we verify the two Section~5.2 conditions of Osthus--Staden (arXiv:1206.2810):
+\begin{enumerate}
+  \item \textbf{(H1) Degree bounds in $H_1^+, H_1^-$:} Set $c_1 = (\rho_1 - \varepsilon_R) m > 0$ and $c_2 = |V|$. Any non-exceptional vertex $x \notin \mathrm{exc}_i$ belongs to some cluster $V_j$. Superregularity of $H_1^+$ on $(V_j, V_{\sigma(j)})$ yields $d^+_{H_1^+}(x) \ge e_{H_1^+}(\{x\}, V_{\sigma(j)}) \ge (\rho_1 - \varepsilon_R)|V_{\sigma(j)}| = c_1$, while superregularity of $H_1^-$ on $(V_{\sigma^{-1}(j)}, V_j)$ yields $d^-_{H_1^-}(x) \ge c_1$. Both degrees are trivially bounded above by $|V| = c_2$.
+  \item \textbf{(H0) Useful-vertex condition in $H_0^+, H_0^-$:} Take $U = \mathrm{cl2}_i(j, t)$, which satisfies $U \subseteq \mathrm{cl2}_i(j, t)$ and $|\mathrm{cl2}_i(j, t)| \le 2|U|$. Since $2 \mid m$, every subcluster has size $m/2$. For every $x \in U$, superregularity of $H_0^+$ on $(\mathrm{cl2}_i(j, t), \mathrm{cl2}_i(\sigma(j), t'))$ and of $H_0^-$ on $(\mathrm{cl2}_i(\sigma^{-1}(j), t''), \mathrm{cl2}_i(j, t))$, combined with $\kappa \le (\rho_0 - \varepsilon_R) m / 2$, yields $\mathrm{outTo}_{H_0^+}(x, \mathrm{cl2}_i(\sigma(j), t')) \ge \kappa$ and $\mathrm{inFrom}_{H_0^-}(x, \mathrm{cl2}_i(\sigma^{-1}(j), t'')) \ge \kappa$.
+\end{enumerate}
+All remaining fields of \texttt{FullPrepCert} (including \texttt{hH2reg}) are inherited directly from \texttt{core} and \texttt{res}.
