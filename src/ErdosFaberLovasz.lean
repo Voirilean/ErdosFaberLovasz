@@ -48,6 +48,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
 import ErdosFaberLovasz.Impl.Thm39MergeL45.Main
 import ErdosFaberLovasz.Impl.Thm39MergeL45.PermCycles
 import ErdosFaberLovasz.Impl.Thm39MergeL45.SuperregMerge
+import ErdosFaberLovasz.Impl.Thm39MergeT46.L33.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Deg.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Std.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L35.Main
