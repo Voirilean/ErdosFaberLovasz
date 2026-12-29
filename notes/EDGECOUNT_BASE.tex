@@ -1,0 +1,8 @@
+\section*{EDGECOUNT\_BASE: Distinct-colour base case for at most $n$ edges}
+
+Let $V$ be a finite vertex set with $n = |V|$, and let $\mathcal{E} \subseteq \mathcal{P}(V)$ be any finite family of edges satisfying $|\mathcal{E}| \le n$.
+
+\paragraph{Proof.}
+Since $|\mathcal{E}| \le n$, there is a bijection $\varphi : \mathcal{E} \xrightarrow{\sim} \{0, 1, \dots, |\mathcal{E}| - 1\}$ followed by the canonical order-preserving inclusion $\iota : \{0, 1, \dots, |\mathcal{E}| - 1\} \hookrightarrow \{0, 1, \dots, n - 1\}$.
+The composite colouring $c = \iota \circ \varphi : \mathcal{E} \to \operatorname{Fin} n$ is injective.
+In particular, any two distinct edges $e \neq f$ in $\mathcal{E}$ (whether or not they intersect) satisfy $c(e) \neq c(f)$, establishing \texttt{HasProperEdgeColoring edges (Fintype.card V)} without requiring linearity.
