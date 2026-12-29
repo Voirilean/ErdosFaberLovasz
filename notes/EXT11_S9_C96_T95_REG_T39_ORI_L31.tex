@@ -1,0 +1,100 @@
+\section*{Lemma 3.1 of K\"uhn--Osthus: a random orientation is a robust outexpander}
+
+This note accompanies the formal proof of
+\texttt{ErdosFaberLovasz.Specs.Thm39OrientAux.Lemma31Statement}, i.e.\ Lemma~3.1 of
+D.~K\"uhn and D.~Osthus, \emph{Hamilton decompositions of regular expanders:
+applications} (arXiv:1203.0659), Section~3.1.
+
+\subsection*{Statement}
+For all $\alpha,\tau,\nu,\eta\in(0,1)$ with $\nu\le\tau$ there is $n_0$ ($\ge 3$) such that
+for every $n\ge n_0$ and every graph $G$ on $n$ vertices whose edges all have size $2$,
+if $G$ is a robust $(\nu,\tau)$-expander and $d_G(v)\ge\alpha n$ for all $v$, then $G$ has
+an orientation $D$ which is
+\begin{enumerate}
+\item[(i)] a robust $(\nu/4,\tau)$-outexpander, and
+\item[(ii)] almost regular: $|d_D^+(v)-d_G(v)/2|\le \eta d_G(v)/2$ and
+$|d_D^-(v)-d_G(v)/2|\le \eta d_G(v)/2$ for every vertex $v$.
+\end{enumerate}
+
+\subsection*{Proof (following the paper)}
+Orient every edge independently at random. We use the following encoding
+(\texttt{Coin.lean}): a coin assignment is a map $a:V\times V\to\{0,1\}$; writing
+$\mathrm{idx}:V\to\mathbb N$ for an injective index and
+$\mathrm{canon}(u,v)$ for the pair $(u,v)$ ordered by increasing index, the arc $u\to v$
+is present iff $a(\mathrm{canon}(u,v))=\mathrm{coinDir}(u,v)$, where
+$\mathrm{coinDir}(u,v)=\mathrm{true}$ iff $\mathrm{idx}(u)\le\mathrm{idx}(v)$. Each edge
+is oriented in exactly one direction, so this defines an orientation
+$D(a)=\texttt{orientCoin}\,G\,a$ of $G$
+(\texttt{orientCoin\_isOrientation}), with
+\[
+d^+_{D(a)}(v)=\sum_{w\in N_G(v)}[\,a(\mathrm{canon}(v,w))=\mathrm{coinDir}(v,w)\,],
+\qquad
+d^+_{D(a)}(v)+d^-_{D(a)}(v)=d_G(v).
+\]
+
+\subsection*{Probabilistic tools (\texttt{Prob.lean})}
+The sample space is the finite type $V\times V\to\mathrm{Bool}$ with the law
+$\texttt{coinLaw}$ of independent fair coins, obtained as
+$\texttt{FiniteLaw.independent}$ from the existing project module
+\texttt{Impl/Thm61/Kahn46VuRound}. Two ingredients are proved:
+\begin{itemize}
+\item \textbf{Chernoff bounds} (\texttt{coinLaw\_lower\_tail},
+\texttt{coinLaw\_upper\_tail}): if $T$ is a finite set of coordinates and $\sigma$ a
+prescribed value on $T$, then
+$\mathbb P[\#\{i\in T: a_i=\sigma_i\}\le |T|/2-t]\le \exp(-t^2/|T|)$ and similarly for
+the upper tail. These are derived from
+$\texttt{Vu.Revised.sum\_lower\_tail}$ (a Bernstein-type inequality for independent
+sums).
+\item \textbf{Independence} (\texttt{coinLaw\_chance\_inter},
+\texttt{coinLaw\_chance\_forall}): events depending on disjoint sets of coordinates are
+independent; this follows from \texttt{FiniteLaw.independent\_disjoint}, i.e.\ the
+standard swapping argument.
+\end{itemize}
+
+\subsection*{Degree concentration}
+Fix $v$, let $d=d_G(v)\ge\alpha n$ and $T_v=\{\mathrm{canon}(v,w):w\in N_G(v)\}$ (so
+$|T_v|=d$). The bad event $\eta d/2<|d^+_{D(a)}(v)-d/2|$ splits into the two tails, each
+of probability at most $\exp(-\eta^2d/4)\le\exp(-\eta^2\alpha n/4)$
+(\texttt{chance\_degDev}). A union bound over the $n$ vertices gives
+\[
+\mathbb P[\text{(ii) fails}]\le 2n\exp(-c_1n),\qquad c_1=\eta^2\alpha/4 .
+\]
+
+\subsection*{Expansion}
+Fix $S$ with $\tau n\le|S|\le(1-\tau)n$ and put $U=RN_{\nu,G}(S)$, so
+$|U|\ge|S|+\nu n$. Let $s=\lfloor \nu n/4\rfloor$. If the robust outneighbourhood
+$U'=RN^+_{\nu/4,D(a)}(S)$ has size $<|S|+\nu n/4$, then $|U\setminus U'|>3\nu n/4\ge s$,
+so there is $W\subseteq U\setminus U'$ with $|W|=s$. For $u\in W$ the coin sum over the
+canonical pairs from $S\setminus W$ counts the in-arcs of $u$ from $S\setminus W$
+(\texttt{coinSum\_le\_card\_inNbrs}), hence is $<\nu n/4$. The corresponding coordinate
+sets $T_u=\{\mathrm{canon}(x,u):x\in N_G(u)\cap(S\setminus W)\}$ are pairwise disjoint
+(\texttt{canon\_image\_disjoint}), so the events for $u\in W$ are independent and each
+has probability at most $\exp(-\nu^2n/64)$; as $|T_u|\ge \nu n-s\ge 3\nu n/4$ and
+$|T_u|\le n$. Since $s\ge\nu n/8$,
+\[
+\mathbb P[\text{(i) fails at }S]\le 2^{\,n}\exp(-\nu^3n^2/512),
+\]
+and a union bound over the $2^n$ subsets $S$ gives
+$\mathbb P[\text{(i) fails}]\le 4^n\exp(-c_2n^2)$ with $c_2=\nu^3/512$
+(\texttt{chance\_expFail}).
+
+\subsection*{Numerics and conclusion}
+With $n_0=\lceil\max(3,\,32/c_1^2,\,4/c_1,\,4/c_2,\,16/\nu)\rceil$ we have, for $n\ge n_0$,
+\[
+2n\exp(-c_1n)\le\frac1{1+c_1n/2}\le\frac13,
+\qquad
+4^n\exp(-c_2n^2)\le\frac1{1+2n}\le\frac13
+\]
+(using $2n\le e^{c_1n/2}$, $4^n\le e^{2n}$ and $e^{-x}\le(1+x)^{-1}$). Hence the
+probability that (i) or (ii) fails is $<1$, so some coin assignment $a$ satisfies both;
+the orientation $D(a)$ is then the required orientation. \qed
+
+\subsection*{Files}
+\begin{itemize}
+\item \texttt{Impl/.../Orient/L31/Prob.lean}: fair-coin law, Chernoff bounds,
+independence, union bounds.
+\item \texttt{Impl/.../Orient/L31/Coin.lean}: the coin encoding of orientations,
+degrees, and the counting lemma for in-neighbourhoods.
+\item \texttt{Impl/.../Orient/L31/Main.lean}: numeric auxiliaries, the degree and
+expansion deviation estimates, and the assembly \texttt{lemma31}.
+\end{itemize}
