@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Formalization Notes for \texttt{EXT11\_S8\_L82\_RED}: Inductive Reduction for Lemma 8.2}
+\begin{document}
+\maketitle
+
+\section*{Overview}
+This module formalizes \texttt{ErdosFaberLovasz.Specs.Sec8Aux.Lemma82ReductionStatement}, proving Lemma~8.2 (Main colouring lemma, Kang--Kelly--K\"uhn--Methuku--Osthus, arXiv:2101.04698v3, pp.~29--31) from:
+\begin{itemize}
+  \item \texttt{Sec7Bundle} (specifically Lemmas~7.7 and~7.8 for absorbing pseudorandom matchings into $U$ when $|U| \le n/100$ or $|U| \ge n/100$),
+  \item \texttt{HypergraphPartitionStatement} (partitioning $H'$ into $K$ edge-disjoint sub-multihypergraphs $H'_1,\dots,H'_K$ with degrees $(1 \pm 2\beta) D/K$), and
+  \item \texttt{NibbleLemmaStatement} (Lemma~8.1, extending matchings in a single block to $(\gamma/4,\kappa)$-pseudorandom matchings covering most edges of $H'_j$).
+\end{itemize}
+
+\section*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Parameter hierarchy}: Given $\rho,\varepsilon \le c_0 \le \min(c_{77},c_{78},1/4)$ and $\gamma \le \gamma_0$, we set $\gamma' = \gamma/4$, choose $\kappa \le \min(\kappa_{77},\kappa_{78},c_{\mathrm{nib}},\gamma/16)$, set $K = \max(2,\lceil 2/\kappa \rceil)$, and choose $\beta' = \min(\beta_{\mathrm{nib}},\gamma/4,1/4)$ and $\beta_0 = \min(1, \beta'/(4K))$.
+  \item \textbf{Block partition}: The $D$ colour indices are partitioned via an explicit equivalence $(\Sigma_{j:\mathrm{Fin}\,K}\mathrm{Fin}\,n_j) \simeq \mathrm{Fin}\,D$ where $n_j \in \{\lfloor D/K\rfloor, \lceil D/K\rceil\}$ and $\sum_j n_j = D$. For $n \ge n_0$, each block satisfies $n^{1/2} \le n_j \le \kappa n$ and $D/(2K) \le n_j$.
+  \item \textbf{Observation 7.4}: Removing at most $\gamma D \le \gamma n$ incident edges per vertex from a $(\rho,\gamma,\xi,\varepsilon)$-absorber $R$ yields a $(\rho, 10\gamma', \xi, \varepsilon)$-absorber $R_{\mathrm{cur}}$ (since $2\gamma \le 2.5\gamma = 10\gamma'$ and upper regularity is monotone under taking subsets).
+  \item \textbf{Inductive step ($m \to m+1$)}: Maintaining a \texttt{BlockState} structure across blocks $0,\dots,m-1$, we set $R_{\mathrm{cur}} = R \setminus \bigcup_{j<m} R_{\mathrm{used}}(j)$ and $S_{\mathrm{cur}} = S \setminus \bigcup_{j<m}\bigcup_c (U \setminus V(N_{j,c}))$. Applying Lemma~8.1 to $(H'_m, M_m)$ produces pseudorandom matchings $N'_m$ with leftover degree $\le (\gamma/2) n_m$ and at most $\gamma n_m$ matchings missing any vertex $w$. Applying Lemma~7.7 or Lemma~7.8 extends $N'_m$ into $R_{\mathrm{cur}}$ to obtain $N_m$, preserving pairwise disjointness of $R_{\mathrm{used}}(j)$, per-vertex $R$-usage $\le \gamma n_j$, leftover $H'_j$-degree $\le \gamma n_j$, and perfect or nearly-perfect coverage of $U$ with defects in $S$.
+  \item \textbf{Final assembly}: At $m=K$, transporting back along the block equivalence yields $N : \mathrm{Fin}\,D \to \mathrm{Finset}(\mathrm{Finset}\,V)$ satisfying all conclusions of \texttt{Lemma82Statement}.
+\end{enumerate}
+
+\end{document}
