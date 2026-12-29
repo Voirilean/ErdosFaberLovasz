@@ -3,6 +3,7 @@ import ErdosFaberLovasz.Impl.EdgeCountTrivial
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
 import ErdosFaberLovasz.Impl.Thm61.Prop69
 import ErdosFaberLovasz.Specs.Ext11Framework
+import ErdosFaberLovasz.Specs.Kahn46
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.PaperFramework
 import ErdosFaberLovasz.Specs.Thm61Tools
