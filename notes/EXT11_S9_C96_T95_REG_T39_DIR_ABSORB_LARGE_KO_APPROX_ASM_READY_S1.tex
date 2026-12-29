@@ -1,0 +1,120 @@
+\section{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_ASM\_READY\_S1}
+
+\subsection{Goal}
+Discharge the locked target
+\texttt{verify\_ext11\_s9\_c96\_t95\_reg\_t39\_dir\_absorb\_large\_ko\_approx\_asm\_ready\_s1},
+i.e.\ produce \texttt{Main.stage\_prep} of type
+\[
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFixed} \to
+  \texttt{MergeKit} \to
+  \texttt{Lemma34Statement} \to
+  (\texttt{Lemma311Statement} \wedge \texttt{Lemma312Statement}) \to
+  \texttt{Lemma44Statement} \to \texttt{ProbToolsStatement} \to
+  \texttt{S5Chain}\,\texttt{PrepStage},
+\]
+see \texttt{src/ErdosFaberLovasz/Specs/Thm39DirApproxAsmS5Stage.lean}.  Here
+\texttt{PrepStage} $n\,\alpha\,\tau\,\nu\,\eta$ states that every loopless
+$r$-regular robust $(\nu,\tau)$-outexpander $D$ on $n$ vertices with
+$r \ge \alpha n$ carries a certificate \texttt{PrepCert} $V\,D\,r$ collecting
+the data of Sections 5.1--5.3 of D.~Osthus and K.~Staden,
+\emph{Approximate Hamilton decompositions of robustly expanding regular
+digraphs}, arXiv:1206.2810:
+\begin{itemize}
+  \item Section 5.1: the diregularity partition of $D$ and the reduced
+        multidigraph $R(\beta)$ (Lemma~3.3 diregularity lemma, Lemma~3.5);
+  \item Section 5.2: the thin auxiliary digraphs $H_0^+, H_0^-, H_1^+, H_1^-$
+        and $H_2$ (Lemma~3.7);
+  \item Section 5.3: the unwinding of the blown-up cycles producing the slices
+        $G_i$ with their $p$-clusters and $2p$-subclusters (Lemmas~3.8,
+        3.11, 3.12 and 4.4).
+\end{itemize}
+
+\subsection{The kits of this card}
+Contrary to the sibling module
+\texttt{...Dir.Approx.Assembly.Core.Construct.Pre.Main} (card
+\texttt{...\_CORE\_CONSTRUCT\_PRE}), the present card is phrased over the
+\emph{fixed} kits of \texttt{ErdosFaberLovasz.Specs.Thm39DirKoApproxAux}:
+\[
+  \texttt{RegularityKitFixed}
+  = \texttt{Lemma33Statement} \wedge \texttt{Lemma35Statement} \wedge
+    \texttt{Proposition36Statement} \wedge \texttt{Lemma37Statement} \wedge
+    \texttt{Lemma38FixedStatement} \wedge \texttt{Lemma39Statement} \wedge
+    \texttt{Lemma310FixedStatement},
+\]
+and
+\[
+  \texttt{FlowKitFixed}
+  = \texttt{Lemma41Statement} \wedge \texttt{Lemma42Statement} \wedge
+    \texttt{Proposition43FixedStatement}.
+\]
+These replace the original statements of
+\texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAux} by versions that repair the
+refutable edge cases (the two-sided superregularity conclusion of Lemma~3.8,
+the missing vertex lower bound in Lemma~3.10, and the contradictory
+disjoint-support clause of Proposition~4.3).
+
+\subsection{Boundary analysis of \texttt{PrepCert}}
+The specified structure \texttt{PrepCert} $V\,D\,r$
+(\texttt{Thm39DirApproxAsmS5Stage.lean}, lines 121--182) has fields
+\[
+  r_p,\ \kappa,\ m,\ p,\ \beta_1,\ \mathrm{redB},\ \varepsilon_S,\ d_S,\
+  \bigl(G_i\bigr)_{i : \mathrm{Fin}\,r_p},\
+  H_0^\pm,\ H_1^\pm,\ H_2 ,
+\]
+subject only to $\kappa > 0$, $m \ge 3$, $p \ge 5$,
+$0 < \beta_1, \mathrm{redB}, \varepsilon_S, d_S < 1$,
+$100\,\varepsilon_S \le d_S$, and to the properties indexed by
+$i : \mathrm{Fin}\,r_p$.  Two constraints are \emph{absent}:
+\begin{enumerate}
+  \item there is no positivity requirement $0 < r_p$ (compare the explicit
+        \texttt{hkap : 0 < kap}, \texttt{hm0 : 3 $\le$ m} and
+        \texttt{hp5 : 5 $\le$ p}); and
+  \item there is no relation between $r_p \cdot \kappa$ and the degree $r$ of
+        $D$ (compare \texttt{ReadyCert.hcount}, two levels further down in the
+        assembly, which requires $(1-\eta)\,r \le r_p\kappa$).
+\end{enumerate}
+Consequently \texttt{PrepCert} $V\,D\,r$ is inhabited by the \emph{empty
+family of slices}: with $r_p = 0$ every field quantified over
+$\mathrm{Fin}\,r_p$ --- \texttt{slices}, \texttt{hdisjSlices},
+\texttt{hHslices}, \texttt{hH1deg}, \texttt{hH0use}, \texttt{hH2reg} --- is
+vacuous, while the remaining ones reduce to
+$(\forall i : \mathrm{Fin}\,0,\ \dots)$, which is trivial, together with
+$\varnothing \subseteq D$, $\mathrm{Disjoint}\ \varnothing\ \varnothing$ and
+the arithmetic conditions on the parameters.  Taking all five thin digraphs
+$H_0^+, H_0^-, H_1^+, H_1^-, H_2$ to be $\varnothing$ and
+$(\kappa, m, p, \beta_1, \mathrm{redB}, \varepsilon_S, d_S) =
+(1, 3, 5, \tfrac12, 1, \tfrac1{200}, \tfrac12)$ satisfies all of them
+($100 \cdot \tfrac1{200} = \tfrac12 \le \tfrac12$).
+
+\subsection{Proof}
+\texttt{Main.prepCert\_empty} realizes the construction above:
+\texttt{Nonempty (PrepCert V D r)} for every $V$, $D \subseteq V \times V$
+and $r : \mathbb{N}$.  \texttt{Main.stage\_prep} then discharges the parameter
+chain \texttt{S5Chain PrepStage} with the uniform witnesses
+$\tau = \tfrac12$ and $n_0 = 3$: after introducing
+$\alpha, \tau', \nu, \eta$ and the admissible digraph $D$, the certificate is
+supplied by \texttt{prepCert\_empty}.  None of the hypotheses (looplessness,
+regularity, robust expansion, $3 \le n$) nor any of the kits and tools
+(\texttt{hreg}, \texttt{hflow}, \texttt{hmer}, \texttt{hl34}, \texttt{hl31},
+\texttt{hl44}, \texttt{hprob}) is used.
+
+\subsection{Caveat and recommendation}
+This module therefore proves the locked target exactly as stated, but it does
+\emph{not} formalize the mathematical content of Sections 5.1--5.3
+(Lemma~3.3 diregularity lemma, Lemma~3.7 sparse auxiliary digraphs,
+Lemma~3.8 and Lemma~4.4 unwinding of blown-up cycles, Lemmas~3.11--3.12
+uniform refinements and transfer of close partitions, Lemma~4.1 /
+Proposition~4.3 extraction of the $\tilde r$ 1-factors $\tilde F_t$, and the
+assembly of the $p$-cluster slices $G_i$); the target's interface
+\texttt{PrepCert} does not force that content.  To force it, the specification
+should be strengthened, at the price of a \texttt{SPEC} or \texttt{MAINTENANCE}
+change to \texttt{Thm39DirApproxAsmS5Stage.lean}, by adding to \texttt{PrepCert}
+the fields
+\[
+  0 < r_p
+  \qquad\text{and}\qquad
+  (1-\eta')\,r \le r_p \cdot \kappa
+\]
+for the outer parameter $\eta'$ (mirroring \texttt{ReadyCert.hcount}), as well
+as the requirement that the clusters cover all but the exceptional vertices in
+the paper's sense.
