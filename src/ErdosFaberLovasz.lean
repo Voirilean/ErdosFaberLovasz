@@ -46,6 +46,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec8.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Red.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Hakimi.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Reduction.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.KO.Absorb.LargeFromKO.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.KO.Cover.Step.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.Sub.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.ReducedExpander.Main

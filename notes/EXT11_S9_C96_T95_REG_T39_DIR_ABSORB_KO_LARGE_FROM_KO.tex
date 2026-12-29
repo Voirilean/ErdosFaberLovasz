@@ -1,0 +1,8 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Notes for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_KO\_LARGE\_FROM\_KO}}
+We prove \texttt{LargeFromKOStatement}: given \texttt{DirectedKOStatement}, $\alpha, \nu, \delta_0, \gamma$, set $\tau = \alpha/2$ and $\delta' = \min(\delta_0, \alpha/2) < \alpha$.
+Applying the completed \texttt{RegExpanderSubdigraphStatement} (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_SUB}) yields a spanning $r_a$-regular robust $(\nu',\tau')$-outexpander $A \subseteq D$ with $(\delta'/2) n \le r_a \le \delta' n \le \delta_0 n$ and $V_0 = \emptyset$.
+For any $k$-regular $H \subseteq D$ disjoint from $A$, $A \cup H$ is loopless, $(r_a + k)$-regular with $r_a + k \ge (\delta'/2) n$, and inherits robust $(\nu', \tau_{\mathrm{KO}})$-outexpansion from $A$, so \texttt{DirectedKOStatement} decomposes $A \cup H$ into $r_a + k$ directed Hamilton cycles.
+\end{document}
