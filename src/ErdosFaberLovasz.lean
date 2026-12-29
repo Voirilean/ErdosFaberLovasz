@@ -90,6 +90,7 @@ import ErdosFaberLovasz.Impl.Thm61Fixed.Prop68
 import ErdosFaberLovasz.Impl.Thm61Fixed.Prop69
 import ErdosFaberLovasz.Specs.Cor65Aux
 import ErdosFaberLovasz.Specs.Cor96Aux
+import ErdosFaberLovasz.Specs.DiregularityAux
 import ErdosFaberLovasz.Specs.Ext11Framework
 import ErdosFaberLovasz.Specs.Kahn46
 import ErdosFaberLovasz.Specs.Kahn46Aux
