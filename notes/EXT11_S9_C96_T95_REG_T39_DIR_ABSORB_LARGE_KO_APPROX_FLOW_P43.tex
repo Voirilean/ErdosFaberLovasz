@@ -1,0 +1,12 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_FLOW\_P43}}
+We prove \texttt{Proposition43FixedStatement}: every $r$-regular multidigraph $Q$ on a finite vertex set $V$ decomposes into $r$ spanning $1$-factors $F_0,\dots,F_{r-1}$ satisfying $Q(x,y) = \sum_{i} F_i(x,y)$ pointwise.
+\paragraph{Proof.}
+By induction on $r$. For $r=0$, every multiplicity vanishes. For $r+1$, let $N(x)=\{y\in V : Q(x,y)>0\}$. For any $S\subseteq V$ and $T=\bigcup_{x\in S} N(x)$, double counting arcs between $S$ and $T$ gives
+\[
+  (r+1)|S| = \sum_{x\in S}\sum_{y\in T} Q(x,y) = \sum_{y\in T}\sum_{x\in S} Q(x,y) \le (r+1)|T|,
+\]
+so $|S|\le |T|$. Hall's marriage theorem yields an injection (hence bijection) $f:V\to V$ with $Q(x,f(x))\ge 1$. Subtracting the $1$-factor $F_0(x,y)=\mathbf{1}_{f(x)=y}$ leaves an $r$-regular multidigraph $Q'=Q-F_0$, to which the induction hypothesis applies.
+\end{document}
