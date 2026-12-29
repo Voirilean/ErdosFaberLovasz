@@ -1,0 +1,37 @@
+\section*{Molloy--Reed Theorem 6.4: Peeling, Induced Bounds, and Greedy Extension}
+
+\paragraph{Statement.}
+Formalizes \texttt{ErdosFaberLovasz.Specs.Molloy64Tools.PeelAndExtStatement}, comprising the
+three deterministic structural lemmas for Molloy--Reed Theorem~6.4 (Molloy \& Reed 2002, Ch.~10):
+\begin{enumerate}
+  \item \textbf{Peeling (\texttt{peel\_colorable}):} If every induced subgraph $G[S]$ with
+  minimum degree $\delta(G[S]) \ge m$ is $m$-colourable, then $G$ is $m$-colourable.
+  \item \textbf{Induced bounds (\texttt{induced\_bounds}):} For any $S \subseteq V$,
+  $\Delta(G[S]) \le \Delta(G)$ and $e(G[S][N_{G[S]}(w)]) \le e(G[N_G(w)])$ for all $w \in S$.
+  \item \textbf{Greedy extension (\texttt{greedy\_extension}):} If $k \le m$, $\Delta(G) \le \Delta$,
+  and $\sigma : V \to \mathrm{Fin}\,k$ satisfies
+  $\mathrm{repeatedRetainedColours}(G, k, \sigma, v) \ge \Delta - m + 1$ for every $v \in V$,
+  then $G$ is $m$-colourable.
+\end{enumerate}
+
+\paragraph{Proof Outline.}
+\begin{enumerate}
+  \item Strong induction on $|S|$ proves $(G[S]).\mathrm{Colorable}\,m$ for every $S \subseteq V$:
+  if some $w \in S$ has degree $< m$ in $G[S]$, apply the induction hypothesis to $S \setminus \{w\}$
+  and extend the colouring to $w$ using any of the $m$ colours not appearing on $N_{G[S]}(w)$.
+  Specializing to $S = V$ yields an $m$-colouring of $G$.
+  \item The subtype embedding $u \mapsto u.\mathrm{val}$ injects $N_{G[S]}(w)$ into $N_G(w)$
+  (giving $\Delta(G[S]) \le \Delta(G)$), and its induced map on unordered pairs injects the
+  edge set of $G[S][N_{G[S]}(w)]$ into the edge set of $G[N_G(w)]$.
+  \item Let $R = \{u \in V : \forall z \in N_G(u),\, \sigma(z) \ne \sigma(u)\}$ be the set of
+  retained vertices. Then $\sigma|_R$ (embedded into $\mathrm{Fin}\,m$) is a proper $m$-colouring
+  of $G[R]$. We extend it greedily one vertex at a time to $T \supseteq R$ by induction on
+  $|V \setminus T|$: for any $v \notin T$, splitting $N_G(v) \cap T$ into $N_R = N_G(v) \cap R$
+  and $N_O = N_G(v) \cap (T \setminus R)$ and counting fibres of $\sigma$ on $N_R$ gives
+  \[
+    |\varphi(N_G(v) \cap T)| + \mathrm{repeatedRetainedColours}(G, k, \sigma, v)
+    \le |\sigma(N_R)| + \mathrm{repeatedRetainedColours}(G, k, \sigma, v) + |N_O|
+    \le |N_R| + |N_O| \le \Delta,
+  \]
+  so $|\varphi(N_G(v) \cap T)| < m$, leaving at least one available colour for $v$.
+\end{enumerate}
