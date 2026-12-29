@@ -29,4 +29,5 @@ import ErdosFaberLovasz.Specs.Kahn46Aux
 import ErdosFaberLovasz.Specs.LovaszGFFactor
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.PaperFramework
+import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Thm61Tools
