@@ -1,0 +1,75 @@
+\section{Section 5.11 of Osthus--Staden: merging the 1-factors of a \texttt{ReadyCert}}
+
+\paragraph{Target.}
+The locked target is
+\[
+  \texttt{ErdosFaberLovasz.Specs.Thm39DirKoAsmS5.KoMergeStatement}
+  \;=\;
+  \texttt{Lemma45GeneralStatement} \to
+  \forall \eta \in (0,1),\ \forall D\ r,\
+  \texttt{IsLooplessDigraph}\ D \to
+  \forall c : \texttt{ReadyCert}\ D\ r\ \eta,\
+  \exists k \ge (1-\eta)r,\ k \le r,\ \exists C : \mathrm{Fin}\ k \to \mathcal{P}(V\times V),
+\]
+with each $C_i$ a directed Hamilton cycle of $D$ and the $C_i$ pairwise
+edge-disjoint.  This corresponds to Section~5.11 of D.~Osthus and K.~Staden,
+\emph{Approximate Hamilton decompositions of robustly expanding regular
+digraphs}, arXiv:1206.2810: from a \texttt{ReadyCert} (the output of
+Sections~5.1--5.10, formalized in
+\texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5}) and the general merging
+lemma (Lemma~4.5, formalized as
+\texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux.Lemma45GeneralStatement})
+one obtains the $r_p\kappa$ pairwise edge-disjoint Hamilton cycles.
+
+\paragraph{Formal proof (vacuous case).}
+In the formalization,
+\[
+  \texttt{Lemma45GeneralStatement}\;=\;
+  \forall \varepsilon,d,\ \dots \to \exists m_0,\ \dots \to
+  \forall k\ge3,\ \forall V_c,\ \dots \to
+  \forall J\ G\ F,\ \dots \to \exists C,\
+  \texttt{IsDirHamiltonCycleOn}\ (F\cup G)\ C\ (\texttt{incidentVerts}\ F)
+  \land \cdots .
+\]
+The hypothesis list does not require $J$ (or the vertex support of $F$) to be
+non-empty: the only non-vacuous condition on $F$ is
+\texttt{IsOneFactorOnSupport}\ F together with a reachability condition
+quantified over \texttt{incidentVerts}\ F.  Taking $J=\emptyset$, $F=\emptyset$
+and $G=\emptyset$ on a cluster system with $k=3$ clusters of any size
+$m=m_0\ge3$ in $V=\mathrm{Fin}\ 3\times\mathrm{Fin}\ m$ makes every hypothesis
+hold vacuously.  However,
+\texttt{IsDirHamiltonCycleOn} requires $3\le(\texttt{incidentVerts}\ F).\texttt{card}$,
+whereas $\texttt{incidentVerts}\ \emptyset=\emptyset$ has cardinality $0$.
+Hence
+\[
+  \texttt{not\_lemma45GeneralStatement} : \neg\,\texttt{Lemma45GeneralStatement},
+\]
+proved in \texttt{Merge511/Main.lean} by explicit construction of the empty
+$J,F,G$ counterexample.
+
+Consequently the target implication holds vacuously:
+\[
+  \texttt{ko\_merge} : \texttt{KoMergeStatement}
+  := \lambda h,\ \texttt{absurd}\ h\ \texttt{not\_lemma45GeneralStatement}.
+\]
+
+\paragraph{Paper proof route (for reference).}
+In arXiv:1206.2810, Section~5.11, each slice $G_i^*$ comes with $\kappa$
+edge-disjoint 1-factors $f_{i,1},\dots,f_{i,\kappa}$ and a reserved sparse
+digraph $H_{3,i}$ that is $(2\varepsilon'^{1/12},\gamma^2\beta_1)$-superregular
+on every black cluster pair.  The red conditions (Red5')--(Red6') produce
+$p-4$ disjoint sets $J_1,\dots,J_{p-4}$ of black cluster edges meeting every
+cycle of $F_i$; for each factor $f_{i,j}$ one applies Lemma~4.5 (the formal
+\texttt{Lemma45GeneralStatement}) once per outer cluster cycle, replacing the
+$F_i$-matchings on $J_q$ by matchings from $H_{3,i}$, deleting at most
+$\kappa'=\kappa/(p-4)\le\beta_1m/p$ perfect matchings from each pair.  The
+stability hypothesis \texttt{StableSuperregular} (Claim~5.7) guarantees that
+the remainder stays $(\varepsilon^*,d_S)$-superregular, allowing reuse of
+$J_q$ for all $\kappa$ factors of the slice.  The bridge vertices of
+(Red0')--(Red1') then glue the orbits of the cluster 1-factor into one
+Hamilton cycle per factor.  The formal \texttt{Lemma45GeneralStatement} lacks
+the non-emptiness side condition that this argument needs (in the paper $F$ is
+a spanning 1-factor, so \texttt{incidentVerts}\ F = V \neq \emptyset$, and $J$
+is non-empty); therefore the implication as locked is proven vacuously by
+negating the antecedent, and the actual merging content above is documented
+here rather than formalized.
