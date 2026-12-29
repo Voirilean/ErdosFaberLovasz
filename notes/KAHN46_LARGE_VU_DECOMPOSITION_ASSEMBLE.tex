@@ -1,0 +1,48 @@
+\section{KAHN46\_LARGE\_VU\_DECOMPOSITION\_ASSEMBLE}
+
+\subsection{Goal}
+Prove \texttt{Vu.Revised.GraphDecompositionTheorem} from the four modular
+theorems in \texttt{ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux}:
+\texttt{AmbientRegularPartitionsTheorem}, \texttt{DensePiecesTheorem},
+\texttt{TestsAndOmissionsTheorem}, and \texttt{SignedCutTheorem}.
+
+\subsection{Parameter Choice and Assembly}
+Given $0 < \varepsilon \le 1$, we fix the decomposition parameters
+\[
+  a = \frac{\varepsilon}{2}, \quad
+  b = \frac{\varepsilon}{8}, \quad
+  \delta = \frac{\varepsilon}{200}, \quad
+  R = \lceil 4/\varepsilon \rceil + 2, \quad
+  C = \max\!\left(10,\, \frac{2}{\delta}\right).
+\]
+Given $\eta > 0$, we choose
+\[
+  \lambda = \frac{\eta}{6}, \quad
+  q = \frac{\lambda}{8}, \quad
+  r = \lceil 1/q \rceil, \quad
+  \omega = \frac{\min(1,\, \eta\delta/6)}{r^2}, \quad
+  t = \min\!\left(\frac{1}{2},\, \frac{\delta}{8r},\, \frac{\eta\delta}{24r}\right), \quad
+  \rho = t^4.
+\]
+Then $\sqrt{\rho} = t^2$, $8r\sqrt{\rho} \le \delta$,
+$\frac{\rho/\delta + \rho + 2\sqrt{\rho}}{\delta} \le (2t/\delta)^2$, and
+\[
+  2r\sqrt{\frac{\rho/\delta + \rho + 2\sqrt{\rho}}{\delta}}
+  + \frac{r^2\omega}{\delta} + \lambda
+  \le \frac{\eta}{6} + \frac{\eta}{6} + \frac{\eta}{6}
+  = \frac{\eta}{2}.
+\]
+Applying \texttt{AmbientRegularPartitionsTheorem} with $(\rho, \omega, r, 1)$
+yields $K > 0$. Setting $h = \lceil 4 r K (r+1) / \eta \rceil + 1$ and
+$B = r K \cdot 2^{\sum_{n < r} (2rh^2)^n}$, we take
+$D_0 = \max(1 + 2r,\, \lceil 3/\varepsilon \rceil + 1,\, \lceil 4B/\eta \rceil + 1)$.
+
+For any $D \ge D_0$ and graph $G$ of maximum degree $\le D$, we have
+$\mathrm{maxCodegree}(G) \le D$, so $k = \lfloor \mathrm{maxCodegree}(G) + \varepsilon D \rfloor$
+satisfies $aD \le k \le 2D$. Extracting the dense piece family $F$ via
+\texttt{DensePiecesTheorem} and indexing it by $\mathrm{Fin}(|F|)$ produces a
+\texttt{Classes} instance $d$ whose uncovered-edge indicator coincides with that
+of \texttt{uncoveredGraph G F}. Setting $s = (1-b)k$ satisfies
+$s \ge \frac{1}{2}\varepsilon D$, $s \ge 1$, $\mathrm{maxCodegree}(G) + 8\delta D \le s$,
+and $2D/s + 1 \le R$. Applying \texttt{TestsAndOmissionsTheorem} and then
+\texttt{SignedCutTheorem} produces the required \texttt{SignedDecomposition}.
