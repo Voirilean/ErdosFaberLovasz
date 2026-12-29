@@ -1,0 +1,45 @@
+\section*{Proposition 6.9 (Greedy list colouring along an edge ordering, from corrected Proposition 6.8)}
+
+We prove \texttt{Prop69Fixed}, i.e.\ \texttt{Prop69Statement} assuming the corrected \texttt{Prop68Fixed} (Kang--Kelly--K\"uhn--Methuku--Osthus, Section 6.3, Proposition 6.9).
+
+\subsection*{Proof outline}
+Fix $0 < \alpha_1, \alpha_2 < 1$. Choose
+\[
+  r_0 = \max\!\left(2,\; \left\lceil \frac{4}{\alpha_1 \alpha_2} \right\rceil + 2\right), \qquad
+  n_0 = \max\!\left(4,\; \left\lceil \frac{16}{\alpha_1 \alpha_2^2} \right\rceil + \left\lceil \frac{4}{\alpha_2} \right\rceil + 2\right).
+\]
+Let $H$ be a linear hypergraph on $n \ge n_0$ vertices (in particular $|V| = n \ge 4 > 0$, satisfying the non-emptiness hypothesis of \texttt{Prop68Fixed}) whose edges all have size at least $r \ge r_0$, let $\prec$ be a strict linear order on $H$, and let $L : H \to \mathcal{P}_{\mathrm{fin}}(\mathbb{N})$ satisfy $|L(e)| \ge d^\prec(e) + \alpha_1 n$ for all $e \in H$.
+
+Partition $H$ into
+\[
+  H_{\mathrm{big}} = \{e \in H : |e| > (\alpha_2 / 2) n\}, \qquad
+  H_{\mathrm{small}} = H \setminus H_{\mathrm{big}}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Bounding and colouring $H_{\mathrm{big}}$.}
+  Since $H$ is linear, the off-diagonal vertex-pair sets $e^{\underline{2}}$ ($e \in H_{\mathrm{big}}$) are pairwise disjoint inside $V^{\underline{2}}$, giving
+  \[
+    \sum_{e \in H_{\mathrm{big}}} |e|(|e|-1) \le n(n-1) \le n^2.
+  \]
+  Since $n \ge 4/\alpha_2$, every $e \in H_{\mathrm{big}}$ satisfies $|e| > (\alpha_2/2) n \ge 2$ and $|e|-1 \ge (\alpha_2/4) n$, hence $|e|(|e|-1) \ge (\alpha_2^2 / 8) n^2$ and therefore
+  \[
+    |H_{\mathrm{big}}| \le \frac{8}{\alpha_2^2} < \frac{\alpha_1}{2} n.
+  \]
+  Because $|L(e)| \ge \alpha_1 n > |H_{\mathrm{big}}|$ for all $e \in H_{\mathrm{big}}$, we greedily assign pairwise distinct colours $\varphi_{\mathrm{big}}(e) \in L(e)$ to all $e \in H_{\mathrm{big}}$, producing a colour set $C_{\mathrm{big}}$ of size $|C_{\mathrm{big}}| \le |H_{\mathrm{big}}| < (\alpha_1/2) n$.
+
+  \item \textbf{Greedy colouring of $H_{\mathrm{small}}$ along $\prec$.}
+  We colour any subset $S \subseteq H_{\mathrm{small}}$ by induction on $|S|$ by removing the $\prec$-maximal edge $m \in S$. Having properly coloured $S' = S \setminus \{m\}$ with $\varphi'$ avoiding $C_{\mathrm{big}}$ and keeping every colour class cover of size at most $\alpha_2 n$, we forbid for $m$:
+  \begin{itemize}
+    \item the set of colours used on neighbours of $m$ in $S'$, of size at most $d^\prec(m)$ (since every $g \in S'$ satisfies $g \prec m$);
+    \item $C_{\mathrm{big}}$, of size strictly less than $(\alpha_1/2) n$;
+    \item the set $L_{\mathrm{large}}$ of colours whose current colour class in $S'$ covers at least $(\alpha_2/2) n$ vertices. By the first part of the corrected Proposition~6.8 applied with $\alpha = \alpha_2/2$, $0 < |V|$, and minimum edge size $(r - 1) + 1 \le |e|$, we have
+    \[
+      |L_{\mathrm{large}}| \le \frac{n}{(\alpha_2/2)(r - 1)} \le \frac{\alpha_1}{2} n.
+    \]
+  \end{itemize}
+  Thus the total number of forbidden colours is strictly less than $d^\prec(m) + \alpha_1 n \le |L(m)|$, so we may pick an available colour $c_0 \in L(m)$. Adding $m$ to colour class $c_0$ increases its vertex cover by $|m| \le (\alpha_2/2) n$ from strictly below $(\alpha_2/2) n$, so every colour class in $S$ covers at most $\alpha_2 n$ vertices.
+
+  \item \textbf{Assembly.}
+  Combining $\varphi_{\mathrm{big}}$ on $H_{\mathrm{big}}$ and $\varphi_{\mathrm{small}}$ on $H_{\mathrm{small}}$ yields a proper list edge-colouring $\varphi$ of $H$. Every colour $c \in C_{\mathrm{big}}$ is used on exactly one edge, and every colour $c \notin C_{\mathrm{big}}$ covers at most $\alpha_2 n$ vertices, so $\varphi$ is $\alpha_2$-bounded.
+\end{enumerate}
