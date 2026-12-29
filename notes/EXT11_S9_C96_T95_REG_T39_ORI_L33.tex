@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Lemma 3.3 of K\"uhn--Osthus: prescribed balanced degree sequence subdigraph}
+\author{Voirilean formalization}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+
+Formalized in \texttt{ErdosFaberLovasz.Specs.Thm39OrientAux.Lemma33Statement}:
+for every $\alpha,\tau,\nu,\varepsilon,\xi\in(0,1)$ with $\nu\le\tau$, $2\tau\le\alpha$,
+$\varepsilon\le 1/2$, $8\varepsilon\le\nu$ and $\xi\le\nu^2/3$, there is $n_0\ge 3$
+such that for every loopless digraph $D$ on $n\ge n_0$ vertices which is a robust
+$(\nu,\tau)$-outexpander and has minimum semidegree at least $\alpha n$, and for all
+$n^+,n^-:V\to\mathbb N$ with
+\[
+ (1-\varepsilon)\xi n \le n^+(v),n^-(v)\le (1+\varepsilon)\xi n
+ \quad\text{and}\quad \sum_v n^+(v)=\sum_v n^-(v),
+\]
+there is a spanning subdigraph $D'\subseteq D$ with $d^+_{D'}(v)=n^+(v)$ and
+$d^-_{D'}(v)=n^-(v)$ for every vertex $v$.
+
+\section*{Source}
+
+This is Lemma 3.3 of D.~K\"uhn and D.~Osthus, \emph{Hamilton decompositions of regular
+expanders: applications}, arXiv:1203.0659, proved there by referring to Lemma 5.2 of
+D.~K\"uhn and D.~Osthus, \emph{Hamilton decompositions of regular expanders: a proof of
+Kelly's conjecture for large tournaments}, arXiv:1202.6219 (the case $q=1$, $Q=G$ of
+Lemma 5.2).  The argument is the one given in the latter paper via the Max-Flow--Min-Cut
+theorem.
+
+\section*{Proof route formalized}
+
+\begin{enumerate}
+\item \textbf{Abstract bipartite degree-constrained subgraph theorem}
+  (\texttt{L33/Flow.lean}).  For finite $X,Y$, a bipartite edge set $E\subseteq X\times Y$,
+  degrees $a:X\to\mathbb N$, $b:Y\to\mathbb N$ with $\sum a=\sum b=:R$, and the cut
+  condition
+  \[
+    a(S)+b(T)\le R+e_E(S,T)\qquad(S\subseteq X,\ T\subseteq Y),
+  \]
+  there exists $F\subseteq E$ with left degrees $a$ and right degrees $b$.
+  The proof is an integral Ford--Fulkerson augmenting path argument: if an admissible
+  $F\subseteq E$ has $|F|<R$, residual reachability from unsaturated left vertices must
+  contain an unsaturated right vertex (otherwise the reachable set gives a cut of
+  capacity at most $|F|<R$, contradicting the cut condition).  Choosing a shortest
+  residual walk gives, via a predecessor chain with strictly decreasing distance, a
+  simple alternating path whose toggle produces an admissible $F'$ with
+  $|F'|=|F|+1$.  Induction on $R$ then yields $F$ with the exact degrees.
+\item \textbf{Cut condition} (\texttt{L33/CutBound.lean}).  For $D$ a loopless robust
+  $(\nu,\tau)$-outexpander with minimum semidegree at least $\alpha n$ and target
+  degrees $n^\pm$ within $(1\pm\varepsilon)\xi n$, we verify
+  \[
+    n^+(S)+n^-(T)\le R+e_D(S,T)
+  \]
+  for all $S,T$.  Writing $S'=V\setminus S$ and $T'=V\setminus T$ it suffices to show
+  $R\le n^+(S')+n^-(T')+e_D(S,T)$.  The four cases are exactly those of
+  arXiv:1202.6219, Lemma 5.2:
+  \begin{itemize}
+  \item $|T'|\ge|S|+\nu n/2$: use $(1-\varepsilon)(1+\nu/2)\ge 1+\varepsilon$
+    (from $\nu\ge 8\varepsilon$, $\varepsilon\le 1/2$) to get
+    $n^+(S')+n^-(T')\ge (1-\varepsilon)\xi n(n+\nu n/2)\ge (1+\varepsilon)\xi n^2\ge R$;
+  \item $\tau n<|S|<(1-\tau)n$: robust expansion gives
+    $|T\cap \mathrm{RN}_{\nu,D}(S)|\ge \nu n/2$ and hence
+    $e_D(S,T)\ge \nu^2 n^2/2\ge (1+\varepsilon)\xi n^2\ge R$;
+  \item $|S|\le\tau n$: every vertex of $S$ sends at least $\alpha n-|T'|\ge \alpha n/4$
+    arcs to $T$, and $(1+\varepsilon)\xi n\le\alpha n/4$, so
+    $e_D(S,T)\ge n^+(S)$ and hence $n^+(S')+e_D(S,T)\ge R$;
+  \item $|S|\ge(1-\tau)n$: every vertex of $T$ receives at least
+    $\alpha n-|S'|\ge\alpha n/2$ arcs from $S$, and
+    $(1+\varepsilon)\xi n\le\alpha n/2$, so $e_D(S,T)\ge n^-(T)$ and hence
+    $n^-(T')+e_D(S,T)\ge R$.
+  \end{itemize}
+\item \textbf{Assembly} (\texttt{L33/Main.lean}).  Instantiate the abstract theorem with
+  $E=D$, $a=n^+$, $b=n^-$; the resulting $F$ is the required spanning subdigraph $D'$.
+  The constant $n_0=3$ suffices.
+\end{enumerate}
+
+\section*{Files}
+
+\begin{itemize}
+\item \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Orient/L33/Flow.lean}
+\item \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Orient/L33/CutBound.lean}
+\item \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Orient/L33/Main.lean}
+\end{itemize}
+
+\end{document}
