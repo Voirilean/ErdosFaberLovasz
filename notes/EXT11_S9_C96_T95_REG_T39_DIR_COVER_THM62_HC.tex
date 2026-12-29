@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof Note: \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_COVER\_THM62\_HC}}
+
+\paragraph{Statement.}
+Proves \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAux.Theorem46Statement}
+(Theorem 4.6 of Osthus--Staden, arXiv:1206.2810; due to K\"uhn--Osthus--Treglown,
+arXiv:0809.4234): for $0 < \alpha < 1$, $0 < \nu \le \tau$ with $100\tau \le \alpha$,
+there is $n_0 \ge 3$ such that every loopless robust $(\nu, \tau)$-outexpander
+digraph $G$ on $n \ge n_0$ vertices with minimum semidegree
+$\delta^0(G) \ge \alpha n$ contains a directed Hamilton cycle.
+
+\paragraph{Proof.}
+Directly delegates to the already verified upstream theorem
+\texttt{ErdosFaberLovasz.Impl.Thm39MergeT46.Main.theorem46} from the completed
+dependency card \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46}
+(whose own proof chains the degree-form diregularity lemma 3.3, the robust
+outexpansion lemma 3.5, the connected $1$-factor construction and the
+superregular-pair merging lemma of \texttt{Thm39MergeT46}).
+The bridge \texttt{theorem46\_bridge} is the identity alias of that theorem
+under the namespace
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Cover.Thm62.HC}.
+\end{document}
