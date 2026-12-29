@@ -1,0 +1,43 @@
+\section*{Hamilton Cycle in a Robust Outexpander Digraph (Split)}
+
+We split \texttt{ReducedHamCycleStatement} (K\"uhn--Osthus--Treglown 2010,
+Theorem~16; K\"uhn--Osthus 2013, Theorem~6.2) into two independent proof-carrying
+subcards:
+
+\begin{enumerate}
+\item \texttt{LowerTauStatement} (code
+  \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_HAM\_LOWER}):
+  if $R$ on $\mathrm{Fin}\,L$ is a loopless robust $(\nu,\tau)$-outexpander with
+  minimum semidegree $\ge \alpha L$, $2\tau \le \alpha$ and $\tau < 1/2$, then for
+  every $0 < \tau_1 \le \tau$ there is $\nu_1 \le \min(\nu, \tau_1)$ such that $R$
+  is a robust $(\nu_1,\tau_1)$-outexpander. The proof takes
+  $\nu_1 := \min(\nu, \tau_1\alpha/4)$: on sets with $\tau L \le |S| \le (1-\tau)L$
+  the expansion is inherited; on sets with $|S| < \tau L$ double counting of the
+  arcs leaving $S$ using $d^+(x) \ge \alpha L$ gives
+  $|RN^+_{\nu_1}(S)| \ge (3/4)\alpha L \ge |S| + \nu_1 L$; on sets with
+  $|S| > (1-\tau)L$ one has $|V\setminus S| < \tau L \le \alpha L/2$ and
+  $d^-(y) \ge \alpha L$, hence $RN^+_{\nu_1}(S) = V$.
+\item \texttt{SmallTauHamStatement} (code
+  \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_HAM\_SMALL}):
+  the K\"uhn--Osthus--Treglown theorem in the asymptotic small-$\tau$ regime
+  $\forall \alpha \in (0,1)\ \exists \tau_0 > 0\ \forall 0 < \nu \le \tau \le \tau_0$
+  every sufficiently large loopless robust $(\nu,\tau)$-outexpander on
+  $\mathrm{Fin}\,L$ with minimum semidegree $\ge \alpha L$ has a spanning directed
+  Hamilton cycle. This follows from the existing \texttt{Theorem46Statement}
+  (card \texttt{...\_DIR\_APPROX\_MERGE\_T46}) or from
+  \texttt{RobustOutExpanderHamiltonCycleStatement} (card
+  \texttt{...\_DIR\_COVER\_THM62}) together with the elementary bridge from
+  \texttt{IsDirHamiltonCycle} to the permutation representation
+  $f : \mathrm{Fin}\,L \simeq \mathrm{Fin}\,L$ with $(f\,i, f(\mathrm{cycSucc}\,i)) \in R$.
+\end{enumerate}
+
+\paragraph{Reduction.}
+Given $\alpha,\tau,\nu$ satisfying the hypotheses of
+\texttt{ReducedHamCycleStatement}, let $\tau_0$ be supplied by
+\texttt{SmallTauHamStatement}. Set $\tau_1 := \min(\tau/2,\tau_0) > 0$, so
+$\tau_1 \le \tau$ and $\tau_1 \le \tau_0$. Apply \texttt{LowerTauStatement} to get
+$\nu_1 > 0$ with $\nu_1 \le \nu$, $\nu_1 \le \tau_1$, and $R$ a robust
+$(\nu_1,\tau_1)$-outexpander; then apply \texttt{SmallTauHamStatement} with
+parameters $(\alpha,\tau_1,\nu_1)$. The full proof route of the K\"uhn--Osthus--Treglown
+theorem (regularity lemma, random oriented subgraph, and the KKO blow-up lemma) is
+documented in \texttt{docs/shared/notes/kot-hamilton-cycle-route.md}.
