@@ -1,0 +1,61 @@
+\section*{Cluster-Size Counting in a Superregular Cyclic Blow-Up Setup: $8L_1^2 \le n$ and $|V_0| \le n/2$ force $4L \le m$}
+
+\paragraph{Target declaration.}
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallTauCoreAux.BlowupClusterSizeStatement},
+proved as
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Size.blowup\_cluster\_size}.
+
+\paragraph{Paper reference.}
+K\"uhn--Osthus, \emph{Covering a graph by a decomposition into ... / Hamilton decompositions of
+regular graphs} (arXiv:1202.6219), proof of Lemma~12.1 in Sections~9--10 (the small-$\tau$
+robust absorber).  This is the elementary regularity-partition bookkeeping step recorded in the
+strengthened contract \texttt{BlowupAbsorberCoreStatement}: the absorber constructed there needs
+the cluster size to dominate the number of clusters, $4L \le m$.  The present card supplies
+exactly that inequality from the blow-up setup alone.
+
+\paragraph{Statement.}
+Let $(V_0, V_c, R)$ be an $(\varepsilon, \ge d)$-superregular cyclic blow-up setup on a finite
+vertex set $V$ with $L > 0$ clusters, each of size $m$, i.e.\
+\texttt{IsSuperregularBlowupSetup $\alpha\ \nu\ \tau\ \varepsilon\ d\ L\ m\ h_L\ D\ V_0\ V_c\ R$}.
+If
+\[
+  L \le L_1, \qquad |V_0| \le \tfrac{1}{2}\,n, \qquad 8 L_1^2 \le n,
+\]
+where $n = |V|$, then $4L \le m$.
+
+\paragraph{Proof outline.}
+Only the purely combinatorial part of \texttt{IsSuperregularBlowupSetup} is used, namely
+\[
+  0 < m, \qquad |V_c\, i| = m \ \ (i < L), \qquad
+  V_c\, i \perp V_c\, j \ \ (i \ne j), \qquad V_0 \perp V_c\, i \ \ (i < L),
+\]
+together with the covering condition $\forall v,\ v \in V_0 \lor \exists i,\ v \in V_c\, i$.
+\begin{enumerate}
+  \item \emph{Partition count.}  Put $S := \bigcup_{i<L} V_c\, i$.  Since the clusters are
+    pairwise disjoint and all have size $m$, \texttt{Finset.card\_biUnion} gives
+    $|S| = \sum_{i<L} |V_c\, i| = L\,m$.  Since $V_0$ is disjoint from every cluster,
+    \texttt{Finset.disjoint\_biUnion\_right} gives $V_0 \perp S$, and the covering condition
+    gives $V_0 \cup S = V$.  Hence \texttt{Finset.card\_union\_of\_disjoint} yields
+    \[
+      |V_0| + L\,m = n. \tag{1}
+    \]
+    This is the helper \texttt{card\_eq\_card\_add\_mul} of the module.
+  \item \emph{Lower bound for $L m$.}  Casting (1) to $\mathbb{R}$ and using
+    $|V_0| \le n/2$ we get
+    \[
+      L\,m \;=\; n - |V_0| \;\ge\; n - \tfrac{n}{2} \;=\; \tfrac{n}{2}.
+    \]
+  \item \emph{Upper bound for $4L^2$.}  From $8L_1^2 \le n$ we get $4L_1^2 \le n/2$, and from
+    $L \le L_1$ (all quantities non-negative) we get $L^2 \le L_1^2$, whence
+    $4L^2 \le 4L_1^2 \le n/2$.
+  \item \emph{Cancel $L$.}  Combining, $4L^2 \le L\,m$, i.e. $L(4L) \le L\,m$.  Since $L > 0$
+    (\texttt{mul\_le\_mul\_of\_pos\_left} / \texttt{mul\_lt\_mul\_of\_pos\_left} in the
+    contrapositive), this forces $4L \le m$.
+\end{enumerate}
+
+\paragraph{Remarks.}
+The argument uses no regularity, expander or degree hypothesis of the setup; it is pure finite
+set cardinality arithmetic, exactly the estimate used in the paper (and already implicitly in the
+sibling card \texttt{...Small.SetupTau}) to guarantee that the clusters are large enough for the
+absorber of Lemma~12.1.  The hypotheses are all sharp in the sense that $L > 0$ is needed to
+cancel the factor $L$; no primality or divisibility assumption appears.
