@@ -1,0 +1,96 @@
+\section{Vu Decomposition: Energy-Increment Regular Refinement}
+
+\subsection{Target Statement}
+
+The target
+\texttt{ErdosFaberLovasz.Specs.Kahn46VuDecompositionAux.RegularRefinementTheorem}
+is Lemma~4.2 (regular refinement) of Bradshaw--Methuku, \emph{A proof of Vu's
+conjecture}, in the revised energy-increment form used for Proposition~3.1:
+for every $0 < \rho < 1/4$ and $m_0 \ge 1$ there is $K \in \mathbb{N}$ such that
+for every finite graph $G=(V,E)$ and every partition $Q$ of $V$ into at most
+$m_0$ classes there is a refinement $R \le Q$ with at most $K$ classes and
+\[
+  \sum_{\substack{A \in R.\mathrm{parts},\; B \in R.\mathrm{parts} \\
+      (A,B) \text{ irregular}}} |A|\,|B| \;\le\; \rho\,|V|^2 .
+\]
+Here a pair $(A,B)$ is irregular when there are $X \subseteq A$, $Y \subseteq B$
+with $|X| \ge \rho|A|$, $|Y| \ge \rho|B|$ and
+$|\mathrm{crossDensity}(X,Y) - \mathrm{crossDensity}(A,B)| > \rho$.
+
+This is exactly \texttt{Vu.Revised.regular\_refinement} (which is
+\texttt{Vu.Revised.energy\_regular\_refinement} with \texttt{irregularMass}
+unfolded) of the public Lean~4 formalization
+\texttt{methuku-git-hub/vu-list-coloring} at commit
+\texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}, namely the files
+\texttt{Vu/EnergyIncrement.lean}, \texttt{Vu/WitnessRefinement.lean},
+\texttt{Vu/PartitionEnergy.lean} and \texttt{Vu/PairMatrix.lean}.  No Mathlib
+Szemer\'edi regularity lemma is used.
+
+\subsection{Proof Outline}
+
+Implemented in \texttt{src/ErdosFaberLovasz/Impl/Thm61/Kahn46VuReg.lean} as
+\texttt{ErdosFaberLovasz.Impl.Thm61.Kahn46VuReg.regular\_refinement}.
+
+\begin{enumerate}
+  \item \textbf{Rectangle density and energy.} For a partition $R$ of a finite
+    set $S$ let $d_R(x,y) = \mathrm{crossDensity}(R.\mathrm{part}(x),
+    R.\mathrm{part}(y))$ and define the unnormalised energy
+    \[
+      E(R) = \sum_{x \in S} \sum_{y \in S} d_R(x,y)^2 .
+    \]
+    Densities lie in $[0,1]$ (\texttt{density\_mem\_unit}), so
+    $0 \le E(R) \le |S|^2$ (\texttt{energy\_bounds}).
+  \item \textbf{Average density and the one-cell identity.} For $Q \le R$ and
+    classes $A,B \in R$, the average of $d_Q$ over $A \times B$ equals
+    $\mathrm{crossDensity}(A,B)$ (\texttt{cell\_average}); expanding the square
+    gives the identity (\texttt{energy\_gain\_cell})
+    \[
+      \sum_{x\in A}\sum_{y\in B} d_Q(x,y)^2 - |A|\,|B|\,d_R(A,B)^2
+        = \sum_{x\in A}\sum_{y\in B}
+            \bigl(d_Q(x,y)-d_R(A,B)\bigr)^2 .
+    \]
+  \item \textbf{An irregular witness forces an energy gain.} Let
+    $(A,B)$ be irregular with witnesses $X \subseteq A$, $Y \subseteq B$ with
+    $\rho|A| \le |X|$, $\rho|B| \le |Y|$ and
+    $|d_R(X,Y)-d_R(A,B)| > \rho$.  If $Q$ respects $X$ and $Y$ (every $Q$-class
+    is contained in or disjoint from them), Cauchy--Schwarz on the rectangle
+    $X \times Y$ yields (\texttt{witness\_energy})
+    \[
+      \rho^4\,|A|\,|B|
+        \le \sum_{x\in A}\sum_{y\in B}
+            \bigl(d_Q(x,y)-d_R(A,B)\bigr)^2
+        = \sum_{x\in A}\sum_{y\in B} d_Q(x,y)^2
+            - |A|\,|B|\,d_R(A,B)^2 .
+    \]
+  \item \textbf{Simultaneous witness refinement.} Fix a linear order on
+    $\mathcal{P}(V)$ and choose one witness per ordered pair of classes, using
+    the same two sets for the reverse pair and one diagonal witness.  Splitting
+    every class $A \in R$ by the finitely many cuts $\mathrm{cuts}(A)$ via the
+    atomisation $\mathrm{atomise}$ produces a partition $Q \le R$ which respects
+    both witness sets of every irregular pair (\texttt{witness\_refinement}).
+    Each class has at most
+    $2^{|\mathrm{cuts}(A)|} \le 2^{|R.\mathrm{parts}|+1}$ subclasses, hence
+    \[
+      |Q.\mathrm{parts}| \le
+        |R.\mathrm{parts}| \cdot 2^{|R.\mathrm{parts}|+1} .
+    \]
+    Summing the previous inequality over all irregular cells and comparing the
+    difference of energies with $\sum_{x,y \in S} d_R(x,y)^2$ (using
+    \texttt{sum\_cells}) gives (\texttt{refine\_energy\_gain})
+    \[
+      \rho^4\,\mathrm{irregularMass}(R) \le E(Q) - E(R),
+    \]
+    where $\mathrm{irregularMass}(R)$ is the total area of the irregular cells.
+  \item \textbf{Iteration.} Iterate the refinement $t = \lceil 1/\rho^5\rceil_+$
+    times.  The class count is bounded by the recursion
+    $b_0 = m_0$, $b_{n+1} = b_n\,2^{b_n+1}$ (\texttt{refinementBound}); if
+    after $t$ steps the irregular mass still exceeded $\rho|V|^2$, then the
+    accumulated energy gain would give
+    \[
+      E > t\,\rho^5\,|V|^2 \ge |V|^2,
+    \]
+    contradicting $E \le |V|^2$.  Therefore $K = b_t$ satisfies the claim
+    (\texttt{energy\_regular\_refinement}), and unfolding
+    \texttt{irregularMass} yields \texttt{regular\_refinement}, i.e.\
+    \texttt{RegularRefinementTheorem}.
+\end{enumerate}
