@@ -47,6 +47,7 @@ import ErdosFaberLovasz.Impl.Thm61.Kahn46VuColoring
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecompAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuDecomposition
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuFinish
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuGraph
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuPieces
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuReg
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuRound

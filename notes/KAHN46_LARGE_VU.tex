@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+\section*{Vu's conjecture: proof decomposition}
+The target is Theorem 1.1 of Peter Bradshaw and Abhishek Methuku,
+\emph{A proof of Vu's conjecture}.  The split follows the two propositions in
+Section 3 of the paper and the public Lean formalization
+\texttt{methuku-git-hub/vu-list-coloring}, commit
+\texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}.
+
+The child \texttt{KAHN46\_LARGE\_VU\_DECOMPOSITION} proves Proposition 3.1:
+after choosing the structural constants, every sufficiently large-degree graph
+admits the stated signed decomposition.  The child
+\texttt{KAHN46\_LARGE\_VU\_COLORING} proves Proposition 3.2: the iterative
+list-colouring argument turns such a decomposition into a proper colouring.
+
+The parent reduction replaces $\varepsilon$ by $\min(\varepsilon,1)$, takes the
+maximum of the two degree thresholds, and uses the integer maximum codegree.
+It shrinks each list to exactly $\lfloor t+\varepsilon D\rfloor$ colours,
+applies Proposition 3.2, and then uses $t=\lfloor\zeta D\rfloor$ to obtain the
+fixed-ratio statement.  Taking $D_0\geq1$ and supplying decidable equality on
+vertices gives precisely \texttt{Kahn46VuGraph}.
+\end{document}
