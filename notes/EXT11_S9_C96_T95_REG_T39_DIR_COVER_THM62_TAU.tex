@@ -1,0 +1,21 @@
+\section{Lowering the Expansion Parameter $\tau \le \frac{3}{4}\alpha$ to $\tau' = \frac{\alpha}{100}$}
+
+Given $\alpha \in (0, 1)$ and $0 < \nu \le \tau < 1$ with $\tau \le \tfrac{3}{4}\alpha$, set
+\[
+  \tau' = \frac{\alpha}{100}, \qquad \nu' = \min\!\left(\nu, \frac{\alpha^2}{1000}\right).
+\]
+Then $0 < \nu' \le \tau'$ and $100\tau' \le \alpha$. Let $D$ be a loopless digraph on $n \ge 3$ vertices with $\delta^0(D) \ge \alpha n$ that is a robust $(\nu, \tau)$-outexpander, and let $S \subseteq V(D)$ satisfy $\tau' n \le |S| \le (1 - \tau')n$. Denote $R = RN^+_{\nu', D}(S)$.
+
+\begin{enumerate}
+  \item \textbf{Middle range ($\tau n \le |S| \le (1 - \tau)n$):} Since $\nu' \le \nu$, we have $RN^+_{\nu, D}(S) \subseteq R$, so $|R| \ge |RN^+_{\nu, D}(S)| \ge |S| + \nu n \ge |S| + \nu' n$.
+  \item \textbf{Small range ($\tau' n \le |S| < \tau n$):} Double-counting arcs leaving $S$ yields
+  \[
+    \alpha n |S| \le \sum_{u \in S} d^+(u) = \sum_{v \in V} |N^-(v) \cap S| \le |R| \cdot |S| + n \cdot \nu' n.
+  \]
+  Since $\nu' \le \frac{\alpha^2}{1000} = \frac{\alpha}{10}\tau'$ and $|S| \ge \tau' n$, we have $n \cdot \nu' n \le \frac{\alpha}{10} n |S|$. Also $|S| + \nu' n \le (\frac{3}{4} + \frac{1}{1000})\alpha n$, so $(|S| + \nu' n)|S| + n \cdot \nu' n \le \frac{851}{1000}\alpha n |S| \le \alpha n |S| \le |R|\cdot |S| + n\cdot \nu' n$, giving $|R| \ge |S| + \nu' n$.
+  \item \textbf{Large range ($(1 - \tau)n < |S| \le (1 - \tau')n$):} For every $v \in V$, if $v \notin R$ then $|N^-(v) \cap S| < \nu' n$, whence
+  \[
+    \alpha n \le d^-(v) \le |N^-(v) \cap S| + |V \setminus S| < \nu' n + \tau n \le \left(\tfrac{3}{4} + \tfrac{1}{1000}\right)\alpha n,
+  \]
+  a contradiction. Thus $R = V$, so $|R| = n \ge |S| + \tau' n \ge |S| + \nu' n$.
+\end{enumerate}
