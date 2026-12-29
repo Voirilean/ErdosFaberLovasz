@@ -1,0 +1,23 @@
+\section{Symmetric Lov\'asz Local Lemma on Finite Product Spaces (\texttt{MOLLOY64\_LLL})}
+
+This note summarizes the formalization of \texttt{SymmetricLLLStatement} in
+\texttt{src/ErdosFaberLovasz/Impl/Thm61/Molloy64/LLL.lean}, corresponding to the
+symmetric Lov\'asz Local Lemma on the finite uniform product space $V \to \mathrm{Fin}\,k$
+(Molloy--Reed 2002, Chapter~4).
+
+\subsection{Proof Structure}
+\begin{enumerate}
+  \item \textbf{Combinatorial independence:} For events $A, B$ depending only on disjoint
+        coordinate subsets $S_A, S_B \subseteq V$, decomposing $V \to \mathrm{Fin}\,k \simeq
+        (S_A \to \mathrm{Fin}\,k) \times (S_A^c \to \mathrm{Fin}\,k)$ via \texttt{splitEquiv}
+        yields $\Pr[A \wedge B] = \Pr[A]\Pr[B]$ directly from finite cardinality products.
+  \item \textbf{Case $d = 0$:} All supports $S_i$ are pairwise disjoint and $p \le e^{-1} < 1$,
+        so induction on $R \subseteq I$ shows $\Pr[\bigwedge_{j \in R} \neg E_j] > 0$.
+  \item \textbf{Case $d \ge 1$:} Setting $x = 1/(d+1)$, the elementary bound
+        $(1 + 1/d)^d \le e$ gives $p \le x (1-x)^d$. Strong induction on $|R|$ proves
+        simultaneously that $\Pr[\mathrm{Avoid}(R)] > 0$ and
+        $\Pr[E_i \wedge \mathrm{Avoid}(R)] \le x \Pr[\mathrm{Avoid}(R)]$ for every $i \notin R$,
+        by partitioning $R$ into $R_1$ (at most $d$ neighbours of $i$) and $R_2$ (disjoint from
+        $S_i$). Evaluating at $R = I$ yields $\Pr[\mathrm{Avoid}(I)] > 0$ and hence an
+        assignment $\sigma : V \to \mathrm{Fin}\,k$ avoiding all $E_i$.
+\end{enumerate}
