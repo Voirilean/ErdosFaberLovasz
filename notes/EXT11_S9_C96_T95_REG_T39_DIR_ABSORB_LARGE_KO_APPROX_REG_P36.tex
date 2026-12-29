@@ -1,0 +1,21 @@
+\section{Proof of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_REG\_P36}}
+
+We prove \texttt{Proposition36Statement} (Proposition~3.6 of Osthus--Staden, arXiv:1206.2810)
+for all $m \ge 3$ ($m_0 = 3$).
+
+\begin{itemize}
+  \item \textbf{Case $d' \ge 1/4$:} Then $2\sqrt{d'} \ge 1$, and all pair densities lie in
+    $[0, 1]$ while all vertex degrees in $D'$ lie in $[0, |B'|]$ (resp.\ $[0, |A'|]$),
+    so both $(2\sqrt{d'}, d)$-regularity and $(2\sqrt{d'}, d)$-superregularity hold directly.
+  \item \textbf{Case $d' < 1/4$:} Then $\sqrt{d'} < 1/2$ and $|A'|, |B'| \ge (1 - d') m > \frac{3}{4} m \ge \varepsilon m$.
+    For any $X \subseteq A'$, $Y \subseteq B'$, deleting at most $d' m$ incident arcs per vertex
+    decreases the density by $\Delta(X, Y) \in [0, d' m / |Y|]$.
+    In particular, $\Delta(A', B') \le d' / (1 - d') \le \frac{4}{3} d'$, giving
+    $|d_{D'}(A', B') - d| \le 2 d' + \frac{4}{3} d' < 2\sqrt{d'}$.
+    For $|X| \ge 2\sqrt{d'} |A'|$ and $|Y| \ge 2\sqrt{d'} |B'|$, both $\Delta(A', B')$ and
+    $\Delta(X, Y)$ lie in $[0, \sqrt{d'} / (2(1 - d'))] \subseteq [0, \frac{2}{3}\sqrt{d'}]$,
+    yielding $|d_{D'}(A', B') - d_{D'}(X, Y)| \le 2 d' + \frac{2}{3}\sqrt{d'} < 2\sqrt{d'}$.
+    For superregularity, each $a \in A'$ loses at most $|B \setminus B'| + d' m \le 2 d' m$
+    out-arcs, so $|d^+_{D'}(a, B') - d |B'|| \le 3 d' m \le 2\sqrt{d'}(1 - d') m \le 2\sqrt{d'} |B'|$,
+    and symmetrically for $b \in B'$.
+\end{itemize}
