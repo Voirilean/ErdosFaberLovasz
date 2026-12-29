@@ -1,0 +1,15 @@
+\section{Tillson's Decomposition of Complete Directed Graphs ($m \ge 8$)}
+
+\begin{theorem}[Tillson 1980]
+For every integer $m \ge 8$, the complete directed graph $K_m^*$ on $\mathrm{Fin}\, m$ can be decomposed into $m$ directed Hamiltonian paths $p_0, \dots, p_{m-1} \in S_m$ (equivalently, an $m \times m$ Tuscan square).
+\end{theorem}
+
+\begin{proof}
+We split into four cases implemented across four modules and combined in \texttt{Main.lean}:
+\begin{enumerate}
+  \item \textbf{Even $m = 2q$ (\texttt{Even.lean}):} The standard Walecki zig-zag construction yields $2q$ cyclic translates of the path $(0, 1, 2q-1, 2, 2q-2, \dots, q)$ in $\mathbb{Z}_{2q}$, which directly covers every nonzero directed difference $d \in \{1, \dots, 2q-1\}$.
+  \item \textbf{Base case $m = 9$ (\texttt{Odd9.lean}):} An explicit $9 \times 9$ Tuscan square is verified directly by the Lean kernel via \texttt{decide}.
+  \item \textbf{Odd $m = 4k+3$, $k \ge 1$ (\texttt{OddMod4Eq3.lean}):} We form $4k+2$ directed Hamiltonian cycles on $\mathbb{Z}_{4k+2} \cup \{\infty\}$ via cyclic translates of a zig-zag cycle. Removing one designated cut edge from each cycle produces $4k+2$ Hamiltonian paths, while the $4k+2$ removed edges form a single directed Hamiltonian cycle on $\mathbb{Z}_{4k+2}$ (step $+(2k-1) \bmod (4k+2)$) spliced across four cut segments and prepended with $\infty$ to form the $(4k+3)$-rd Hamiltonian path.
+  \item \textbf{Odd $m = 4q+1 \ge 13$ (\texttt{OddDoubling.lean}):} By strong induction on odd $m \ge 7$, let $h = 2q+1 \ge 7$ so $m = 2h - 1$. Given a Tuscan square of order $h$, we construct $2h - 1$ directed Hamiltonian cycles on $2h$ vertices ($A = \{0,\dots,h-1\}$, $B = \{h,\dots,2h-1\}$): $h$ cycles obtained by concatenating each path $p_i$ in $A$ with its reversal in $B$, and $h - 1 = 2q$ shifted bipartite zig-zag cycles covering all non-matching edges between $A$ and $B$. Cutting every cycle at vertex $2h - 1$ yields $2h - 1$ directed Hamiltonian paths covering every ordered pair of distinct vertices in $\mathrm{Fin}\,(2h-1)$.
+\end{enumerate}
+\end{proof}
