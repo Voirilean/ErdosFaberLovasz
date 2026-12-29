@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\title{EXT11\_S11\_B: Extending Type B Colourings in Section 11}
+\author{Erd\H{o}s--Faber--Lov\'asz Formalisation}
+\begin{document}
+\maketitle
+
+\section{Overview}
+This note documents the Lean 4 formalisation of card \texttt{EXT11\_S11\_B}, proving
+\[
+  \mathrm{Chain}(\mathrm{P11TypeB})
+\]
+from the bundled Section 7--10 theorems (\texttt{Sec7Bundle}, \texttt{Sec8Bundle}, \texttt{Sec9Bundle}, \texttt{Sec10Bundle}), following Section~11 (Steps 1--10, Case~3 / Type~B) of Kang--Kelly--K\"uhn--Methuku--Osthus (2023).
+
+\section{Module Structure}
+\begin{itemize}
+  \item \texttt{Prelims.lean}: Elementary linear-hypergraph inequalities (Claim~1.2, Claim~1.3 bounding $|U| \le 2\delta n$ from the FPP-extremal volume bound, huge-edge count $\le 64/\beta^2$, regularised hypergraph linearity and graph-part preservation, absorber monotonicity and degree-removal stability, and matching-cover to proper colouring conversion).
+  \item \texttt{Steps.lean}: Fixed-parameter core theorem \texttt{sec11\_b\_core} executing Steps 1--10 for Type~B:
+    \begin{enumerate}
+      \item Claim~1.3 yields $|U| \le 2\delta n \le (1-10\varepsilon)n$ and shows no colour class of $\varphi$ is difficult.
+      \item Proposition~10.3 produces the reservoir $R_{\mathrm{res}} = R_{\mathrm{rnd}} \cap G'$, which is a Type~B reservoir for $\mathcal{F} = \{U, V(H)\} \cup \{U \cup V(M_c), U \setminus V(M_c)\}_{c \in [n]}$.
+      \item Colours are partitioned into $C_{\mathrm{hm}} = C_{\mathrm{huge}} \cup C_{\mathrm{med}}$, $C_{\mathrm{main}}$ ($D = \lfloor (1-\rho_2)(n-1)\rfloor$), $C_{\mathrm{buff}}$ ($D' = \lfloor 10\sqrt{\gamma_2} D\rfloor$), and $C_{\mathrm{final}}$.
+      \item Lemma~7.12 extends $C_{\mathrm{hm}}$ using $R_{\mathrm{res}}$ with perfect coverage of $U$, leaving $R_2$.
+      \item Lemma~10.6 regularises $H_{\mathrm{small}} \setminus R_{\mathrm{res}}$ into $H^\star \le H_{\mathrm{reg}}$, and Lemma~8.2 extends $C_{\mathrm{main}}$ using $H^\star + R_2$ with perfect coverage of $U$; stripping singletons yields $M_{\mathrm{main}}$, $H_{\mathrm{rem}}$, and $R_3$.
+      \item Lemma~8.3 extends $C_{\mathrm{buff}}$ to cover all of $H_{\mathrm{rem}}$ using $H_{\mathrm{rem}} \cup R_3$ with perfect coverage of $U$.
+      \item The remaining graph $R_{\mathrm{final}} = R_{\mathrm{res}} \setminus M_{\mathrm{prev}}$ satisfies $d_{R_{\mathrm{final}}}(w) \le |C_{\mathrm{final}}| - |C_w|$ for all $w \in V$ (for $w \in U$ via perfect coverage of $U$; for $w \notin U$ via typicality of $R_{\mathrm{res}}$ and UC1).
+      \item Lemma~9.2 (with parameter $2\delta$) properly list-colours $R_{\mathrm{final}}$ from $C_{\mathrm{final}}$ avoiding $C_w$, completing a proper $n$-edge-colouring of $H$.
+    \end{enumerate}
+  \item \texttt{Main.lean}: Unpacks the Section 7--10 bundles along the \texttt{Chain} parameter hierarchy, choosing $\varepsilon = \min(\varepsilon_2, 1/20, c_0^{(7.12)}, c_0^{(8.2)}, c_0^{(8.3)}, c_0^{(10.6)})$ (valid because \texttt{TypeB} is independent of $\varepsilon_2$), verifies all hierarchy inequalities, and invokes \texttt{sec11\_b\_core}.
+\end{itemize}
+
+\end{document}
