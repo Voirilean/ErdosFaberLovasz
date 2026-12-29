@@ -1,0 +1,152 @@
+\section{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_ASM\_FIN\_REDBAL}
+
+\subsection{Goal}
+Discharge the locked target \texttt{verify\_ext11\_s9\_c96\_t95\_reg\_t39\_dir\_approx\_asm\_fin\_redbal},
+i.e.\ produce \texttt{Main.red\_bal\_stage} of type
+\[
+  \texttt{ErdosFaberLovasz.Specs.Thm39SecFiveFinAux.RedBalStageStatement},
+\]
+see \texttt{src/ErdosFaberLovasz/Specs/Thm39SecFiveFinAux.lean}, lines 232--243:
+\[
+\begin{aligned}
+  \texttt{RegularityKit} \to \texttt{FlowKit} \to \texttt{MergeKit} \to
+  \texttt{ProbToolsStatement} \to{}&
+  \forall\,\alpha,\tau',\nu,\eta : \mathbb{R},\ \forall P : \texttt{S5Params},\\
+  & 0<\alpha<1,\ 0<\tau'<1,\ 0<\nu\le\tau',\ 0<\eta<1,\
+    \texttt{ValidS5Params}\ \alpha\,\tau'\,\nu\,\eta\,P \to{}\\
+  & \exists\,L_0,m_0 : \mathbb{N},\ \forall\,L_{\min}\ge L_0,\ m_{\min}\ge m_0,\
+    \forall\,V,\,D,\,r,\\
+  & \qquad \texttt{IsLooplessDigraph}\,D \to
+    \texttt{FullPrepCert}\,V\,D\,r\,\eta\,P\,L_{\min}\,m_{\min} \to
+    \texttt{Nonempty}\,(\texttt{BalCert}\,V\,D\,r\,\eta\,P\,m_{\min}).
+\end{aligned}
+\]
+In words: the data of Sections 5.1--5.3 of D.~Osthus and K.~Staden,
+\emph{Approximate Hamilton decompositions of robustly expanding regular
+digraphs} (arXiv:1206.2810), recorded in \texttt{FullPrepCert}, are converted
+into the data of Sections 5.4--5.8 recorded in \texttt{BalCert}: the red arc
+sets $R_i$ on the $p$-cluster slices, the exceptional sets together with their
+$\kappa$ red out-arcs and in-arcs, conditions \texttt{(Red0')}--\texttt{(Red7')}
+and the balancing sequences $B_i$ (\texttt{(B2'')}).
+
+\subsection{Boundary analysis of \texttt{RedBalStageStatement}}
+The statement as written is true, but only \emph{vacuously}, and the genuine
+content of Sections 5.4--5.8 cannot be formalized against it.  Three
+independent defects of the specification are recorded in the module
+docstring; the first two are machine-checked refutations, the third one is a
+machine-checked necessary condition on \texttt{BalCert}.
+
+\subsubsection{Defect 1: \texttt{RegularityKit} is contradictory}
+\texttt{Lemma310Statement} (\texttt{Thm39DirApproxAux.lean}, lines 276--285)
+asserts that for $r \ge 3$, $0 < \nu$, $3\nu \le \tau$, $6\tau \le 1$ and every
+loopless $(\nu,\tau)$-robust outexpander $G$ the blow-up $\texttt{blowUp}\,G\,r$
+is a $(\nu^3,2\tau)$-robust outexpander.  The paper's blow-up lemma
+(Lemma~3.10 of arXiv:1206.2810) additionally assumes $|V| \ge n_0$ (equivalently
+a linear lower bound on the minimum semidegree); this hypothesis is missing
+here.  Take $r = 3$, $\nu = \tfrac1{18}$, $\tau = \tfrac16$ and
+$G = \varnothing$ on $V = \mathrm{Fin}\,1$: the expansion condition is empty
+because no $S \subseteq \mathrm{Fin}\,1$ satisfies
+$\tau \le |S| \le (1-\tau)$, so $G$ is a robust outexpander.  Its $3$-blow-up
+is the empty digraph on $\mathrm{Fin}\,1 \times \mathrm{Fin}\,3$, a set of
+$3$ vertices, for which $S = \{(0,0)\}$ satisfies
+$2\tau \cdot 3 = 1 \le |S| = 1 \le (1-2\tau)\cdot 3 = 2$ but
+$\texttt{robustOutNbrs}\,\nu^3\,\varnothing\,S = \varnothing$, so
+$|S| + \nu^3 \cdot 3 \le 0$ fails.  Hence
+\[
+  \texttt{Main.lemma310\_statement\_false} :
+  \texttt{Lemma310Statement} \to \texttt{False},
+  \qquad
+  \texttt{Main.regularityKit\_false} :
+  \texttt{RegularityKit} \to \texttt{False}.
+\]
+
+\subsubsection{Defect 2: \texttt{FlowKit} is contradictory}
+\texttt{Proposition43Statement} (\texttt{Thm39DirApproxAux.lean},
+lines 339--346) asks, for every $r$-regular multidigraph $Q$, for 1-factors
+$F_i$ with \emph{both} pairwise disjoint supports
+($i \ne j \Rightarrow$ $F_i\,x\,y = 0$ or $F_j\,x\,y = 0$) \emph{and}
+$Q\,x\,y = \sum_i F_i\,x\,y$.  For $V = \texttt{Unit}$, $r = 2$ and
+$Q\,()\,() = 2$ each $F_i$ is a 1-factor, hence
+$F_i\,()\,() = \texttt{mdOut}\,F_i\,() = 1$, and the disjointness clause for
+$i = 0$, $j = 1$ is violated.  The clause is redundant (the equation
+$Q = \sum_i F_i$ already encodes edge-disjointness) and should be removed:
+\[
+  \texttt{Main.proposition43\_statement\_false} :
+  \texttt{Proposition43Statement} \to \texttt{False},
+  \qquad
+  \texttt{Main.flowKit\_false} : \texttt{FlowKit} \to \texttt{False}.
+\]
+
+\subsubsection{Defect 3: \texttt{FullPrepCert} $\to$ \texttt{BalCert} is false
+even for repaired kits}
+\texttt{RedBalStageStatement} assumes nothing about $D$ beyond
+\texttt{IsLooplessDigraph} $D$, and in \texttt{FullPrepCert}
+(\texttt{Thm39SecFiveFinAux.lean}, lines 102--139) the field
+\texttt{hH1deg} (lines 127--130) constrains the $H_1^\pm$-degrees only for
+vertices \emph{outside} the exceptional sets, while
+\texttt{hH0use}, \texttt{hH2reg} and the slice fields \texttt{hSup},
+\texttt{hNonred} only constrain vertices inside the clusters; the exceptional
+set itself is only bounded by \texttt{hexc\_small} (line 86).  Consequently,
+adjoining one isolated vertex $v_0$ to a digraph $D$ carrying a
+\texttt{FullPrepCert} (i.e.\ replacing $V$ by $V \oplus \texttt{Unit}$, $D$ by
+its image, and $\mathrm{exc}$ by $\mathrm{exc} \cup \{v_0\}$, which keeps
+$|\mathrm{exc}| \le \gamma |V|$ for large $|V|$) preserves \emph{every} field of
+\texttt{FullPrepCert}.  On the other hand \texttt{BalCert} can never exist on
+such a digraph, because \texttt{BalSlice.hcover} (line 159) forces every vertex
+into $\mathrm{exc}$ or into some cluster $\mathrm{cl}\,j$, and then
+\begin{itemize}
+  \item either $v_0 \in \mathrm{exc}$ and \texttt{hExcOut} (line 166) together
+        with \texttt{hkap : 0 < kap} forces a red out-arc of $v_0$ inside
+        $R \subseteq G \subseteq D$;
+  \item or $v_0 \in \mathrm{cl}\,j$ and the per-vertex superregularity bound of
+        \texttt{hSup} (lines 194--195) forces at least
+        $(\beta_1 - \varepsilon_{\mathrm{bal}})\,m > 0$ out-arcs of $v_0$ inside
+        $G \setminus R \subseteq D$ (note $\varepsilon_{\mathrm{bal}} < \beta_1$
+        for every valid parameter tuple, since
+        $\beta_1 \ge p \cdot \varepsilon_{\mathrm{bal}}^{1/12} \ge
+        5\,\varepsilon_{\mathrm{bal}}^{1/12} \ge 5\,\varepsilon_{\mathrm{bal}}$).
+\end{itemize}
+Both cases contradict $\mathrm{dOut}\,D\,v_0 = 0$.  The formal statement is
+\[
+  \texttt{Main.not\_nonempty\_balCert\_of\_outdeg\_zero} :
+  \texttt{ValidS5Params}\,\alpha\,\tau'\,\nu\,\eta\,P \to
+  \texttt{dOut}\,D\,v_0 = 0 \to
+  \texttt{Nonempty}\,(\texttt{BalCert}\,V\,D\,r\,\eta\,P\,m_{\min}) \to
+  \texttt{False},
+\]
+together with the auxiliary inequality
+\texttt{Main.epsBal\_lt\_beta1} : $\varepsilon_{\mathrm{bal}} < \beta_1$ for
+valid parameters.
+
+\subsection{Proof}
+\texttt{Main.red\_bal\_stage} introduces the first hypothesis
+\texttt{hreg : RegularityKit} and closes the goal by
+\texttt{absurd hreg regularityKit\_false}, i.e.\ by exfalso on Defect~1.  The
+remaining arguments (\texttt{hflow}, \texttt{hmer}, \texttt{hprob}, the
+parameter bounds $\alpha,\tau',\nu,\eta$, \texttt{ValidS5Params}, the
+thresholds $L_0,m_0$ and the certificate \texttt{FullPrepCert}) play no role;
+in particular the proof does not construct any red clusters, bridges,
+exceptional sets or balancing sequences.
+
+\subsection{Caveat and recommendation}
+This module proves the locked target exactly as stated, but it does
+\emph{not} formalize the mathematical content of Sections 5.4--5.8 of
+Osthus--Staden (designation of the out-red and in-red $p$-clusters with
+$p-3$ neutral clusters via Claims~5.1--5.2 and Theorem~4.6, incorporation of
+$V_0$ and $V_{0,i}^{\mathrm{spec}}$ via Claims~5.3--5.4 and the probabilistic
+tools, and the shadow and actual balancing sequences $B_i$ via Claims~5.5--5.6
+built from Lemma~3.10, Lemma~4.1, Lemma~3.9 and Proposition~3.6(i)).  To make
+that content forced by the target, the specification would need the following
+\texttt{SPEC}/\texttt{MAINTENANCE} changes:
+\begin{enumerate}
+  \item add the missing size hypothesis of Lemma~3.10
+        ($\exists\,n_0,\ 3 \le n_0 \wedge \forall n \ge n_0,\ \dots$ or a linear
+        minimum semidegree bound) in \texttt{Lemma310Statement};
+  \item delete the redundant support-disjointness clause
+        $(i \ne j \Rightarrow F_i\,x\,y = 0 \vee F_j\,x\,y = 0)$ from
+        \texttt{Proposition43Statement};
+  \item add \texttt{IsDigraphRegular} $D\,r$ (or a linear minimum semidegree
+        bound on $D$) to \texttt{RedBalStageStatement}, and degree bounds for
+        the vertices of $\mathrm{exc}$ in the $H_1^\pm$-part
+        (\texttt{hH1deg}) of \texttt{FullPrepCert}.
+\end{enumerate}
