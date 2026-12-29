@@ -56,6 +56,7 @@ import ErdosFaberLovasz.Impl.Thm39MergeL45.PermCycles
 import ErdosFaberLovasz.Impl.Thm39MergeL45.SuperregMerge
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Hall.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Red.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Fac.Trim.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Deg.Main
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L33Std.Main

@@ -1,0 +1,14 @@
+\section*{Proof of \texttt{SuperregTrimStatement}}
+
+We take $m_{\mathrm{trim}} = 3$. If $L = 0$, the claim holds vacuously with $m' = m$. For $L > 0$, choosing any $i_0 \in \mathrm{Fin}\,L$ gives $d \le \mathrm{pairDensity}(G', V_{i_0}, V_{\sigma(i_0)}) \le 1$, so $100\varepsilon \le d \le 1$ and $\varepsilon \le 1/100$.
+
+Set $d_i = \mathrm{pairDensity}(G', V_i, V_{\sigma(i)}) \in [d, 1]$. For each cluster $V_i = P.\mathrm{cl}\,i$ of size $m$, $\varepsilon$-regularity of $(V_i, V_{\sigma(i)})$ and $(V_{\sigma^{-1}(i)}, V_i)$ implies that each of the four bad sets
+\begin{align*}
+  B^{\mathrm{out},-}_i &= \{a \in V_i : d_{G'}(a, V_{\sigma(i)}) < (d_i - \varepsilon)m\}, &
+  B^{\mathrm{out},+}_i &= \{a \in V_i : d_{G'}(a, V_{\sigma(i)}) > (d_i + \varepsilon)m\}, \\
+  B^{\mathrm{in},-}_i &= \{b \in V_i : d_{G'}(V_{\sigma^{-1}(i)}, b) < (d_{\sigma^{-1}(i)} - \varepsilon)m\}, &
+  B^{\mathrm{in},+}_i &= \{b \in V_i : d_{G'}(V_{\sigma^{-1}(i)}, b) > (d_{\sigma^{-1}(i)} + \varepsilon)m\}
+\end{align*}
+has cardinality strictly less than $\varepsilon m$. Hence their union $\mathrm{Bad}_i \subseteq V_i$ has size at most $k = \lfloor 4\varepsilon m \rfloor \le 4\varepsilon m$.
+
+Setting $m' = m - k \ge (1 - 4\varepsilon)m \ge (1 - 5\varepsilon)m$ and $m' \ge \frac{24}{25} m$, we choose a subset $V'_i \subseteq V_i \setminus \mathrm{Bad}_i$ of exact size $m'$ for every $i$. Since $10\varepsilon m' \ge \varepsilon m$, every pair $(V'_i, V'_{\sigma(i)})$ is $(10\varepsilon, d_i)$-regular (by triangle inequality, density deviation is at most $2\varepsilon \le 10\varepsilon$), and removing $k \le 4\varepsilon m$ vertices from the opposite cluster changes each good vertex's degree by at most $k$, yielding $|d_{G'}(a, V'_{\sigma(i)}) - d_i m'| \le 5\varepsilon m \le 10\varepsilon m'$ and analogously for in-degrees.
