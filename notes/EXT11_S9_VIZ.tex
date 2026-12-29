@@ -1,0 +1,31 @@
+\section{Theorem 4.5: Vizing's Theorem (\texttt{EXT11\_S9\_VIZ})}
+
+\subsection{Target Statement}
+We formalise Theorem~4.5 (Vizing's theorem) from Kang--Kelly--K\"uhn--Methuku--Osthus
+(arXiv:2101.04698v3, p.~9), encoded in \texttt{ErdosFaberLovasz.Specs.Ext11Framework.VizingStatement}:
+for every finite simple 2-uniform graph $G$ on a finite vertex set $V$ with maximum degree
+$\Delta(G) \le D$, there exists a proper edge-colouring of $G$ using $D + 1$ colours.
+
+\subsection{Formalisation Architecture}
+Implemented in \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Vizing/Main.lean} via the main
+declaration \texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main.vizing}:
+\begin{enumerate}
+  \item \textbf{Partial colourings (\texttt{PartialCol})}: Symmetric partial maps
+  $c : V \to V \to \mathrm{Option}(\mathrm{Fin}(D+1))$ supported on $G$ and proper at every vertex.
+  By the pigeonhole principle (\texttt{exists\_free}), every vertex $x \in V$ has at least one
+  free colour in $\mathrm{Fin}(D+1)$.
+  \item \textbf{Vizing fans and fan shifting (\texttt{IsFan}, \texttt{shiftStep}, \texttt{extend\_by\_fan})}:
+  A fan at $u$ is a nodup list $F = [v_0, \dots, v_k]$ of neighbours of $u$ with $\{u, v_0\}$ uncoloured
+  and each $\{u, v_{i+1}\}$ coloured by a colour free at $v_i$. Whenever a colour $d$ is free at both
+  $u$ and $v_k$, induction on $F$ via single-step shifts (\texttt{shiftStep}) extends the colouring to all of $G$.
+  \item \textbf{Kempe chains (\texttt{KempeComp}, \texttt{swapKempe}, \texttt{kempeWalk})}:
+  Swapping colours $a \leftrightarrow d$ on the $\{a,d\}$-Kempe component of $u$ preserves properness
+  and domain. A deterministic alternating walk (\texttt{kempeWalk}) shows that when $a$ is free at $u$,
+  at most one vertex $x \ne u$ in the component of $u$ has $d$ free (\texttt{kempeComp\_at\_most\_one\_free\_d}).
+  \item \textbf{Edge extension and induction (\texttt{extend\_edge}, \texttt{exists\_complete\_partialCol})}:
+  Choosing a maximal fan $F = [v_0, \dots, v_k]$ (\texttt{exists\_maximal\_fan}) and a colour $d$ free at $v_k$:
+  if $d$ is free at $u$, shift $F$; otherwise $c(u, v_j) = d$ for some $1 \le j < k$, so $d$ is free at both
+  $v_{j-1}$ and $v_k$. Swapping along the $\{a,d\}$-component of $u$ (for $a$ free at $u$) frees $d$ at $u$
+  and leaves either $v_{j-1}$ or $v_k$ outside the component, enabling a fan shift on $F.\mathrm{take}\, j$ or $F$.
+  Induction on $|G|$ completes the colouring, which converts directly to \texttt{HasProperEdgeColoring G (D + 1)}.
+\end{enumerate}
