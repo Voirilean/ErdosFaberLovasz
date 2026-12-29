@@ -1,0 +1,38 @@
+\section*{Lemma 3.4 (K\"uhn--Osthus): sparse robustly expanding approximate factor}
+
+\paragraph{Source and statement.}
+This formalization proves \texttt{Lemma32Statement -> Lemma33Statement -> Lemma34Statement} in
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L34.Main.lemma34},
+following Lemma 3.4 in Section 3.1 of D. K\"uhn and D. Osthus,
+``Hamilton decompositions of regular expanders: applications'' (\texttt{arXiv:1203.0659}).
+
+\paragraph{Proof route.}
+Given $\alpha, \tau, \nu, \xi, \nu' \in (0,1)$ with $\nu \le \tau$, $4\tau \le \alpha$,
+$\xi \le 3\nu^2/64$, and $\nu' \le \xi^2\nu/1000$, we set
+\[
+  \eta = \frac{1}{2}, \qquad \lambda = \frac{\xi^2}{500}, \qquad
+  \alpha_2 = \frac{\alpha}{2}, \qquad \nu_2 = \frac{(1-\lambda)\nu}{2}, \qquad
+  \varepsilon = \frac{\xi}{250}.
+\]
+Since $\nu < 1$ we have $\xi < 3/64 < 1$, hence $\lambda \le 1/4$, $\nu_2 \ge 3\nu/8$,
+$2\tau \le \alpha_2$, $8\varepsilon \le \nu_2$, and $\xi \le 3\nu^2/64 \le \nu_2^2/3$.
+
+For $n \ge \max(n_1, n_2, \lceil 2/\lambda \rceil + 1)$:
+\begin{enumerate}
+  \item Apply Lemma~3.2 with $(\alpha, \tau, \nu, \eta, \lambda)$ to split $D$ into disjoint
+  spanning subdigraphs $D_1, D_2$ such that $d^\pm_{D_1}(v) \in (1 \pm \tfrac{1}{2})\lambda d^\pm_D(v)$,
+  $D_1$ is a robust $(\lambda\nu/2, \tau)$-outexpander, and $D_2$ is a robust $(\nu_2, \tau)$-outexpander.
+  Because $\tfrac{3}{2}\lambda \le \tfrac{1}{2}$, every vertex satisfies
+  $d^\pm_{D_2}(v) \ge \tfrac{1}{2} d^\pm_D(v) \ge \alpha_2 n$.
+  \item Let $s = \lfloor \xi n \rfloor$ and set $n^\pm(v) = s - d^\pm_{D_1}(v)$.
+  Since $d^\pm_D(v) \le n$ and $\tfrac{1}{2}\lambda n \ge 1$, we have
+  $d^\pm_{D_1}(v) + 1 \le \tfrac{3}{2}\lambda n + \tfrac{1}{2}\lambda n = 2\lambda n = \varepsilon\xi n$,
+  so $d^\pm_{D_1}(v) \le s$ and $(1-\varepsilon)\xi n \le n^\pm(v) \le (1+\varepsilon)\xi n$.
+  Double counting the arcs of $D_1$ gives $\sum_v d^+_{D_1}(v) = |D_1| = \sum_v d^-_{D_1}(v)$,
+  hence $\sum_v n^+(v) = \sum_v n^-(v)$.
+  \item Apply Lemma~3.3 to $D_2$ with $(\alpha_2, \tau, \nu_2, \varepsilon, \xi)$ to obtain
+  $G'_2 \subseteq D_2$ with $d^\pm_{G'_2}(v) = n^\pm(v)$.
+  Then $D' = D_1 \cup G'_2 \subseteq D$ is $s$-regular (an approximate $\xi n$-factor),
+  and since $D_1 \subseteq D'$ and $\nu' \le \xi^2\nu/1000 = \lambda\nu/2$,
+  monotonicity of robust outexpansion shows that $D'$ is a robust $(\nu', \tau)$-outexpander.
+\end{enumerate}
