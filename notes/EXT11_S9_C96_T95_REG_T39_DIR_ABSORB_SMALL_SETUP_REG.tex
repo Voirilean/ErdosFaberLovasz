@@ -1,0 +1,79 @@
+\section*{Diregularity partition and reduced robust outexpander
+(K\"uhn--Osthus, \texttt{arXiv:1202.6219}, Lemma 4.1 and Lemma 5.1)}
+
+The target \texttt{ReducedRegPartStatement} asserts: for every $\alpha\in(0,1)$ there is
+$\tau\le\alpha/8$ such that for every $\nu\le\tau$ there is $d<1/2$ with the following
+property.  For every $\varepsilon<d/4$, every $L_0\ge 7$ there are $L_1\ge L_0$ and
+$n_0$ such that every loopless $r$-regular robust $(\nu,\tau)$-outexpander $D$ on $n\ge n_0$
+vertices with $r\ge\alpha n$ admits a partition $V=V_0\sqcup V_1\sqcup\dots\sqcup V_L$
+with $L_0\le L\le L_1$, $|V_i|=m>0$, $|V_0|\le\varepsilon n$, together with a loopless
+reduced digraph $R$ on $\mathrm{Fin}\,L$ which is a robust $(\nu/2,2\tau)$-outexpander of
+minimum semidegree $\ge (\alpha/2)L$ and all of whose arcs run between pairs that are
+$(\varepsilon,\ge d)$-regular in $D$.
+
+\paragraph{Splitting.}
+We split the statement into three mutually independent (flat) sub-goals, packaged as
+\texttt{ErdosFaberLovasz.Specs.Thm39RegPartAux}.
+
+\begin{enumerate}
+\item \texttt{RegPartDStatement} (K\"uhn--Osthus Lemma 4.1, degree form of the directed
+  regularity lemma, \emph{including} the clause of Lemma 4.1(vii) that a nonempty cleaned
+  pair equals the pair in $D$ itself).  It produces an equal partition
+  $P:\texttt{EqualPartition }V\,L\,m$ with $M'\le L\le M$, $|P.\mathrm{exc}|\le\varepsilon n$,
+  and a cleaned subdigraph $G'\subseteq D$ satisfying \texttt{IsCleanRegPartition
+  $D\,G'\,P\,d\,\varepsilon$}, i.e.
+  \begin{itemize}
+  \item $|P.\mathrm{exc}|\le \varepsilon n$;
+  \item $G'\subseteq D$;
+  \item $d^+_{G'}(v) > d^+_D(v) - (d+\varepsilon)n$ and $d^-_{G'}(v) > d^-_D(v) - (d+\varepsilon)n$
+        for every vertex $v$;
+  \item $G'$ has no arcs inside a cluster $P.\mathrm{cl}\,i$;
+  \item every arc of $G'$ from $P.\mathrm{cl}\,i$ to $P.\mathrm{cl}\,j$ ($i\ne j$) forces
+        $\texttt{IsEpsRegular }\varepsilon\,D\,(P.\mathrm{cl}\,i)\,(P.\mathrm{cl}\,j)$ and
+        $d\le\texttt{pairDensity }D\,(P.\mathrm{cl}\,i)\,(P.\mathrm{cl}\,j)$.
+  \end{itemize}
+  This is exactly the direction of the existing mainline proof of
+  \texttt{Impl.Thm39MergeT46.L33Deg.Main.degree\_form\_of\_standard} (which establishes
+  \texttt{Lemma33Statement}); its proof already derives $\varepsilon$-regularity in $D$
+  (via \texttt{isEpsRegular\_subset\_slicing}) and the density bound in $D$ (via
+  \texttt{pairDensity\_congr}) for the kept pairs, and shows that $G'$ is empty on the
+  discarded pairs, so the child card only needs to strengthen the final assembly to the
+  \texttt{IsCleanRegPartition} predicate.
+
+\item \texttt{ReducedSemiDegStatement} (first half of K\"uhn--Osthus Lemma 5.1).  If $D$ is
+  $r$-regular on $V$ with $r\ge\alpha|V|$, $(D,G',P)$ is a clean regularity partition with
+  $0<m$, $1\le L$ and $d+2\varepsilon\le\alpha/2$, then the reduced digraph
+  \[
+  R=\texttt{reducedDigraph }\varepsilon\,d\,P\,D
+   =\{(i,j): i\ne j,\ \texttt{IsEpsRegular }\varepsilon\,D\,(V_i,V_j),\
+      d\le\texttt{pairDensity }D\,(V_i,V_j)\}
+  \]
+  satisfies $(\alpha/2)L\le d^+_R(i)$ and $(\alpha/2)L\le d^-_R(i)$ for all $i$.
+
+\item \texttt{ReducedExpanderStatement} (second half of K\"uhn--Osthus Lemma 5.1).  If $D$
+  is a robust $(\nu,\tau)$-outexpander on $V$, $\tau<1/2$, $(D,G',P)$ is a clean regularity
+  partition with $0<m$ and $\varepsilon\le1/2$, $\varepsilon\le\nu/2$, $d+\varepsilon\le\nu/2$,
+  then $R=\texttt{reducedDigraph }\varepsilon\,d\,P\,D$ is a robust $(\nu/2,2\tau)$-outexpander.
+\end{enumerate}
+
+\paragraph{Reduction proof.}
+Given $\alpha\in(0,1)$ set $\tau:=\alpha/8$ and, given $\nu\le\tau$, set
+$d:=\min(\min(\alpha/8,\nu/8),1/4)$; then $0<d<1/2$, $d\le\alpha/8$, $d\le\nu/8$, and for
+$\varepsilon<d/4$ we have $\varepsilon<1/16$ together with
+$d+2\varepsilon<(3/2)d\le3\alpha/16\le\alpha/2$ and $d+2\varepsilon\le3\nu/16\le\nu/2$.
+For $L_0\ge7$ we invoke \texttt{RegPartDStatement} with $M':=\max(L_0,1)$ and
+$\varepsilon$, obtaining $M\ge M'$ and $n_0$, and set $L_1:=M$.  For $n\ge n_0$ and $D$ as
+in the statement we apply \texttt{RegPartDStatement} to obtain $L,m,P,G'$ with
+$M'\le L\le M$ and \texttt{IsCleanRegPartition }$D\,G'\,P\,d\,\varepsilon$.
+Since $P:\texttt{EqualPartition }V\,L\,m$ we have $|P.\mathrm{exc}|+Lm=n$; combining
+$|P.\mathrm{exc}|\le\varepsilon n$ with $\varepsilon<1$ and $n\ge3$ yields $0<m$.
+Now \texttt{ReducedSemiDegStatement} and \texttt{ReducedExpanderStatement} give, for
+$R=\texttt{reducedDigraph }\varepsilon\,d\,P\,D$, the minimum-semidegree bound and the
+robust $(\nu/2,2\tau)$-outexpansion; $R$ is loopless by definition of
+\texttt{reducedDigraph}, and its arcs satisfy the required $(\varepsilon,\ge d)$-regularity
+in $D$ by definition of the filter.  Taking $V_0:=P.\mathrm{exc}$ and
+$V_c:=P.\mathrm{cl}$ finishes the proof (pairwise disjointness and the covering property
+come from the definition of \texttt{EqualPartition}).
+
+The whole reduction is formalized in
+\texttt{Impl.\dots.Absorb.Small.Setup.Reg.Main.reduced\_reg\_part}.
