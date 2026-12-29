@@ -1,0 +1,28 @@
+\section*{Proposition 6.10 (colouring the medium edges, from corrected Proposition 6.8)}
+
+\paragraph{Source and statement.}
+This formalization follows Proposition 6.10 in D. Y. Kang, T. Kelly,
+D. K\"uhn, A. Methuku, and D. Osthus, ``A proof of the Erd\H{o}s--Faber--Lov\'asz
+conjecture,'' \emph{Annals of Mathematics} 198 (2023), 537--618, p. 18
+(arXiv:2101.04698v3). The Lean result is
+\texttt{ErdosFaberLovasz.Impl.Thm61Fixed.Prop610.prop610}, proving
+\texttt{Prop610Fixed} (namely \texttt{KahnThm46 -> Prop68Fixed -> Prop610Statement}).
+
+\paragraph{Proof route.}
+Fix $0<\gamma<1$. Choose the lower edge-size threshold $r_1$ so that
+$r_1-1\ge 4/\gamma$ and $r_1-1\ge 4/\gamma^3$. For each vertex $v$, the
+sets $e\setminus\{v\}$ over edges $e$ containing $v$ are pairwise disjoint by
+linearity, and each has at least $r_1-1$ vertices. Thus
+$\Delta(H)\le n/(r_1-1)$. For an upper size bound $r_0\ge2$, Theorem 4.6
+(Kahn), instantiated with its list parameter $1$ and a list of
+$2D$ colours for $D=\lfloor n/(r_1-1)\rfloor$, yields a proper colouring
+with at most $2D\le \gamma n/2$ colours once $n\ge n_0 = D_0(r_1-1) \ge 1$.
+
+Since $|V| = n \ge n_0 \ge 1$, the non-emptiness hypothesis $0 < |V|$ of the
+corrected Proposition 6.8 (\texttt{Prop68Fixed}) is satisfied. Applying
+Proposition 6.8(ii) with $\alpha=\gamma$ and $r=r_1-1$ supplies a
+$\gamma$-bounded proper colouring using at most
+$\chi'(H)+2n/(\gamma^2(r_1-1))$ colours. The choice of $r_1$ makes the
+second term at most $\gamma n/2$, while the Kahn bound gives
+$\chi'(H)\le\gamma n/2$. Adding the estimates proves the required
+$\gamma n$ colour bound.

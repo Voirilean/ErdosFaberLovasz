@@ -69,6 +69,7 @@ import ErdosFaberLovasz.Impl.Thm61.Molloy64.Talagrand
 import ErdosFaberLovasz.Impl.Thm61.Prop610
 import ErdosFaberLovasz.Impl.Thm61.Prop63
 import ErdosFaberLovasz.Impl.Thm61.Prop69
+import ErdosFaberLovasz.Impl.Thm61Fixed.Prop610
 import ErdosFaberLovasz.Specs.Cor65Aux
 import ErdosFaberLovasz.Specs.Cor96Aux
 import ErdosFaberLovasz.Specs.Ext11Framework
