@@ -48,6 +48,9 @@ import ErdosFaberLovasz.Impl.Thm39MergeL45.Main
 import ErdosFaberLovasz.Impl.Thm39MergeL45.PermCycles
 import ErdosFaberLovasz.Impl.Thm39MergeL45.SuperregMerge
 import ErdosFaberLovasz.Impl.Thm39MergeT46.L35.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.Main
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.OneFactorMerge
+import ErdosFaberLovasz.Impl.Thm39MergeT46.Mrg.SuperregHam
 import ErdosFaberLovasz.Impl.Thm61
 import ErdosFaberLovasz.Impl.Thm61.Asm61
 import ErdosFaberLovasz.Impl.Thm61.Cor65

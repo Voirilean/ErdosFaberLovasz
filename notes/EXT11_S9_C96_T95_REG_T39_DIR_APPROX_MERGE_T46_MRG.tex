@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Merging a Connected 1-Factor via Superregular Pairs\\
+(\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_MERGE\_T46\_MRG})}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+We prove \texttt{SuperregMergeStatement} from \texttt{ErdosFaberLovasz.Specs.Thm39MergeT46Aux}.
+Given $0 < \varepsilon, d < 1$ with $10^6 \varepsilon \le d^{10}$, there exists $m_0 \ge 3$ such that
+for any finite vertex set $V$ with $|V| \ge 3$, loopless digraph $G$ on $V$, subdigraph
+$G_{\mathrm{sub}} \subseteq G$, spanning 1-factor $F \subseteq G$, and pairwise-disjoint
+$(\varepsilon, d_i)$-superregular pairs $(A_i, B_i)$ in $G_{\mathrm{sub}}$ ($i \in \mathrm{Fin}\,L$)
+with $A_i \cap B_i = \emptyset$, $|A_i| = |B_i| \ge m_0$, $d \le d_i \le 1$, on each of which $F$
+restricts to a perfect matching, and such that every nonempty proper $F$-invariant subset
+$U \subsetneq V$ splits at least one $A_i$ ($A_i \cap U \neq \emptyset$ and $A_i \setminus U \neq \emptyset$),
+the digraph $G$ contains a directed Hamilton cycle.
+
+\section{Proof Overview}
+The formalization is split into two modules:
+\begin{enumerate}
+\item \textbf{Hamilton cycles in superregular-like digraphs} (\texttt{SuperregHam.lean}):
+  Let $H$ be a digraph on $\mathrm{Fin}\,m$ with threshold $k \ge 1$ and $m \ge 4k + 2$ such that
+  \begin{itemize}
+    \item between any two vertex sets $X, Y \subseteq \mathrm{Fin}\,m$ of size at least $k$,
+      there exists an arc $(u, v) \in H$ with $u \in X$ and $v \in Y$;
+    \item every vertex has out-degree and in-degree at least $10k + 6$.
+  \end{itemize}
+  A DFS traversal maintains disjoint sets $(B, W, P)$ with no arcs from $B$ to $W$, halting once
+  $W = \emptyset$ or $|B| = k$ to yield a directed path $P$ of length at least $m - 2k$.
+  Applying the $k$-edge property between the last $k$ and first $k$ vertices of $P$ closes $P$
+  into a directed cycle $C_0$ of length at least $m - 4k$.
+  Finally, each remaining vertex $r \notin C$ is absorbed one by one: the cycle indices are
+  partitioned into three contiguous arcs using the $1/3$- and $2/3$-quantiles of
+  $T = \{i : (r, C[i]) \in H\}$, rotated so that the first arc contains many in-neighbours of $r$
+  and the second contains many out-neighbours of $r$, and two applications of the $k$-edge property
+  find $x, y, z$ in the three arcs with $(C[z], C[x+1]) \in H$ and $(C[y-1], C[z+1]) \in H$.
+  Splicing $r$ via the 3-arc replacement produces a directed cycle of length $|C| + 1$.
+
+\item \textbf{Iterative 1-factor merging} (\texttt{OneFactorMerge.lean}):
+  Represent the spanning 1-factor $F$ as a bijection $f_0 : V \simeq V$.
+  For each pair $(A_i, B_i)$ in turn, let $f_A : A_i \simeq A_i$ be the first-return bijection of
+  the current 1-factor $f$ on $A_i$. Identifying $A_i \simeq \mathrm{Fin}\,m$ and
+  $B_i \simeq \mathrm{Fin}\,m$ via $j \mapsto f(f_A^{-1}(e(j)))$, the $(\varepsilon, d_i)$-superregular
+  pair $(A_i, B_i)$ in $G_{\mathrm{sub}}$ induces a loopless auxiliary digraph $H$ on $\mathrm{Fin}\,m$
+  satisfying the hypotheses of \texttt{SuperregHam} for $k = \max(1, \lceil \varepsilon m \rceil)$
+  and $m \ge \lceil 4/(d\varepsilon) \rceil + \lceil 200/d \rceil + 20$.
+  A directed Hamilton cycle of $H$ gives a single-cycle permutation $\tau : A_i \simeq A_i$.
+  Setting $\sigma = f_A^{-1} \circ \tau$ and $f' = f \circ \mathrm{extend}(\sigma)$ replaces only
+  the outgoing arcs from $A_i$ by arcs in $G_{\mathrm{sub}} \subseteq G$, keeps $f'$ unchanged on
+  all remaining $A_j$ ($j > i$), puts all of $A_i$ into a single $f'$-orbit, and ensures that every
+  $f'$-invariant set $U$ is also $f$-invariant.
+  After $L$ steps, no nonempty proper $f_L$-invariant subset of $V$ can exist by the connectivity
+  hypothesis, so $f_L$ is a single directed Hamilton cycle of $G$.
+\end{enumerate}
+
+\end{document}
