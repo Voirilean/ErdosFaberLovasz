@@ -1,0 +1,18 @@
+\section*{Degree Form of the Diregularity Lemma from Standard Diregularity}
+
+We prove the implication
+\[
+  \texttt{StandardDiregularityStatement} \longrightarrow \texttt{Lemma33Statement}
+\]
+in \texttt{ErdosFaberLovasz.Impl.Thm39MergeT46.L33Deg.Main.degree\_form\_of\_standard}, deriving the degree form of the diregularity lemma (Osthus--Staden, Lemma~3.3, \texttt{arXiv:1206.2810}) from the standard Alon--Shapira diregularity lemma.
+
+\paragraph{Parameter choice.}
+Given $\varepsilon \in (0,1)$ and $M' \ge 1$, set $\delta := \varepsilon / 16$, $\varepsilon_1 := \delta^2$, and $M_1' := \max(2M', \lceil 16/\varepsilon\rceil + 1)$. Applying \texttt{StandardDiregularityStatement} with $(\varepsilon_1, M_1')$ yields $(M, n_1)$; we set $n_0 := \max(n_1, 2M + 3)$.
+
+\paragraph{Cleanup and rebalancing.}
+Given a digraph $D$ on $n \ge n_0$ vertices and $d \in [0,1]$, let $(L, m, P)$ be the $\varepsilon_1$-regular equipartition with $|P.\mathrm{exc}| \le \varepsilon_1 n$ and at most $\varepsilon_1 L^2$ irregular off-diagonal pairs.
+\begin{enumerate}
+  \item \emph{Bad clusters:} By Markov's inequality, at most $2\delta L$ clusters are incident to more than $\delta L$ irregular out-pairs or more than $\delta L$ irregular in-pairs. Moving these clusters to the exceptional set leaves $L' \ge (1 - 2\delta)L \ge M'$ good clusters.
+  \item \emph{Atypical vertices:} In any $\varepsilon_1$-regular pair $(V_i, V_j)$ of density $< d + \varepsilon_1$, at most $\varepsilon_1 m$ vertices of $V_i$ (resp.\ $V_j$) have out-degree (resp.\ in-degree) exceeding $(d + 2\varepsilon_1)m$. By double counting and Markov's inequality, at most $2\delta m$ vertices in each cluster are atypical in more than $\delta L$ such low-density regular pairs. Trimming each good cluster to a common size $m' := m - \lfloor 2\delta m \rfloor \ge (1 - 2\delta)m$ yields an equal partition $P'$ with $|P'.\mathrm{exc}| \le 5\delta n < \varepsilon n$.
+  \item \emph{Arc deletion:} Define $G' \subseteq D$ by removing all intra-cluster arcs and all inter-cluster arcs between pairs $(V'_{i'}, V'_{j'})$ that either come from an irregular pair of $P$ or have density $< d$ in $D$. Vertices in $P'.\mathrm{exc}$ lose no arcs; each vertex in a cluster $V'_{i'}$ loses at most $m + \delta n + \delta n + (d + 2\varepsilon_1)n < (d + \varepsilon)n$ out-arcs and in-arcs. Every surviving pair is $\varepsilon$-regular by subset slicing ($2\varepsilon_1 \le \varepsilon$) with density $\ge d$, while every deleted pair has density $0$.
+\end{enumerate}
