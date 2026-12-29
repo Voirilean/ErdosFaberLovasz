@@ -42,6 +42,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Reduction
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83Core
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83Kahn
+import ErdosFaberLovasz.Impl.Ext11.Sec8.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Red.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Hakimi.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Reduction.Main
