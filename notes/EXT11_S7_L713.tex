@@ -1,0 +1,22 @@
+\section*{EXT11\_S7\_L713: Lemma 7.13 (Extending a difficult matching containing a huge edge)}
+
+\textbf{Reference.} D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698v3,
+Section~7.3, Lemma~7.13 (pp.~26--27).
+
+\textbf{Formal declaration.}
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec7.Lemma713.lemma713 : ErdosFaberLovasz.Specs.Ext11Framework.Lemma713Statement}.
+
+\textbf{Proof summary.}
+Take $\beta_0 = 1$ and $n_0 = \lceil 16/\beta \rceil + 4$, so $n \ge 4$ and $|e| \ge 4$.
+Let $G = H^{(2)}$, $U_1 = V^{(n-1)}(H)$, and $U_2 = V^{(n-2)}(H)$.
+By linearity and the absence of singleton edges, $\sum_{u \in f \in H} (|f| - 1) \le n - 1$ for every vertex $u$:
+\begin{itemize}
+  \item Every $u \in U_1$ is incident only to size-$2$ edges (hence $u \notin e$) and is adjacent in $G$ to every other vertex in $V$.
+  \item Every $u \in U_2$ cannot lie in any edge of size $\ge 4$ (hence $u \notin e$), is incident to at most one edge of size $\ge 3$, and therefore has at least $|W| - 3$ neighbours in $G[W]$ for any $W \ni u$.
+\end{itemize}
+We then distinguish two cases:
+\begin{enumerate}
+  \item $U_2 = \emptyset$: if $|U_1|$ is even, or if $|U_1|$ is odd and $X = V \setminus (e \cup U_1)$ is nonempty, we cover $U_1$ using a perfect matching of the clique $G[U_1]$ (or $G[U_1 \setminus \{u\}]$ plus an edge $ux$ to $x \in X$) disjoint from $e$. If $|U_1|$ is odd and $X = \emptyset$, then $e$ is the unique edge of $H$ of size $\ge 3$ and no edge of $G$ lies inside $e$; we directly construct an $n$-edge-colouring of $H$ (using the standard $(n-1)$-edge-colouring of $K_n$ plus a fresh colour for $e$ when $n$ is even, and a negation-symmetric bijection $V \simeq \mathbb{Z}/n\mathbb{Z}$ with $e$ receiving colour $0$ and $\{a,b\} \in G$ receiving $\pi(a)+\pi(b)$ when $n$ is odd).
+  \item $U_2 \neq \emptyset$: if $|U_1 \cup U_2| \le 5$, then $|U_2| \le 5$ and we directly cover $U_1$ using a matching in $G[U_1]$ (plus one edge from $U_1$ to $U_2$ when $|U_1|$ is odd). Otherwise $|U_1 \cup U_2| \ge 6$; deleting one vertex $u_0 \in U_2$ if $|U_1 \cup U_2|$ is odd produces an even vertex set $W$ of size $\ge 6$ with $\delta(G[W]) \ge |W| - 3 \ge |W|/2$. An elementary maximum-matching augmenting-path argument yields a perfect matching $P$ of $G[W]$, so $M' = \{e\} \cup P$ covers $U_1$ and misses at most one vertex of $U_2$.
+\end{enumerate}
