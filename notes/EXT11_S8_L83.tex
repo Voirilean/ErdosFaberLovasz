@@ -1,0 +1,14 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Formalization Notes for \texttt{EXT11\_S8\_L83}: Lemma 8.3 (Leftover Colouring Lemma)}
+\begin{document}
+\maketitle
+\section*{Decomposition}
+Lemma 8.3 (Kang--Kelly--K\"uhn--Methuku--Osthus, Section 8, p.~31) is decomposed into two flat subcards:
+\begin{enumerate}
+  \item \texttt{EXT11\_S8\_L83\_KAHN}: supplies Kahn's Theorem 4.6 (\texttt{KahnThm46}, delegating to \texttt{KAHN46} once completed).
+  \item \texttt{EXT11\_S8\_L83\_CORE}: proves \texttt{KahnThm46} $\to$ \texttt{Sec7Bundle} $\to$ \texttt{Lemma83Statement} by partitioning the colour set $C$ into $t = \lceil 4/\gamma \rceil$ parts, applying Kahn's list edge-colouring theorem on each part, thinning via a probabilistic argument (Chernoff/Hoeffding + union bound), and invoking Lemma 7.12 (\texttt{h7.lemma712}).
+\end{enumerate}
+The parent file \texttt{Impl/Ext11/Sec8/Lemma83/Main.lean} composes these two subcards directly without \texttt{sorry}.
+\end{document}
