@@ -1,0 +1,26 @@
+\section*{Section 5.1 Parameter Selection (\texttt{ParamStage})}
+
+Given $0 < \alpha < 1$, we set $\tau = \alpha / 600$, so $0 < \tau < 1$ and $\tau \le \alpha/600$.
+For any $0 < \tau' \le \tau$, $0 < \nu \le \tau'$, and $0 < \eta < 1$, we define the single small scale parameter
+\[
+  s = \min\!\left(10^{-9},\; \frac{\alpha\nu}{10^9}\right)
+\]
+and set
+\[
+  \varepsilon_{\mathrm{bal}} = s^{24}, \quad
+  d_{H3} = 400 s, \quad
+  \beta_2 = 102 s^2, \quad
+  \beta_1 = d_{H3} + \beta_2, \quad
+  \alpha'_{42} = 10100 s^2, \quad
+  \alpha_{42} = 100 \alpha'_{42},
+\]
+\[
+  \varepsilon_{H2} = s^3, \quad
+  d_{H2} = 100 s^3, \quad
+  \nu_R = \frac{\nu}{4}, \quad
+  \tau_R = 3\tau', \quad
+  \alpha_R = 100 \tau_R, \quad
+  1 - \gamma = \frac{(1 - \alpha_{42})(\beta_2 - \varepsilon_{\mathrm{bal}}^{1/12})}{4\beta_1}.
+\]
+With $N = \lfloor \beta_1 / (2s^2) \rfloor \ge 2 \cdot 10^{11}$, Bertrand's postulate supplies a prime $p \in (N, 2N]$, ensuring $p \ge 5$, $s^2 \le \beta_1 / p \le 4 s^2$, and $\varepsilon_S = 2\sqrt{\beta_1/p} \le 4s$, whence $100 \varepsilon_S \le d_{H3}$.
+Every inequality in \texttt{ValidS5Params} and \texttt{GoodS5Params} follows immediately by elementary algebra.
