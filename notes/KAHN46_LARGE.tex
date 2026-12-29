@@ -1,0 +1,45 @@
+\section*{Kahn's asymptotic list edge-colouring theorem at exact maximum degree (\texttt{KAHN46\_LARGE})}
+
+We reduce \texttt{ErdosFaberLovasz.Specs.Kahn46Aux.Kahn46LargeDegree} to two independent
+substatements recorded in \texttt{ErdosFaberLovasz.Specs.Kahn46LargeAux}.
+
+\begin{enumerate}
+\item \texttt{Kahn46LineGraphBounds} (\texttt{KAHN46\_LARGE\_LINE}). Let $H$ be a finite
+linear hypergraph with $|e|\le r$ for all $e\in H$ and $\Delta(H)=d$. Its line graph $L(H)$
+(vertices $e\in H$, adjacency when two distinct edges intersect) has maximum degree at most
+$rd$ and any two distinct vertices of $L(H)$ have at most $d+r^2$ common neighbours.
+Indeed, an edge $e$ has at most $\sum_{v\in e}(\Delta(H))\le rd$ neighbours; a common
+neighbour $f$ of distinct $x,y\in H$ either contains their (unique, by linearity) common
+vertex (at most $d$ choices) or contains a pair $(a,b)\in x\times y$ with $a\ne b$ (at most
+one edge per pair by linearity, hence at most $r^2$ choices).
+\item \texttt{Kahn46VuGraph} (\texttt{KAHN46\_LARGE\_VU}). Vu's conjecture, proved by
+Bradshaw and Methuku (\emph{A proof of Vu's conjecture}, 2026, Theorem~1.1; Lean
+formalization \texttt{methuku-git-hub/vu-list-coloring}): for every $\zeta,\varepsilon>0$
+there is $D_0\ge 1$ such that for every $D\ge D_0$, every finite simple graph $G$ with
+maximum degree at most $D$ and all pairwise codegrees at most $\zeta D$ has a proper list
+colouring from arbitrary lists of size at least $\lfloor(\zeta+\varepsilon)D\rfloor$.
+\end{enumerate}
+
+\paragraph{Reduction.} Fix $\alpha>0$ and $r\ge 2$, and put $R=r+1$. Apply
+\texttt{Kahn46VuGraph} with $\zeta=1/R$ and $\varepsilon=\alpha/(2R)$, obtaining $D_0$.
+Choose
+\[
+  d_0=\max\bigl(D_0,\lceil 2R^2/\alpha+R^2\rceil\bigr)+1 .
+\]
+Given $d\ge d_0$, a linear hypergraph $H$ with $|e|\le r$, $\maxDegree(H)=d$, and lists of
+size at least $(1+\alpha)d$, set $D=(r+1)d+(r+1)^3=Rd+R^3$ and let $G=L(H)$ with vertex
+set $\{e\mid e\in H\}$. By \texttt{Kahn46LineGraphBounds},
+\[
+  \deg_G(e)\le rd\le D,\qquad
+  \operatorname{codeg}_G(x,y)\le d+r^2\le \tfrac1R D = d+R^2 .
+\]
+Moreover $D_0\le d\le D$, and since $d\ge 2R^2/\alpha+R^2$ we have
+\[
+  \Bigl(\frac1R+\frac{\alpha}{2R}\Bigr)D
+    = d+R^2+\frac{\alpha d}{2}+\frac{\alpha R^2}{2}
+    \le d+\alpha d=(1+\alpha)d .
+\]
+Hence every list has size at least $\lfloor(1/R+\alpha/(2R))D\rfloor$, so
+\texttt{Kahn46VuGraph} produces a proper list colouring of $L(H)$, that is, a proper list
+edge-colouring of $H$ with $\varphi(e)\in\texttt{lists}(e)$. This proves
+\texttt{Kahn46LargeDegree}.
