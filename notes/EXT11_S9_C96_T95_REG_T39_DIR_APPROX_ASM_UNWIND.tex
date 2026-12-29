@@ -1,0 +1,38 @@
+\section{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_ASM\_UNWIND}
+
+\subsection{Goal}
+Prove \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux.Lemma44Statement}
+(Lemma~4.4 of Osthus--Staden, \emph{Approximate Hamilton decompositions of
+robustly expanding regular digraphs}, arXiv:1206.2810): for every prime $p > 2$
+and $n \ge 3$, the $p$-fold blow-up of the directed $n$-cycle admits a
+$(p-1)$-unwinding into edge-disjoint directed Hamilton cycles
+$C_0, \dots, C_{p-2}$ with pairwise cyclic distance at least $p$ between
+vertices $(j, i)$ and $(j', i)$ for distinct $j, j' < n$ (when $\gcd(p,n)=1$)
+or distinct $j, j' < n-2$ (when $\gcd(p,n)\neq 1$).
+
+\subsection{Construction}
+For $d \in \{0, \dots, p-2\}$, set $\mathrm{step} = d + 1 \in \{1, \dots, p-1\}$.
+\begin{itemize}
+  \item \textbf{Coprime case ($\gcd(p,n) = 1$):} Define
+    $f_d : \mathrm{Fin}(np) \xrightarrow{\sim} \mathrm{Fin}(n) \times \mathrm{Fin}(p)$
+    by $f_d(t) = (t \bmod n,\; t \cdot \mathrm{step} \bmod p)$. Bijectivity
+    follows from the Chinese Remainder Theorem since $\gcd(p,n)=1$ and
+    $\mathrm{step} \not\equiv 0 \pmod p$. Every arc $((j,i),(j',i')) \in C_d$
+    satisfies $j' = j + 1 \pmod n$ and $i' \equiv i + \mathrm{step} \pmod p$,
+    yielding edge-disjointness across $d$. Vertices with the same second
+    coordinate have indices congruent modulo $p$, so their cyclic distance is a
+    positive multiple of $p$, hence $\ge p$.
+  \item \textbf{Non-coprime case ($p \mid n$):} Set $n' = n - 2 \ge 1$; then
+    $\gcd(p, n') = 1$ because $p > 2$ is prime. Write $t = qn + r$ with
+    $q \in \{0,\dots,p-1\}$ and $r \in \{0,\dots,n-1\}$, and define
+    $g_d(qn + r) = (r,\, s_d(q, r) \bmod p)$ where
+    $s_d(q,r) = (qn' + r)\mathrm{step}$ for $r < n'$,
+    $((q+1)n')\mathrm{step}$ for $r = n'$, and
+    $((q+1)n' + 1)\mathrm{step}$ for $r = n - 1$.
+    Each cycle $C_d$ is a subdivision of the coprime cycle on $\mathrm{Fin}(n') \times \mathrm{Fin}(p)$:
+    arcs with $r < n - 1$ increment the second coordinate by $+\mathrm{step} \pmod p$,
+    while arcs from $r = n - 1$ to $0$ decrement it by $-\mathrm{step} \pmod p$,
+    giving edge-disjointness across $d$. For $j, j' < n'$, the cyclic distance
+    in $C_d$ dominates the corresponding cyclic distance in the $n'$-cycle,
+    which is a positive multiple of $p$ and hence $\ge p$.
+\end{itemize}
