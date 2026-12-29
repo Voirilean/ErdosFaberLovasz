@@ -1,0 +1,37 @@
+\section*{Vu Decomposition Tests: Label Packing and Omission Construction}
+
+We prove \texttt{tests\_and\_omissions\_from\_overlap}, establishing
+\texttt{TestsAndOmissionsFromOverlapTheorem} from \texttt{CooccurrenceSizeProp}.
+
+\subsection*{Proof Summary}
+\begin{enumerate}
+  \item \textbf{Vertex labels and co-occurrence graph}: For each $x \in V$, let
+  $L(x) = \{(i, \mathrm{part}_i(x)) : x \in \mathrm{good}_i\}$, so $|L(x)| \le r$ and
+  every label $e = (i, A)$ occurs on at most $|P_i| \le 2D$ vertices.
+  Define the heavy co-occurrence graph $\Gamma$ by $e_1 \sim e_2$ iff $e_1 \neq e_2$ and
+  $|\{x \in V : e_1, e_2 \in L(x)\}| > \lfloor D/h^2 \rfloor$.
+  Double counting gives $\deg_\Gamma(e) \le 2 r h^2$, so the ball $B_{r-1}(e)$ of radius
+  $r-1$ around $e$ has size at most $\sum_{n=0}^{r-1} (2 r h^2)^n$.
+  By pigeonhole on $|L(x)| \le r$, every connected component $C(x,e)$ of $e$ in $\Gamma[L(x)]$
+  lies inside $B_{r-1}(e)$.
+
+  \item \textbf{Greedy packing of test families}: Partition $N_{\mathrm{hard}}(x)$ into
+  disjoint slices $H_x(C)$ indexed by the connected components $C$ of $\Gamma[L(x)]$.
+  Keep each component slice of size $\le s$ intact, split larger slices into singletons
+  (size $1 \le s$), and greedily merge pairs of parts whose union has size $\le s$.
+  At termination, any two distinct parts have total size $> s$, yielding
+  $|U(x)| \le 2|N_{\mathrm{hard}}(x)|/s + 1 \le 2D/s + 1$.
+
+  \item \textbf{Omission selector}: Given $T \subseteq V$ with $|T| \le D$, call $e$ heavy
+  if $|\{x \in T : e \in L(x)\}| > \lfloor D/h \rfloor$; double counting gives at most $r h$
+  heavy labels. For each $x \in T$, pick $S(x) \in U(x)$ containing $H_x(C)$ for some
+  component $C$ of $\Gamma[L(x)]$ meeting the heavy labels with $|H_x(C)| \le s$ (or
+  $S(x) = \emptyset$ if none exists).
+  For any $z \in V$, every omitted hard neighbor $x \in T$ lies in the bad set of one of
+  at most $rK$ active labels $e$ for $z$.
+  Each light label contributes at most $\lfloor D/h \rfloor$ omissions, while each heavy label
+  $e$ contributes at most $2^{|B_{r-1}(e)|}$ unique-component omissions (by
+  \texttt{CooccurrenceSizeProp}) plus at most $(rh)\lfloor D/h^2 \rfloor \le r \lfloor D/h \rfloor$
+  cross-component omissions.
+  Summing over the at most $rK$ active labels yields the required bound $\eta D / 2$.
+\end{enumerate}

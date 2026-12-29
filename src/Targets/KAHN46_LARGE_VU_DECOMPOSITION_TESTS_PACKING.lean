@@ -1,0 +1,6 @@
+import ErdosFaberLovasz.Specs.Kahn46VuTestsAux
+import ErdosFaberLovasz.Impl.Thm61.Kahn46VuTestsPacking
+
+theorem verify_kahn46_large_vu_decomposition_tests_packing :
+    ErdosFaberLovasz.Specs.Kahn46VuTestsAux.TestsAndOmissionsFromOverlapTheorem :=
+  ErdosFaberLovasz.Impl.Thm61.Kahn46VuTestsPacking.tests_and_omissions_from_overlap
