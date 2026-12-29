@@ -1,0 +1,18 @@
+\section*{EXT11\_S7\_L77: Absorption for Pseudorandom Matchings when $|U| \le n/100$}
+
+This note documents the Lean 4 formalization of \texttt{ErdosFaberLovasz.Specs.Ext11Framework.Lemma77Statement} in \texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec7/Lemma77.lean} (theorem \texttt{lemma77}), corresponding to Lemma~7.7 of Kang--Kelly--K\"uhn--Methuku--Osthus, \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698v3, Section~7.2 (pp.~22--24).
+
+\subsection*{Constants and Setup}
+We choose $c_0 = \frac{1}{100}$, $\gamma_0 = \frac{\rho}{100}$, $\kappa_0 = \xi_0 = \frac{\rho \gamma}{100}$, and $n_0 = 1$. Given a linear multi-hypergraph $H$ on $n$ vertices with $2$-graph $G = H^{(2)}$, high-degree vertex set $U = V_{(1-\varepsilon)+}(G)$ satisfying $|U| \le n/100$, absorber $R \subseteq G' = G[U, V]$, and $k \le \kappa n$ edge-disjoint matchings $N_0, \dots, N_{k-1}$ in $H \setminus R$ that are $(\rho, \varepsilon, \gamma, \kappa, \xi)$-absorbable by pseudorandomness, we extend $N_0, \dots, N_{k-1}$ sequentially to matchings $N'_i = N_i \cup E_i$ with pairwise disjoint $E_i \subseteq R$.
+
+\subsection*{Proof Outline}
+At step $m < k$, let $\mathrm{Used} = \bigcup_{j < m} E_j$, $R_{\mathrm{rem}} = R \setminus \mathrm{Used}$, $A = U \setminus V(N_m)$, and $B = (V \setminus U) \setminus V(N_m)$.
+\begin{enumerate}
+  \item \textbf{Minimum degree in $R_{\mathrm{rem}}[A, B]$}: For every $u \in U$, $|N_{G'}(u) \setminus U| \ge (1 - \varepsilon - \tfrac{1}{100})n \ge \tfrac{98}{100}n$. By $(\rho, 10\gamma, G')$-typicality of $R$ with respect to $U$, $|N_R(u) \setminus U| \ge \tfrac{88}{100}\rho n$. By $(\gamma, \kappa)$-pseudorandomness of $N_m$ on $N_R(u) \setminus U \in \mathcal{F}(R)$, $|(N_R(u) \setminus U) \setminus V(N_m)| \ge \tfrac{87}{100}\rho\gamma n$. Since each prior matching $E_j$ ($j < m < k \le \kappa n$) uses at most one edge incident to $u$, we obtain $|N_{R_{\mathrm{rem}}}(u) \cap B| \ge \tfrac{86}{100}\rho\gamma n$.
+  \item \textbf{Hall's condition}: By pseudorandomness of $N_m$ on $U$, $|A| \le \gamma |U| + \kappa n \le \tfrac{2}{100}\gamma n$. For any nonempty $X \subseteq A$ with $Y = N_{R_{\mathrm{rem}}}(X) \cap B$: if $|X| \le \tfrac{86}{100}\rho\gamma n$, picking any $u_0 \in X$ gives $|Y| \ge \tfrac{86}{100}\rho\gamma n \ge |X|$. Otherwise $|X|, |Y| \ge \tfrac{86}{100}\rho\gamma n \ge \xi n$, so upper $(\rho, \xi, G')$-regularity of $R$ yields
+  \[
+    \frac{86}{100}\rho\gamma n |X| \le e_R(X, Y) \le (\rho + \xi)|X||Y| \le \frac{101}{100}\rho |X||Y|,
+  \]
+  forcing $|Y| \ge \tfrac{86}{101}\gamma n > \tfrac{2}{100}\gamma n \ge |A| \ge |X|$.
+  \item \textbf{Completion}: Hall's marriage theorem produces an injection $f : A \to B$ with $\{u, f(u)\} \in R_{\mathrm{rem}}$, giving a matching $E_m \subseteq R_{\mathrm{rem}}$ vertex-disjoint from $N_m$ that covers $A$. Since $N_i$ and $R$ are disjoint and the $E_i \subseteq R$ are pairwise disjoint, $\sum_i (N'_i)^{\mathrm{val}} \le H$ and $U \subseteq V(N'_i)$ for all $i$.
+\end{enumerate}
