@@ -1,0 +1,50 @@
+\section*{EXT11\_S7\_L712: Absorption for Small or Nondifficult Matchings (Lemma 7.12)}
+
+We prove \texttt{ErdosFaberLovasz.Specs.Ext11Framework.Lemma712Statement} in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec7/Lemma712.lean}.
+
+\subsection*{Constants and Greedy Extension}
+We choose $c_0 = \tfrac{1}{100}$, $\gamma_0 = \xi_0 = \tfrac{\rho\varepsilon}{1000}$,
+$\kappa_0 = 1$, and $n_0 = \max\!\bigl(100, \lceil 1000/(\rho\varepsilon)\rceil + 10\bigr)$.
+We extend the $k \le \gamma n$ edge-disjoint matchings $N_0,\dots,N_{k-1}$ greedily one by one
+using edges from the remaining reservoir $R_i = R \setminus \bigcup_{j<i} M_j$, where each vertex
+loses at most $i < k \le \gamma n$ incident edges.
+
+\subsection*{Unified Degree and Upper-Regularity Bounds}
+For every $i$, whether $N_i$ is absorbable by smallness or by typicality and nondifficult,
+letting $U_i = U \setminus V(N_i)$ and $W_i = (V \setminus U) \setminus V(N_i)$ we have:
+\begin{itemize}
+  \item $|V(N_i) \cap U| \le \varepsilon n$,
+  \item $d_{R_i}(u, U_i) \ge \rho(|U_i| - \varepsilon n) - 12\gamma n$ and
+        $d_{R_i}(u, W_i) \ge \rho(|W_i| - \varepsilon n) - 12\gamma n$ for all $u \in U_i$,
+  \item $\mathrm{adj}_{R_i}(A, B) \le 1.01\rho |A||B|$ for disjoint $A, B$ of size $\ge \xi n$,
+  \item $|W_i| \ge \tfrac{1}{4}|V \setminus U| - \gamma n$ whenever $|V \setminus U| \ge 2$.
+\end{itemize}
+
+\subsection*{Case Split and Perfect Matching Lemma}
+\begin{enumerate}
+  \item \textbf{Small $U$ ($|U| \le 10\varepsilon n$).}
+    Then $|W_i| \ge 0.22 n$ and $d_{R_i}(u, W_i) \ge 0.19\rho n$ for all $u \in U_i$.
+    Upper regularity implies Hall's condition on $R_i[U_i, W_i]$ (any nonempty $X \subseteq U_i$
+    with $|N(X)| < |X|$ forces $|N(X)| \ge \tfrac{0.19}{1.01} n > 0.1 n \ge |U_i|$), yielding a
+    matching covering all of $U_i$.
+  \item \textbf{Large $U$ ($|U| > 10\varepsilon n$).}
+    Then $|U_i| \ge 9\varepsilon n$.
+    \begin{itemize}
+      \item If $|U| \le (1 - 10\varepsilon)n$ and $|U_i|$ is odd, we match one vertex
+            $u_0 \in U_i$ to a neighbour $w_0 \in N_{R_i}(u_0) \cap W_i$ (which exists since
+            $|W_i| \ge 2.4\varepsilon n$ gives $d_{R_i}(u_0, W_i) > 0$), leaving an even
+            subset $U'_i = U_i \setminus \{u_0\}$.
+      \item If $|U| > (1 - 10\varepsilon)n$ and $|U_i|$ is odd, since $|S| > (\gamma+\varepsilon)n$
+            and the previously used defect set $D$ has size $\le i < \gamma n$, we pick a fresh
+            defect $s_i \in S \setminus (V(N_i) \cup D)$, add $s_i$ to $D$, and set
+            $U'_i = U_i \setminus \{s_i\}$.
+    \end{itemize}
+    In all cases $|U'_i| = 2m$ is even with $m \ge 4\varepsilon n$ and
+    $d_{R_i}(u, U'_i) \ge 1.73\rho m$ for all $u \in U'_i$.
+    Choosing a balanced bipartition $A \sqcup B = U'_i$ ($|A|=|B|=m$) maximizing
+    $\mathrm{adj}_{R_i}(A, B)$, averaging the one-vertex swap inequality and using the
+    cut-averaging bound $\mathrm{adj}_{R_i}(W, W) \le 1.01\rho m^2$ gives
+    $d_{R_i}(a, B) \ge 0.71\rho m$ and $d_{R_i}(b, A) \ge 0.71\rho m$.
+    Hall's marriage theorem on $R_i[A, B]$ then produces a perfect matching on $U'_i$.
+\end{enumerate}
