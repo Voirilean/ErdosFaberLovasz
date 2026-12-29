@@ -1,0 +1,14 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP\_REG\_PART: Degree Form of the Diregularity Lemma with $D$-Regular Pairs}
+
+\textbf{Target declaration:} \texttt{ErdosFaberLovasz.Specs.Thm39RegPartAux.RegPartDStatement}, implemented by
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.RegPart.Main.reg\_part\_d}.
+
+\textbf{Literature reference:} D.~K\"uhn and D.~Osthus, \emph{Hamilton decompositions of regular expanders: a proof of Kelly's conjecture for large tournaments} (\texttt{arXiv:1202.6219}), Lemma~4.1 (degree form of the diregularity lemma, including clause~(vii) that every surviving inter-cluster arc of $G'$ lies in a pair $(V_i', V_j')$ that is $\varepsilon$-regular in $D$ itself with density at least $d$).
+
+\textbf{Proof outline:}
+\begin{enumerate}
+  \item Given $\varepsilon \in (0,1)$ and $M' \ge 1$, set $\delta = \varepsilon/16$, $\varepsilon_1 = \delta^2$, and $M_1' = \max(2M', \lceil 16/\varepsilon\rceil + 1)$, and invoke the already-formalized standard diregularity lemma (\texttt{standard\_diregularity}, Alon--Shapira Lemma~3.1) to obtain a partition $P$ with $L \in [M_1', M]$ clusters of size $m$, $|P.\mathrm{exc}| \le \varepsilon_1 n$, and at most $\varepsilon_1 L^2$ irregular pairs.
+  \item Discard clusters with more than $\delta L$ irregular out-pairs or in-pairs into the exceptional set (at most $2\delta L$ clusters removed, leaving $L' \ge M'$ good clusters).
+  \item Within each remaining cluster, remove atypical vertices having out- or in-degree exceeding $(d + 2\varepsilon_1)m$ into more than $\delta L$ low-density regular partner clusters (at most $2\delta m$ vertices per cluster), and rebalance all remaining clusters to equal size $m' = m - \lfloor 2\delta m\rfloor$, yielding a partition $P'$ with $|P'.\mathrm{exc}| \le 5\delta n \le \varepsilon n$.
+  \item Define $G' \subseteq D$ by keeping all arcs incident to $P'.\mathrm{exc}$ and all inter-cluster arcs between distinct clusters $(P'.\mathrm{cl}\, i', P'.\mathrm{cl}\, j')$ whose parent pair is $\varepsilon_1$-regular in $D$ and whose $D$-density is at least $d$. Each vertex loses strictly fewer than $(d + \varepsilon)n$ out-arcs and in-arcs, no intra-cluster arcs remain, and by slicing of $\varepsilon_1$-regular pairs every surviving inter-cluster pair is $\varepsilon$-regular in $D$ with density at least $d$.
+\end{enumerate}
