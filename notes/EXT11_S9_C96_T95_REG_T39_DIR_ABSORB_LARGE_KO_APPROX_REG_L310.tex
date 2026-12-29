@@ -1,0 +1,38 @@
+\section{Lemma 3.10 of Osthus--Staden (Fixed Blow-Ups of Robust Outexpanders)}
+
+\begin{theorem}[Lemma 3.10, Fixed]
+Let $0 < \nu$, $3\nu \le \tau$, and $6\tau \le 1$, and set $n_0 = \max(3, \lceil 2/\tau \rceil)$.
+For every $r \ge 3$, $n \ge n_0$, and loopless robust $(\nu, \tau)$-outexpander $G$ on $V$
+with $|V| = n$, the $r$-fold blow-up $G(r)$ on $V \times \mathrm{Fin}\,r$ satisfies
+$d^+_{G(r)}(x, i) = r\,d^+_G(x)$, $d^-_{G(r)}(x, i) = r\,d^-_G(x)$, and is a robust
+$(\nu^3, 2\tau)$-outexpander.
+\end{theorem}
+
+\begin{proof}
+For each $(x, i) \in V \times \mathrm{Fin}\,r$, the out-arcs of $(x, i)$ in $G(r)$ are in
+bijection with $\{(a, j) : a \in G,\, a_1 = x,\, j \in \mathrm{Fin}\,r\}$, giving
+$d^+_{G(r)}(x, i) = r\,d^+_G(x)$, and symmetrically $d^-_{G(r)}(x, i) = r\,d^-_G(x)$.
+
+For expansion, let $S \subseteq V \times \mathrm{Fin}\,r$ satisfy
+$2\tau r n \le |S| \le (1 - 2\tau) r n$. For each $v \in V$, let
+$w(v) = |\{i \in \mathrm{Fin}\,r : (v, i) \in S\}| \le r$, so $\sum_v w(v) = |S|$ and
+$|N^-_{G(r)}(y, j) \cap S| = \sum_{u \in N^-_G(y)} w(u)$ for every $(y, j)$.
+Set $A = \{v \in V : w(v) \ge \nu^2 r\}$.
+
+Every $y \in \mathrm{RN}^+_{\nu, G}(A)$ has at least $\nu n$ in-neighbours in $A$, hence
+$|N^-_{G(r)}(y, j) \cap S| \ge (\nu n)(\nu^2 r) = \nu^3 r n$ for all $j \in \mathrm{Fin}\,r$.
+Thus $\mathrm{RN}^+_{\nu, G}(A) \times \mathrm{Fin}\,r \subseteq \mathrm{RN}^+_{\nu^3, G(r)}(S)$,
+giving $|\mathrm{RN}^+_{\nu^3, G(r)}(S)| \ge r\,|\mathrm{RN}^+_{\nu, G}(A)|$.
+Moreover $|S| \le |A| r + n \nu^2 r$, so $|A| \ge (2\tau - \nu^2)n \ge \tau n$.
+
+\begin{itemize}
+  \item If $|A| \le (1 - \tau)n$, then expansion of $G$ gives
+    $|\mathrm{RN}^+_{\nu, G}(A)| \ge |A| + \nu n$, so
+    $|\mathrm{RN}^+_{\nu^3, G(r)}(S)| \ge |S| + (\nu - \nu^2) r n \ge |S| + \nu^3 r n$.
+  \item If $|A| > (1 - \tau)n$, choose $A' \subseteq A$ of size
+    $k = \lfloor (1 - \tau)n \rfloor \ge \tau n$ (since $n \ge 2/\tau$ and $6\tau \le 1$).
+    Expansion of $G$ on $A'$ yields
+    $|\mathrm{RN}^+_{\nu^3, G(r)}(S)| \ge r(k + \nu n) > (1 - \tau + \nu)r n - r
+    \ge (1 - 2\tau + \nu^3)r n \ge |S| + \nu^3 r n$, using $\tau n \ge 2$.
+\end{itemize}
+\end{proof}
