@@ -1,0 +1,7 @@
+\section*{KAHN46\_BRIDGE: Theorem 4.6 from Kahn List-Colouring}
+
+Given $\alpha > 0$ and $r \ge 2$, apply \texttt{KahnListColouring} with parameter $\alpha/2 > 0$ and rank bound $r$ to obtain $D_0 \ge 1$. For any $D \ge D_0$, linear hypergraph $H$ with edge sizes at most $r$ and maximum degree at most $D$, colour set $C$ with $|C| \ge (1+\alpha)D$, and forbidden lists $C(e) \subseteq C$ of size $|C(e)| \le \alpha D / 2$, define the available list $L(e) := C \setminus C(e)$ for each $e \in H$. Since $C(e) \subseteq C$,
+\[
+|L(e)| = |C| - |C(e)| \ge (1 + \alpha)D - \frac{\alpha}{2}D = \left(1 + \frac{\alpha}{2}\right)D.
+\]
+Hence \texttt{KahnListColouring} produces a proper edge-colouring $\varphi$ of $H$ with $\varphi(e) \in C \setminus C(e)$ for every $e \in H$, i.e., $\varphi(e) \in C$ and $\varphi(e) \notin C(e)$.
