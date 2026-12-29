@@ -1,0 +1,22 @@
+\section*{ASM61F: Assembly of Theorem 6.1 (Corrected Hypotheses)}
+
+This card proves \texttt{ErdosFaberLovasz.Specs.Thm61Fixed.Asm61Fixed}, assembling Theorem~6.1
+(\texttt{Chain P61}) of Kang, Kelly, K\"uhn, Methuku, and Osthus (arXiv:2101.04698v3, Section~6.3,
+pp.~18--21) from the corrected Lemma~5.1 (\texttt{Lemma51Fixed}), Lemma~6.2, Corollary~6.5, and
+Propositions~6.8 (\texttt{Prop68Fixed}), 6.9, and~6.10.
+
+\subsection*{Proof Structure}
+We reuse the helper sections (\texttt{BasicRealHelpers}, \texttt{VolumeHelpers},
+\texttt{ColouringHelpers}, \texttt{Cor65Grid}, \texttt{case1\_typeA}, and \texttt{case22\_typeB})
+from \texttt{ErdosFaberLovasz.Impl.Thm61.Asm61}, and make two localized adaptations in
+\texttt{ErdosFaberLovasz.Impl.Thm61Fixed.Asm61}:
+\begin{enumerate}
+  \item \textbf{Threshold for $\delta_0$ (\texttt{Lemma51Fixed}):} Unpack
+    $\delta_* > 0$ from \texttt{Lemma51Fixed} and set
+    $\delta_0 := \min(\delta_*, \min(\gamma_2^{20}/2, 10^{-13}))$. Then every $\delta \in (0, \delta_0]$
+    satisfies both $\delta \le \delta_*$ (for applying \texttt{Lemma51Fixed}) and all previous upper
+    bounds on $\delta$ in Cases~1, 2.1, and~2.2.
+  \item \textbf{Nonempty vertex set (\texttt{Prop68Fixed}):} In \texttt{case21\_typeA}, supply
+    $0 < \mathrm{Fintype.card}\,V$ (from $\mathrm{Fintype.card}\,V = n \ge 2$) when invoking
+    \texttt{Prop68Fixed} on $W_{2L}$.
+\end{enumerate}
