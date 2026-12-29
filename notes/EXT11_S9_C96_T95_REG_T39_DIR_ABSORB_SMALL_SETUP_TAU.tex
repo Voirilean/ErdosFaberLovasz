@@ -1,0 +1,73 @@
+\section*{Superregular Cyclic Blow-Up Setup with $\tau \le \alpha/8$ and $\tau \le 1/6$}
+
+\paragraph{Target declaration.}
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallAbsorbAux.BlowupSetupSmallTauStatement},
+proved as
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.SetupTau.blowup\_setup\_small\_tau}.
+
+\paragraph{Paper reference.}
+K\"uhn--Osthus, \emph{Covering a graph by a decomposition into ... / Hamilton decompositions of
+regular graphs} (arXiv:1202.6219), Sections~7--8: the regularity/blow-up setup for the
+small-degree robust absorbing lemma (Lemma~11.2). The statement is the \texttt{BlowupSetupStatement}
+of \texttt{Thm39AbsorbSmallAux} with the two extra smallness conditions $\tau \le \alpha/8$ and
+$\tau \le 1/6$ recorded in the intermediate existential quantifier, as required by the
+corrected Sections~9--10 contract \texttt{BlowupAbsorberSmallTauStatement}.
+
+\paragraph{Statement.}
+For every $\alpha \in (0,1)$ there is $\tau > 0$ with
+\[
+  \tau \le \tfrac{\alpha}{8}, \qquad \tau \le \tfrac{1}{6},
+\]
+such that for every $\nu \in (0, \tau]$ there is $d \in (0,1)$ with the following property: for
+every $\varepsilon \in (0,1)$, every $L_0 \ge 7$ there are $L_1 \ge L_0$ and $n_0 \ge 3$ such that
+every loopless $r$-regular robust $(\nu,\tau)$-outexpander digraph $D$ on $n \ge n_0$ vertices
+with $r \ge \alpha n$ admits an $(\varepsilon, \ge d)$-superregular cyclic blow-up setup
+\[
+  (V_0, (V_i)_{i < L}, R), \qquad L_0 \le L \le L_1,
+\]
+in the sense of \texttt{IsSuperregularBlowupSetup} (equal clusters of size $m > 0$, exceptional
+set $|V_0| \le \varepsilon n$, loopless reduced digraph $R$ that is a robust
+$(\nu/2, 2\tau)$-outexpander of minimum semidegree $\ge (\alpha/2) L$, arcs of $R$ carrying
+$(\varepsilon,\ge d)$-regular pairs, and the cyclic arcs $(i, i+1)$ plus the corresponding
+one-vertex degree lower bounds).
+
+\paragraph{Proof outline.}
+The argument is that of the sibling card \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_SETUP}
+(module \texttt{...Small.Setup.Main}) with the parameter $\tau$ kept visible.
+\begin{enumerate}
+  \item Apply \texttt{Small.Setup.Reg.reduced\_reg\_part} to $\alpha$: it returns
+    $\tau > 0$ with $\tau \le \alpha/8$ together with the regularity partition statement.
+    Since $\alpha < 1$, we get $\tau < 1/8 \le 1/6$ (and $\tau < 1/2$), so both recorded
+    smallness conditions hold for this very $\tau$.
+  \item Fix $\nu \in (0,\tau]$ and let $d_{\mathrm{reg}} \in (0, 1/2)$ come from the regularity
+    partition with parameter $\nu$; set $d := d_{\mathrm{reg}}/2 \in (0, 1/4)$.
+  \item For $\varepsilon \in (0,1)$ put $\varepsilon_{\mathrm{eff}} := \min(\varepsilon, d/4)$
+    and $L_0' := \max(L_0, L_{\mathrm{ham}})$, where $L_{\mathrm{ham}}$ is the Hamilton-cycle
+    threshold of \texttt{Small.Setup.Ham.reduced\_ham\_cycle} applied to
+    $(\alpha/2, 2\tau, \nu/2)$; this is legitimate because $2 \cdot (2\tau) \le \alpha/2$
+    (from $\tau \le \alpha/8$) and $2\tau < 1/4 < 1/2$ (from $\tau \le \alpha/8 < 1/8$).
+  \item Let $m_0$ be the superregularization threshold of
+    \texttt{Small.Setup.Sreg.cyclic\_superreg}; run the regularity partition with
+    $(\varepsilon_{\mathrm{eff}}/4, L_0')$ to get $L_1$, $n_1$, clusters $V_c'$ of size $m'$ and a
+    reduced digraph $R$. Set $n_0 := \max(n_1, 2 L_1 m_0)$; then $m_0 \le m'$ because
+    $|V_0'| \le (\varepsilon_{\mathrm{eff}}/4) n \le n/2$ together with $|V_0'| + L m' = n$
+    gives $n/2 \le L m'$, while $2 L_1 m_0 \le n$ and $L \le L_1$ give $L m_0 \le n/2$;
+    since $L > 0$, cancelling $L$ yields $m_0 \le m'$.
+  \item Obtain a spanning directed Hamilton cycle $f$ of $R$, re-index the clusters and $R$ by
+    $f$ (the re-indexing preserves looplessness, the expander property, semidegrees and
+    regularity), and apply \texttt{Sreg.cyclic\_superreg} along the cycle to move at most
+    $(\varepsilon_{\mathrm{eff}}/2) m'$ vertices per cluster into $V_0$.
+  \item Finally lift the regularity parameter from $\varepsilon_{\mathrm{eff}}/4 \le \varepsilon/4$
+    to $\varepsilon$ using monotonicity of \texttt{IsSuperregularBlowupSetup} in the
+    regularity parameter (\texttt{blowupSetup\_eps\_mono}); this also enlarges the exceptional set
+    bound $|V_0| \le (\varepsilon_{\mathrm{eff}}/4) n \le \varepsilon n$.
+\end{enumerate}
+
+The only difference from the sibling module \texttt{...Small.Setup.Main} is that the
+identifier $\tau$ returned by \texttt{reduced\_reg\_part} is reused directly (rather than
+forgetting the bound $\tau \le \alpha/8$ and recording only $\tau < 1/2$), and the conjunct
+$\tau \le 1/6$ is discharged by \texttt{linarith} from $\tau \le \alpha/8$ and $\alpha < 1$.
+The remaining proof body is copied verbatim (with fully qualified names for the three child
+statements \texttt{Reg.reduced\_reg\_part}, \texttt{Ham.reduced\_ham\_cycle} and
+\texttt{Sreg.cyclic\_superreg}), so the proof contains no \texttt{sorry} and passes the
+project axiom audit.
