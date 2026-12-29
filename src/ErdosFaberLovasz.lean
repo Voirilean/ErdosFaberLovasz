@@ -96,6 +96,7 @@ import ErdosFaberLovasz.Specs.PaperFramework
 import ErdosFaberLovasz.Specs.Sec11A1
 import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Sec8Aux
+import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39Aux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAux
 import ErdosFaberLovasz.Specs.Thm39DirAux
