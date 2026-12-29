@@ -1,0 +1,11 @@
+\section*{Proof Note: \texttt{EXT11\_S9\_C96\_T95\_HAK}}
+
+We prove Hakimi's multigraphic degree-sequence theorem (\texttt{HakimiStatement}): for any finite vertex type $V$ and degree sequence $d : V \to \mathbb{N}$ with even sum $\sum_{v \in V} d(v) = 2k$ and maximum entry $d(w) \le \sum_{v \ne w} d(v)$, there exists a loopless multigraph $A$ (represented as a multiset of $2$-element subsets of $V$) whose degree sequence is $d$.
+
+\subsection*{Reduction and Induction}
+
+Since $\sum_{v \in V} d(v) = d(w) + \sum_{v \ne w} d(v) = 2k$ and $d(v) \le d(w) \le \sum_{x \ne w} d(x)$, we have $d(v) \le k$ for every $v \in V$. We prove the strengthened statement by induction on $k$:
+\begin{itemize}
+  \item \textbf{Base case ($k = 0$):} All degrees vanish, so the empty multiset $A = \emptyset$ realizes $d$.
+  \item \textbf{Inductive step ($k \mapsto k + 1$):} Choose $w \in V$ maximizing $d$, and $u \in V \setminus \{w\}$ maximizing $d$ on $V \setminus \{w\}$. Because $\sum_v d(v) = 2(k+1)$ and $d(v) \le k+1$, both $d(w) \ge 1$ and $d(u) \ge 1$. Decrementing $d(w)$ and $d(u)$ by $1$ produces $d'$ with sum $2k$. Any $v \notin \{w, u\}$ satisfies $d'(v) = d(v) \le k$, since otherwise $d(w) = d(u) = d(v) = k+1$ would imply $\sum_x d(x) \ge 3(k+1) > 2(k+1)$. By the induction hypothesis, $d'$ is realized by a loopless multigraph $A'$, and adding the edge $\{w, u\}$ realizes $d$.
+\end{itemize}

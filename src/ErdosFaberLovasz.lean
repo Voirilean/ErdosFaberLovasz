@@ -16,6 +16,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec7.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma82.Partition
 import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83Core
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Red.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Hakimi.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Lemma92.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Vizing.Main
 import ErdosFaberLovasz.Impl.Thm61.Asm61
