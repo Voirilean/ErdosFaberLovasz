@@ -38,6 +38,7 @@ import ErdosFaberLovasz.Specs.LovaszGFFactor
 import ErdosFaberLovasz.Specs.MainStatement
 import ErdosFaberLovasz.Specs.Molloy64Tools
 import ErdosFaberLovasz.Specs.PaperFramework
+import ErdosFaberLovasz.Specs.Sec11A1
 import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Sec8Aux
 import ErdosFaberLovasz.Specs.Thm61Tools
