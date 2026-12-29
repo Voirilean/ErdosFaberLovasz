@@ -1,0 +1,16 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Notes for \texttt{EXT11\_S9\_L92}: Proposition 9.1 and Lemma 9.2}
+\author{Voirilean card \texttt{EXT11\_S9\_L92}}
+\date{}
+\begin{document}
+\maketitle
+\section*{Goal}
+Prove \texttt{ErdosFaberLovasz.Specs.Ext11Framework.Lemma92Statement}, corresponding to Section 9.1 (Proposition 9.1 and Lemma 9.2, pp.~32--33) of D.~Y. Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus, \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture}, arXiv:2101.04698v3 (2023).
+
+\section*{Proof Overview}
+\begin{enumerate}
+\item \textbf{Proposition 9.1 (\texttt{prop91})}: Using Hall's marriage theorem (\texttt{Finset.all\_card\_le\_biUnion\_card\_iff\_exists\_injective}), any bipartite graph on $(A,B)$ with $|A|\le |B|$ and $d(a)+d(b)\ge |A|$ for all $a\in A, b\in B$ has a matching covering $A$.
+\item \textbf{Lemma 9.2 (\texttt{lemma92})}: By finite set induction on $S \subseteq U$, we inductively colour $E_S = \{e\in H : e\cap S \neq \emptyset\}$ avoiding $C_w$. At step $\mathrm{insert}(u,S)$, let $A = \{e\in H : u\in e,\, e\cap S=\emptyset\}$, $C^*_v$ the set of colours already used at $v$ in $E_S$, and $B = C\setminus (C_u\cup C^*_u)$. Since $|C^*_v|\le |S|\le \delta n$ for $v\notin S$ and each colour class in $E_S$ is a matching hitting $S$ (hence covers at most $2|S|\le 2\delta n$ vertices), the auxiliary bipartite graph between $A$ and $B$ satisfies $|A|\le |B|$ and $d(e)+d(c)\ge 3\delta n + (|A|-3\delta n)=|A|$, so Proposition 9.1 extends the colouring to $E_{\mathrm{insert}(u,S)}$.
+\end{enumerate}
+\end{document}
