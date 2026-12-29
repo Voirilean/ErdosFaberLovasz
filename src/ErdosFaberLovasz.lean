@@ -164,6 +164,7 @@ import ErdosFaberLovasz.Specs.Thm39DirApproxAux
 import ErdosFaberLovasz.Specs.Thm39DirAux
 import ErdosFaberLovasz.Specs.Thm39DirCoverAux
 import ErdosFaberLovasz.Specs.Thm39DirCoverThm62Aux
+import ErdosFaberLovasz.Specs.Thm39DirKoApproxAux
 import ErdosFaberLovasz.Specs.Thm39DirKoCoverAux
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
 import ErdosFaberLovasz.Specs.Thm39MergeT46FacAux
