@@ -1,0 +1,11 @@
+\section*{Proof of \texttt{RegularHallMatchingStatement}}
+
+Let $(A, B)$ be a disjoint $\varepsilon$-regular pair in $G'$ with $|A| = |B| = m$, density $\mathrm{pairDensity}(G', A, B) \ge d/2$, minimum out-degree $\ge (d/4)m$ from $A$ into $B$, minimum in-degree $\ge (d/4)m$ from $A$ into $B$, and $8\varepsilon \le d$.
+
+Define $t(a) = \{b \in B \mid (a, b) \in G'\}$ for $a \in A$. We verify Hall's marriage condition $|S| \le |N(S)|$ for every nonempty $S \subseteq A$ with $N = \bigcup_{a \in S} t(a) \subseteq B$:
+\begin{enumerate}
+  \item If $|S| \le (d/4)m$, any $a \in S$ gives $|N| \ge |t(a)| \ge (d/4)m \ge |S|$.
+  \item If $(d/4)m < |S| \le (1 - d/4)m$ and $|N| < |S|$, then $|B \setminus N| > (d/4)m \ge \varepsilon m$ and $|S| > \varepsilon m$, while $G'$ has zero arcs between $S$ and $B \setminus N$. By $\varepsilon$-regularity, $\mathrm{pairDensity}(G', A, B) \le \varepsilon < d/2$, contradiction.
+  \item If $|S| > (1 - d/4)m$ and $|N| < |S|$, then $B \setminus N$ is nonempty; any $b \in B \setminus N$ has all its in-neighbours in $A \setminus S$, so $(d/4)m \le |A \setminus S| < (d/4)m$, contradiction.
+\end{enumerate}
+By Mathlib's \texttt{Finset.all\_card\_le\_biUnion\_card\_iff\_exists\_injective}, there is an injection $f : A \to B$ with $(a, f(a)) \in G'$. Since $|A| = |B|$, $f$ is bijective onto $B$, so $M = \{(a, f(a)) \mid a \in A\} \subseteq G'$ is a perfect matching between $A$ and $B$.
