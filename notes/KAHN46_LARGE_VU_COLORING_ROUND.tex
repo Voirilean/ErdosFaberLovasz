@@ -1,0 +1,33 @@
+\section{Vu colouring: uniform iterative rounds (Lemma 5.1)}
+
+We prove \texttt{ErdosFaberLovasz.Specs.Kahn46VuAux.Vu.Revised.ColoringRoundTheorem}
+in \texttt{src/ErdosFaberLovasz/Impl/Thm61/Kahn46VuRound.lean}, following the revised
+Bradshaw--Methuku iterative nibble proof (\texttt{methuku-git-hub/vu-list-coloring},
+Apache 2.0, commit \texttt{8a54f935dfd47a17174ca3002a8373bd3ff49cc5}).
+
+\subsection*{Proof architecture}
+\begin{enumerate}
+  \item \textbf{Single half-step contraction (\texttt{single\_round\_half})}:
+    Given any state $s$ satisfying \texttt{RoundBounds} with clock $\tau \in (0,1]$ and weight cap $K > 0$,
+    we mark each vertex-colour pair $(x,c)$ independently with activation probability
+    $\pi(x,c) = \lambda/(1+\lambda)$ where $\lambda = p \cdot w(x,c)/k$, $p = a\nu$, $\nu = b/32$.
+    Using the signed decomposition's omitted-edge variance bound (\texttt{raw\_test\_tail})
+    and second-moment truncation (\texttt{retained\_mean}), the expected retained weight per
+    colour drops by at most $\nu p/4$; Bernstein's lower tail (\texttt{retained\_total\_tail})
+    controls \texttt{badTotal}, while conditioned offer exposure (\texttt{state\_offer\_tail})
+    controls \texttt{badTest}. Applying the coordinate Lov\'asz Local Lemma over distance-$3$
+    balls of the influence graph (\texttt{exists\_round\_marks}) yields a positive-weight mark
+    assignment avoiding all bad events, producing an extended state $s'$ with clock
+    $\tau \exp(-bp/2)$ and cap $2\cdot\mathrm{cutoff}(a,M,\nu,p,K)$.
+  \item \textbf{Iterated half-steps and finishing blow (\texttt{iterate\_half}, \texttt{single\_round\_full})}:
+    To satisfy the per-round clock $\mathrm{roundTau}(b,p,j) = \exp(-bpj)$ in
+    \texttt{Kahn46VuAux.lean}, for each round $j < J$ we iterate \texttt{single\_round\_half}
+    $m = \lceil 2\log(8/a)/(bp) \rceil$ times starting from $(\tau_0, K_0) = (\mathrm{roundTau}(b,p,j), \mathrm{cap}(a,C,\nu,p,j))$
+    to reach a state $s_m$ extending $s$ with clock $\tau_m = \tau_0 \exp(-bpm/2) \le a/8$.
+    Applying \texttt{Kahn46VuFinish.finish\_state} to $s_m$ yields a complete proper list colouring
+    $f$ extending $s$; the resulting zero-weight \texttt{ColoringState} $s'$ trivially satisfies
+    \texttt{RoundBounds} for round $j+1$.
+  \item \textbf{Uniform threshold over $j < J$ (\texttt{coloring\_round})}:
+    Induction on $J$ takes the minimum tolerance $\eta$ and maximum degree threshold $D_0$
+    across all $j < J$.
+\end{enumerate}
