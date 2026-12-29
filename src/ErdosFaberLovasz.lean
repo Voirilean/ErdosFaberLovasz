@@ -33,6 +33,7 @@ import ErdosFaberLovasz.Impl.Ext11.Sec8.Lemma83Kahn
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Red.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Hakimi.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Reduction.Main
+import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.Sub.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.EUL.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L32.Main
 import ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Orient.L33.CutBound

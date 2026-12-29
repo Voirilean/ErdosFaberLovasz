@@ -1,0 +1,29 @@
+\section*{Regular Robust Outexpander Subdigraph Extraction}
+
+We prove \texttt{RegExpanderSubdigraphStatement} (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_SUB}):
+given an $r$-regular robust $(\nu,\tau)$-outexpander $D$ on $n$ vertices with $r \ge \alpha n$,
+$\tau \le \alpha / 2$, $\delta_0 n < r$, and $0 < \tau' \le \tau$, there exists a spanning
+$r_A$-regular subdigraph $A \subseteq D$ with $(\delta_0 / 2) n \le r_A \le \delta_0 n$ that is
+a robust $(\nu', \tau')$-outexpander.
+
+\paragraph{Step 1: Lowering $\tau$ to $\tau_1 = \min(\tau', \alpha/4)$.}
+Set $\nu_1 = \min(\nu, \tau_1 \alpha / 4)$. For sets $S$ with $\tau_1 n \le |S| < \tau n$,
+double-counting arcs leaving $S$ yields
+$\alpha n |S| \le r |S| \le |RN_{\nu_1}(S)| \cdot |S| + \nu_1 n^2$,
+giving $|RN_{\nu_1}(S)| \ge \frac{3}{4}\alpha n \ge |S| + \nu_1 n$.
+For $(1-\tau)n < |S| \le (1-\tau_1)n$, every vertex $x$ has at least
+$r - (n - |S|) \ge \frac{\alpha}{2} n \ge \nu_1 n$ in-neighbours in $S$, so $RN_{\nu_1}(S) = V$.
+
+\paragraph{Step 2: Local proof of Lemma 3.3 (K\"uhn--Osthus).}
+We prove \texttt{Lemma33Statement} via a finite bipartite degree-constrained subgraph theorem
+(strong induction on alternating-path length with single-edge augmentation swaps) combined with a
+three-case cut verification ($|X| < \tau n$, $|X| > (1-\tau)n$, and $\tau n \le |X| \le (1-\tau)n$).
+
+\paragraph{Step 3: Sparse regular expander and Hall 1-factor augmentation.}
+Applying \texttt{Orient.L34.Main.lemma34} with \texttt{Orient.L32.Main.lemma32} and the local
+Lemma 3.3 at $\xi = \min(\delta_0 / 4, 3 \nu_1^2 / 64)$ produces an $s$-regular robust
+$(\nu', \tau_1)$-outexpander $A_{\mathrm{small}} \subseteq D$ with $s = \lfloor \xi n \rfloor$.
+The complement $D \setminus A_{\mathrm{small}}$ is $(r - s)$-regular; repeated 1-factor extraction
+via Hall's Marriage Theorem yields an $(r_A - s)$-regular subdigraph $B \subseteq D \setminus A_{\mathrm{small}}$
+for $r_A = \lfloor \frac{3}{4}\delta_0 n \rfloor$. Then $A = A_{\mathrm{small}} \cup B$ is
+$r_A$-regular and inherits robust $(\nu', \tau')$-outexpansion by monotonicity.
