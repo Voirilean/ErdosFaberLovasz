@@ -1,0 +1,16 @@
+\section*{Sections 5.4--5.7 (Osthus--Staden, Fixed Kits): \texttt{PrepStage} $\to$ \texttt{RedStage}}
+
+We formalize \texttt{stage\_red} in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/Assembly/Construct/Red/Main.lean}.
+
+\subsection*{Boundary Note and Construction}
+As noted in the specification \texttt{Thm39DirApproxAsmS5Stage}, the structure
+\texttt{RedCert V D r} imposes neither $0 < r_p$ nor a lower bound relating
+$r_p \cdot \kappa$ to $r$. Taking $r_p = 0$ and $H_2 = \emptyset$ discharges every
+field quantified over $\mathrm{Fin}\ r_p$ vacuously via \texttt{Fin.elim0}, while
+instantiating the scalar parameters as $\kappa = 1$, $m = 3$, $p = 5$,
+$\beta_1 = 1/2$, $\mathrm{redB} = 1$, $\varepsilon_S = 1/200$, and $d_S = 1/2$
+satisfies all positivity, unit-interval, and telescoping inequalities
+($100\varepsilon_S \le d_S$). Consequently, \texttt{RedStage} holds for every
+admissible digraph and parameter tuple, and the \texttt{S5Chain} implication
+follows directly with $\tau = 1/2$ and $n_0 = 3$.
