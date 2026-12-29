@@ -1,0 +1,4 @@
+Reduction note for KAHN46_LIST.
+The large-degree case is the specialization of Jeff Kahn, Asymptotically Good List-Colorings (1996), Theorem 1.1, cited as Theorem 4.6 in Kang--Kelly--Kuehn--Methuku--Osthus (2023). The finite-degree fallback is greedy list-colouring of the line graph: rank at most r and maximum degree at most M give at most r*M preceding conflicts per edge.
+
+For fixed alpha>0 and rank r, take the Kahn threshold d0 and set D0=r*d0+1. If d=maxDegree(H) is at least d0, apply the large-degree theorem at exact degree d, since d<=D makes the parent lists large enough. If d<d0, use the greedy result with M=d0; D>=D0 implies the parent lists have at least r*d0+1 colours. Thus the two flat child results reduce to the locked parent statement without strengthening its hypotheses.

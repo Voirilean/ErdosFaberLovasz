@@ -42,6 +42,7 @@ import ErdosFaberLovasz.Impl.Thm61.Kahn46Bridge
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Greedy
 import ErdosFaberLovasz.Impl.Thm61.Kahn46LargeDegree
 import ErdosFaberLovasz.Impl.Thm61.Kahn46LineGraph
+import ErdosFaberLovasz.Impl.Thm61.Kahn46List
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAmbient
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuAssemble
 import ErdosFaberLovasz.Impl.Thm61.Kahn46VuColoring
