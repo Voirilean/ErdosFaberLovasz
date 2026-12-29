@@ -1,0 +1,24 @@
+\section{Corollary 6.5 Auxiliary: Line-Graph Degree Bound (\texttt{COR65\_DEG})}
+
+\subsection{Target Statement}
+We formalise the line-graph maximum degree bound used in the proof of Corollary~6.5 of
+Kang--Kelly--K\"uhn--Methuku--Osthus (arXiv:2101.04698v3), encoded as
+\texttt{ErdosFaberLovasz.Specs.Cor65Aux.LineGraphDegreeBound}:
+if $H$ is a linear hypergraph on $n$ vertices with $r \le |e| \le (1 + \alpha)r$ for every $e \in H$
+($\alpha > 0$, $2 \le r \le n$), then every vertex $e$ of the line graph $L(H)$ satisfies
+\[
+  d_{L(H)}(e) \le \frac{(1 + \alpha) r (n - r)}{r - 1}.
+\]
+
+\subsection{Proof Summary}
+Implemented in \texttt{src/ErdosFaberLovasz/Impl/Thm61/Cor65Degree.lean} as
+\texttt{ErdosFaberLovasz.Impl.Thm61.Cor65Degree.lineGraph\_degree\_bound}:
+\begin{enumerate}
+  \item Every neighbour $f \in H \setminus \{e\}$ of $e$ in $L(H)$ meets $e$ in some vertex $v \in e$,
+  so $d_{L(H)}(e) \le \sum_{v \in e} |F_v|$, where $F_v = \{f \in H \setminus \{e\} : v \in f\}$.
+  \item By linearity of $H$, for fixed $v \in e$ the truncated edges $\{f \setminus \{v\} : f \in F_v\}$
+  are pairwise disjoint subsets of $V \setminus e$, each of size $|f| - 1 \ge r - 1$.
+  \item Hence $(r - 1)|F_v| \le |V \setminus e| = n - |e| \le n - r$ for every $v \in e$.
+  \item Summing over $v \in e$ yields $(r - 1) d_{L(H)}(e) \le |e|(n - r) \le (1 + \alpha) r (n - r)$,
+  and dividing by $r - 1 > 0$ completes the proof.
+\end{enumerate}
