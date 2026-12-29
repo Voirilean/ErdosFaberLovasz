@@ -1,0 +1,46 @@
+\section{Theorem 4.7: Lov\'asz's $(g, f)$-factor theorem ($g < f$)}
+
+We prove the strict-inequality case ($g(v) < f(v) \le d_G(v)$ for all $v \in V$) of Lov\'asz's
+$(g, f)$-factor theorem (`ErdosFaberLovasz.Specs.LovaszGFFactor.LovaszGFFactorStatement`) via a
+direct edge-simple alternating-trail argument.
+
+\subsection{Proof Outline}
+
+\begin{enumerate}
+  \item Among all subgraphs $F \subseteq G$ satisfying $d_F(v) \le f(v)$ for every $v \in V$
+        (nonempty since $\emptyset$ is valid), choose $F$ minimizing the total lower-degree
+        deficiency
+        \[
+          \Delta(F) := \sum_{v \in V} \max(0, g(v) - d_F(v)).
+        \]
+  \item If $\Delta(F) = 0$, then $g(v) \le d_F(v) \le f(v)$ for all $v \in V$, so $F$ is a
+        $(g, f)$-factor.
+  \item Otherwise, pick $r \in V$ with $d_F(r) < g(r)$. Define an edge-simple alternating trail
+        from $r$ starting with an edge in $G \setminus F$ ($+$) and alternating with edges in $F$
+        ($-$). Let $S$ (resp.\ $T$) be the set of vertices reachable by such a trail ending with a
+        $+$-edge (resp.\ empty or ending with a $-$-edge). Thus $r \in T$.
+  \item Toggling an alternating trail $P$ from $r$ to $v$ yields $F' = F \triangle P \subseteq G$
+        whose degrees satisfy, for every $w \in V$:
+        \[
+          d_{F'}(w) = d_F(w) + \mathbf{1}_{w = r} \pm \mathbf{1}_{w = v},
+        \]
+        with $+$ when $P$ ends in a $+$-edge and $-$ when $P$ ends in a $-$-edge.
+  \item By minimality of $\Delta(F)$ and strict inequality $g < f$:
+        \begin{itemize}
+          \item $r \notin S$ (since $d_F(r) + 2 \le f(r)$ would strictly decrease $\Delta$);
+          \item $d_F(s) = f(s)$ for all $s \in S$;
+          \item $d_F(t) \le g(t)$ for all $t \in T$ (with strict inequality at $r \in T$).
+        \end{itemize}
+        Hence $S$ and $T$ are disjoint.
+  \item Every $F$-edge incident to $S$ has its other endpoint in $T$, and every $(G \setminus F)$-edge
+        incident to $T$ has its other endpoint in $S$ (either by extending the trail if the edge
+        is unused, or by taking the prefix ending at that edge if already used, using $S \cap T = \emptyset$).
+  \item Counting edges between $S$ and $T$ gives
+        \[
+          e_G(S, T)
+          = e_F(S, T) + e_{G \setminus F}(S, T)
+          = \sum_{s \in S} d_F(s) + \sum_{t \in T} (d_G(t) - d_F(t))
+          > \sum_{s \in S} f(s) + \sum_{t \in T} (d_G(t) - g(t)),
+        \]
+        contradicting the hypothesis on disjoint $S, T$.
+\end{enumerate}
