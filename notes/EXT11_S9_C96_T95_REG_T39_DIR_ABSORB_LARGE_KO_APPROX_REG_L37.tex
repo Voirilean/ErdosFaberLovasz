@@ -1,0 +1,24 @@
+\section*{Lemma 3.7 (Osthus--Staden): Splitting a (Super)Regular Pair}
+
+We formalize \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAux.Lemma37Statement} in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/Regularity/L37/Main.lean}.
+
+\subsection*{Proof Overview}
+Set $\eta = \varepsilon^{1/12}$. Since $100\eta \le \gamma_k \le \sum_l \gamma_l \le d \le 1$,
+we have $\eta \le 1/100$ and $\varepsilon = \eta^{12} \le \eta/100$.
+On the finite product categorical probability space $\Omega = (V \times V) \to \mathrm{Option}(\mathrm{Fin}\ K)$
+with per-edge weights $w(\mathrm{some}\ k) = \gamma_k / d$ and $w(\mathrm{none}) = 1 - \sum_k \gamma_k / d$,
+each color-$k$ subgraph $J_k(\omega) = \{a \in G : \omega(a) = \mathrm{some}\ k\}$ is pairwise edge-disjoint
+and has marginal Bernoulli$(\gamma_k / d)$ distribution on every subset $S \subseteq G$.
+
+Using elementary two-sided Chernoff bounds with relative deviation $\delta = \eta / 4$:
+\begin{itemize}
+  \item Every pair $(A, B) \subseteq X \times Y$ with $|A|, |B| \ge \eta m$ has expected count
+        $\mu \ge 50 \eta^3 m^2$, giving a union-bound failure probability at most
+        $2 K \cdot 4^m \exp(-(\eta^5 / 2) m^2) \le 2/7$ for $m \ge m_0$.
+  \item Every vertex $x \in X$ (respectively $y \in Y$) with degree within $\varepsilon m$ of $dm$
+        has expected color-$k$ degree $\mu \ge 50 \eta m$, giving a union-bound failure probability at most
+        $2 K m \exp(-(\eta^3 / 2) m) \le 4/13$ on each side for $m \ge m_0$.
+\end{itemize}
+Since $2/7 + 4/13 + 4/13 = 82/91 < 1$, a good coloring $\omega$ exists, yielding both the regular and
+superregular conclusions simultaneously.
