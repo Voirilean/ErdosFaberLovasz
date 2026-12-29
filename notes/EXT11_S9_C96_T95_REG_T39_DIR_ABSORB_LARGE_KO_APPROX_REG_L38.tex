@@ -1,0 +1,40 @@
+\section{Lemma 3.8 of Osthus--Staden (Fixed Two-Sided Superregularity)}
+
+\begin{theorem}[Lemma 3.8, Fixed]
+Let $0 < \varepsilon$, $10\varepsilon \le \gamma \le 1$, and take $m_0 = 3$.
+Suppose $V_0, \dots, V_{k-1}$ are pairwise disjoint clusters of equal size $m \ge m_0$
+such that each cyclic pair $(V_i, V_{i+1})_D$ is $(\varepsilon, \gamma)$-regular.
+Then there exist subclusters $V'_i \subseteq V_i$ of equal size
+$m' = m - \lfloor 4\varepsilon m \rfloor \ge (1 - 4\varepsilon)m$ such that every
+cyclic pair $(V'_i, V'_{i+1})_D$ is $(12\varepsilon, \gamma)$-superregular.
+\end{theorem}
+
+\begin{proof}
+Since $10\varepsilon \le \gamma \le 1$, we have $\varepsilon \le 1/10$, so
+$s = \lfloor 4\varepsilon m \rfloor \le \frac{2}{5}m$ and
+$m' = m - s \ge \frac{3}{5}m \ge (1 - 4\varepsilon)m$.
+
+For each $i \in \mathrm{Fin}\,k$, define the four bad subsets of $V_i$:
+\begin{align*}
+B_i^{+,-} &= \{a \in V_i : d_D^+(a, V_{i+1}) < (\gamma - 2\varepsilon)m\}, &
+B_i^{+,+} &= \{a \in V_i : d_D^+(a, V_{i+1}) > (\gamma + 2\varepsilon)m\}, \\
+B_i^{-,-} &= \{b \in V_i : d_D^-(b, V_{i-1}) < (\gamma - 2\varepsilon)m\}, &
+B_i^{-,+} &= \{b \in V_i : d_D^-(b, V_{i-1}) > (\gamma + 2\varepsilon)m\}.
+\end{align*}
+By $(\varepsilon, \gamma)$-regularity of $(V_i, V_{i+1})$ and $(V_{i-1}, V_i)$, each of these
+four subsets has cardinality strictly less than $\varepsilon m$. Thus their union $B_i$ has
+$|B_i| < 4\varepsilon m$, hence $|B_i| \le s$. Pad $B_i$ inside $V_i$ to a subset $R_i \subseteq V_i$
+of exact size $s$ and set $V'_i = V_i \setminus R_i$ and $D' = D$.
+
+For each $i$, since $m' \ge \frac{3}{5}m \ge \varepsilon m$ and $12\varepsilon m' \ge \frac{36}{5}\varepsilon m \ge \varepsilon m$:
+\begin{enumerate}
+  \item $|d_D(V'_i, V'_{i+1}) - \gamma| \le |d_D(V_i, V_{i+1}) - d_D(V'_i, V'_{i+1})| + |d_D(V_i, V_{i+1}) - \gamma| \le 2\varepsilon \le 12\varepsilon$.
+  \item For any $X \subseteq V'_i, Y \subseteq V'_{i+1}$ with $|X|, |Y| \ge 12\varepsilon m' \ge \varepsilon m$,
+    $|d_D(V'_i, V'_{i+1}) - d_D(X, Y)| \le 2\varepsilon \le 12\varepsilon$.
+  \item For every $a \in V'_i$, since $a \notin B_i^{+,-} \cup B_i^{+,+}$ and
+    $d_D^+(a, V_{i+1}) - s \le d_D^+(a, V'_{i+1}) \le d_D^+(a, V_{i+1})$, writing $m = m' + s$ and using
+    $0 \le \gamma s \le s \le 4\varepsilon m$ gives
+    $|d_D^+(a, V'_{i+1}) - \gamma m'| \le s + 2\varepsilon m \le 6\varepsilon m \le 10\varepsilon m' \le 12\varepsilon m'$.
+  \item Symmetrically, $|d_D^-(b, V'_i) - \gamma m'| \le 6\varepsilon m \le 12\varepsilon m'$ for all $b \in V'_{i+1}$.
+\end{enumerate}
+\end{proof}
