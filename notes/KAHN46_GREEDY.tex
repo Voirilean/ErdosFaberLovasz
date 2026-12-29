@@ -1,0 +1,12 @@
+\section*{Finite-degree greedy list-colouring fallback (\texttt{KAHN46\_GREEDY})}
+
+We prove \texttt{ErdosFaberLovasz.Specs.Kahn46Aux.Kahn46Greedy}: if $H$ is a linear hypergraph on a finite vertex set $V$ with $|e| \le r$ for all $e \in H$ and maximum vertex degree $\Delta(H) \le M$, and every edge $e \in H$ has a colour list $L(e) \subseteq \mathbb{N}$ of size at least $rM + 1$, then $H$ admits a proper list edge-colouring $\varphi$ with $\varphi(e) \in L(e)$ for all $e \in H$.
+
+\subsection*{Proof outline}
+\begin{enumerate}
+  \item \textbf{Line-graph degree bound.} For any $e \in H$, every edge $f \in N_H(e)$ intersects $e$ in at least one vertex $v \in e$, so
+  \[
+    |N_H(e)| \le \sum_{v \in e} d_H(v) \le |e| \cdot M \le r M.
+  \]
+  \item \textbf{Greedy colouring by induction.} We prove by induction on finite subsets $S \subseteq H$ that $S$ admits a proper list edge-colouring. For $S = \emptyset$ the claim is vacuous. For $S = \{a\} \cup T$ with $a \notin T$, let $\varphi_T$ be a proper list edge-colouring of $T$. The set of colours used by $\varphi_T$ on edges of $T$ intersecting $a$ has cardinality at most $|N_H(a)| \le rM < rM + 1 \le |L(a)|$, so there exists a colour $c \in L(a)$ unused on all neighbours of $a$ in $T$. Extending $\varphi_T$ by $\varphi(a) := c$ preserves both list membership and properness.
+\end{enumerate}
