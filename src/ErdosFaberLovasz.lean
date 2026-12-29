@@ -38,6 +38,7 @@ import ErdosFaberLovasz.Impl.Thm61.Cor65
 import ErdosFaberLovasz.Impl.Thm61.Cor65Assembly
 import ErdosFaberLovasz.Impl.Thm61.Cor65Common
 import ErdosFaberLovasz.Impl.Thm61.Cor65Degree
+import ErdosFaberLovasz.Impl.Thm61.Kahn46
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Bridge
 import ErdosFaberLovasz.Impl.Thm61.Kahn46Greedy
 import ErdosFaberLovasz.Impl.Thm61.Kahn46LargeDegree
