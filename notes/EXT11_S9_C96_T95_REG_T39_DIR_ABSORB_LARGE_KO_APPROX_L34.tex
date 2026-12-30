@@ -1,0 +1,24 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_L34}
+
+We prove \texttt{Lemma34FixedStatement} (Osthus--Staden, Lemma~3.4, with the
+corrected hierarchy hypotheses $100\varepsilon \le \beta$, $\beta + 2\varepsilon \le d$,
+and $d + 2\varepsilon \le 2d'$).
+
+For an equal partition $P$ of $V$ ($|V|=n$) into an exceptional set $V_0$ of size
+at most $\varepsilon n$ and $L \ge 1$ clusters of size $m$, we have
+$(1-\varepsilon)n \le Lm \le n$. Double counting arcs of $G'$ leaving any cluster
+$V_i$ (and noting $G'$ has no intra-cluster arcs) gives
+\[
+  (c_1 - d - 2\varepsilon) L
+  \;\le\;
+  \sum_{j \ne i} d_{G'}(V_i, V_j)
+  \;\le\;
+  \frac{c_2}{1-\varepsilon} L
+  \;\le\;
+  (c_2 + 2\varepsilon) L.
+\]
+Splitting the sum at threshold $d'$ (resp.\ $d$, where every non-passing pair has
+density $0$) and bounding $\lfloor x/\beta \rfloor \in [x/\beta - 1, x/\beta]$
+yields all five out-degree inequalities for $R'$, $R'(\beta)$, and $R(\beta)$.
+Applying the same argument to the reversed digraphs $(G^{\mathrm{rev}}, (G')^{\mathrm{rev}})$
+gives the five matching in-degree inequalities.
