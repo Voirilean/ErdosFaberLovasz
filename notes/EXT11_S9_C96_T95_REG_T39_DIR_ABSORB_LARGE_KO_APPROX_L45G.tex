@@ -1,0 +1,23 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_L45G: Lemma 4.5 (Osthus--Staden, general form, corrected)}
+
+\subsection*{Statement}
+Let $0 < \varepsilon < 1$, $0 < d < 1$ with $100\varepsilon \le d$, and set
+$m_0 := \max(3, \lceil 5/\varepsilon \rceil + 1)$.
+For any $m \ge m_0$, $k \ge 3$, pairwise disjoint clusters $V_0, \dots, V_{k-1} \subseteq U := \mathrm{incidentVerts}(F)$ of size $m$, nonempty $J \subseteq \mathrm{Fin}\, k$, and digraphs $G, F$ on $V$ such that:
+\begin{enumerate}
+  \item $(V_i, V_{i+1})$ is $(\varepsilon, d)$-superregular in $G$ for all $i \in J$;
+  \item $F$ is a 1-factor on its vertex support $U$ and restricts to a perfect matching from $V_i$ to $V_{i+1}$ for each $i \in J$;
+  \item every vertex in $U$ can reach $\bigcup_{i \in J} V_i$ along $F$;
+  \item between consecutive clusters in $J$ there is a winding $F$-path;
+\end{enumerate}
+there exists a directed Hamilton cycle $C \subseteq F \cup G$ on $U$ which differs from $F$ only on arcs from $V_i$ to $V_{i+1}$ ($i \in J$), where $C$ restricts to a perfect matching contained in $G$.
+
+\subsection*{Proof Summary}
+We adapt the cycle-merging argument of \texttt{Thm39MergeL45.Main.lemma45} to the vertex support $U = \mathrm{incidentVerts}(F)$ without requiring $\bigcup_i V_i = V$:
+\begin{enumerate}
+  \item Extend the 1-factor $F$ on $U$ to a permutation $f_F \in \mathrm{Perm}(V)$ that agrees with $F$ on $U$ and fixes $V \setminus U$ pointwise. Since $V_i \subseteq U$ and $m \ge 3$, we immediately have $|U| \ge 3$.
+  \item Set $T_{\mathrm{set}} = \bigcup_{i \in J} V_i \subseteq U$ and $S_{\mathrm{set}} = \bigcup_{i \in J} V_{i+1} \subseteq U$. Contract $F$-paths via the first-hit time into $T_{\mathrm{set}}$ to obtain a bijection $\pi : S \xrightarrow{\sim} T$.
+  \item Using Hall's theorem on each $(\varepsilon, d)$-superregular pair $(V_i, V_{i+1})$ ($i \in J$) and strong induction on the cycle count of $M \circ \pi$ via local 3- or 4-switches (\texttt{SuperregMerge.exists\_local\_merge}), construct a valid matching $M : T \xrightarrow{\sim} S$ in $G$ such that each $V_i$ ($i \in J$) lies in a single cycle of $\sigma := M \circ \pi$.
+  \item Use the winding-path hypothesis to show that consecutive clusters in $J$ lie in the same cycle of $\sigma$, so $\sigma$ is a single cycle on $T$.
+  \item Define $f_{\mathrm{new}} \in \mathrm{Perm}(V)$ by replacing $f_F$ with $M$ on $T_{\mathrm{set}}$. Then $f_{\mathrm{new}}$ preserves $U$ and acts as a single cycle on $U$; taking $C := \{(v, f_{\mathrm{new}}(v)) : v \in U\}$ yields the desired directed Hamilton cycle on $U$.
+\end{enumerate}
