@@ -1,0 +1,18 @@
+\section{Short chord sequences avoiding a forbidden cluster set (K\"uhn--Osthus Lemma~7.2)}
+
+We prove \texttt{ChordSequenceStatement} in
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Chord.Seq.Main}.
+
+\subsection{Proof Outline}
+Let $B = W \cup \operatorname{cycSucc}(W)$, so $x \notin B \iff x \notin W \land \operatorname{cycPred}(x) \notin W$, and $|B| \le 2|W| \le (\nu/4)L$.
+Define recursively:
+\begin{align*}
+S_0 &= N^+_R(\operatorname{cycPred}(a)) \setminus B, \\
+S_{k+1} &= R^+_{\nu/2, R}(\operatorname{cycPred}(S_k)) \setminus B.
+\end{align*}
+Every $x \in S_k$ is reachable from $a$ by a chord sequence of length $k+1$ whose vertices $v_1,\dots,v_{k+1}$ all lie outside $B$.
+Since $d^+_R(\operatorname{cycPred}(a)) \ge (\alpha/2)L$ and $\nu \le \tau \le \alpha/8$, we have $|S_0| \ge (\alpha/2 - \nu/4)L \ge 2\tau L$.
+While $|S_k| \le (1-2\tau)L$, the robust $(\nu/2, 2\tau)$-outexpansion of $R$ applied to $\operatorname{cycPred}(S_k)$ (which has size $|S_k|$ since $\operatorname{cycPred}$ is bijective) yields $|S_{k+1}| \ge |S_k| + (\nu/2)L - |B| \ge |S_k| + (\nu/4)L$.
+Hence for some $k \le \lfloor 4/\nu \rfloor + 1$ we obtain $|S_k| > (1-2\tau)L$.
+Then $|\operatorname{cycPred}(S_k)| + |N^-_R(b)| > (1 - 2\tau + \alpha/2)L > L$, so there exists $x \in S_k$ with $(\operatorname{cycPred}(x), b) \in R$.
+Appending $b$ gives a chord sequence from $a$ to $b$ of length $t = k + 2 \le \lfloor 4/\nu \rfloor + 3 \le 4/\nu + 3 \le 6/\nu$ (since $\nu \le \tau \le 1/6$) whose interior avoids $B$.
