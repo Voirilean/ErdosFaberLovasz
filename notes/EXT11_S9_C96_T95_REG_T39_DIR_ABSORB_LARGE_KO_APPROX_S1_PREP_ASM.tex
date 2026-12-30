@@ -1,0 +1,78 @@
+\section{Section 5.3 of Osthus--Staden: counting trim and assembly
+(\texttt{PrepSliceAssembleStage})}
+
+The locked target is
+\[
+  \texttt{PrepSliceAssembleStage}
+  \;=\;
+  \forall\,\eta\in(0,1),\;
+  \forall\,V,D,r,P,L_{\min},m_{\min},\;
+  \mathrm{Nonempty}\,(\texttt{PrepSliceFamily}\;V\,D\,r\,\eta\,P\,L_{\min}\,m_{\min})
+  \to
+  \exists\,\mathrm{core}:\texttt{PrepCore}\;V\,D\,r\,\eta\,P\,L_{\min}\,m_{\min},\;
+  \mathrm{Nonempty}\,(\texttt{PrepReservoir}\;\mathrm{core}),
+\]
+proved by the declaration
+\texttt{ErdosFaberLovasz.Impl...Approx.Final.Construct.Prep.Slice.Assemble.Main.prep\_slice\_assemble\_stage}.
+
+\paragraph{Mathematical content and paper alignment.}
+This is the counting and packaging step of Sections 5.2--5.3 of
+D.~Osthus and K.~Staden, \emph{Approximate Hamilton decompositions of robustly
+expanding regular digraphs} (arXiv:1206.2810).  In the paper, Section 5.3
+unwinds the cyclic 1-factors to obtain a collection of edge-disjoint slices
+$G_1,\dots,G_{r_p}$ (with $r_p:=(p-1)r_s$ in \eqref{17} there) and then uses
+the counting inequalities of Section 5.3, culminating in the numerical
+constraints on the slice count, to pass from the family of slices to the
+reservoir digraphs of Section 5.2.  The present Lean interface abstracts this
+counting: the hypothesis \texttt{PrepSliceFamily} already supplies $N>0$
+pairwise edge-disjoint slices of common even cluster size $m$ with
+the five thin reservoir digraphs, superregular on the cluster pairs of every
+slice, together with the counting budget
+\[
+  (1-\eta)\,r \;\le\; N\,\kappa, \qquad \kappa \;\le\; \eta\,r,
+  \qquad \kappa>0.
+\]
+Since $\kappa>0$ and $\eta>0$, the second inequality forces $r>0$ (so $r=0$
+cannot give a nonempty family), and then
+\[
+  r_p \;:=\; \left\lceil \frac{(1-\eta)r}{\kappa} \right\rceil
+\]
+satisfies the four numerical conditions required by \texttt{PrepCore}:
+\[
+  0 < r_p, \qquad r_p \le N, \qquad
+  (1-\eta)\,r \le r_p\,\kappa \le r .
+\]
+Indeed, $0<r_p$ follows from $(1-\eta)r/\kappa>0$ and
+\texttt{Nat.le\_ceil}; $r_p\le N$ from
+\texttt{Nat.ceil\_le} applied to $(1-\eta)r/\kappa\le N$ (division by
+$\kappa>0$); $(1-\eta)r\le r_p\kappa$ from \texttt{Nat.le\_ceil} multiplied
+by $\kappa$; and $r_p\kappa\le r$ from
+\texttt{Nat.ceil\_lt\_add\_one} (which gives
+$r_p<(1-\eta)r/\kappa+1$ after multiplication by $\kappa$, so
+$r_p\kappa<(1-\eta)r+\kappa\le(1-\eta)r+\eta r=r$) together with
+$\kappa\le\eta r$.
+
+\paragraph{Proof actually formalized.}
+Given $F:\texttt{PrepSliceFamily}\;V\,D\,r\,\eta\,P\,L_{\min}\,m_{\min}$, we
+set $r_p:=\lceil (1-\eta)r/\kappa\rceil$ and derive the inequalities above.
+The restricted slice family is
+\[
+  \texttt{sl} : \mathrm{Fin}\,r_p \to \texttt{FullPrepSlice}\;V\,D\,m\,L_{\min}\,P,
+  \qquad
+  \texttt{sl}\;i := F.\texttt{slices}\;(\texttt{Fin.castLE}\;h_{le}\;i),
+\]
+where $h_{le}:r_p\le N$.  Pairwise edge-disjointness is inherited from
+$F.\texttt{hdisjSlices}$ because $\texttt{Fin.castLE}$ is injective.  These
+data assemble the record \texttt{core : PrepCore} with the five reservoir
+digraphs $H_0^+,H_0^-,H_1^+,H_1^-,H_2$, the parameters $\rho_0,\rho_1,\varepsilon_R$
+and all superregularity / regularity fields copied from $F$; the dependent
+indices are reindexed along \texttt{Fin.castLE}, and the final inequality
+$\kappa\le(\rho_0-\varepsilon_R)m/2$ is inherited from $F.\texttt{hkap\_le}$.
+The resulting term supplies both the core and the witness of
+\texttt{Nonempty (PrepReservoir core)}.
+
+The argument is a self-contained Lean packaging/glue lemma (not a separately
+stated paper lemma); it aligns with the Section 5.3 slice counting described
+above and uses only the definitions in
+\texttt{Thm39DirKoFinalS1PrepSliceStages} and \texttt{Thm39SecFiveFinPrep},
+with no additional assumptions and no forbidden placeholders.
