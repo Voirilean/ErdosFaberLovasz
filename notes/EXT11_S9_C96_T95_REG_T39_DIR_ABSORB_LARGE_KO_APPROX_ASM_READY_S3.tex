@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section{Split of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_ASM\_READY\_S3}: Sections 5.8--5.10 of Osthus--Staden (fixed kits)}
+
+\paragraph{Target.}
+The locked target proves
+\[
+  \texttt{stage\_slice} :
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFixed} \to \texttt{MergeKit} \to
+  \texttt{Lemma34Statement} \to (\texttt{Lemma311} \wedge \texttt{Lemma312}) \to
+  \texttt{Lemma44Statement} \to \texttt{ProbToolsStatement} \to
+\]
+\[
+  \texttt{S5Chain}\,(\lambda n\,\alpha\,\tau\,\nu\,\eta.\
+    \texttt{RedStage}\,n\,\alpha\,\tau\,\nu\,\eta \to
+    \texttt{ReadyStage}\,n\,\alpha\,\tau\,\nu\,\eta),
+\]
+i.e.\ Sections 5.8--5.10 of D.~Osthus and K.~Staden, \emph{Approximate Hamilton
+decompositions of robustly expanding regular digraphs} (arXiv:1206.2810), with
+the fixed kits of \texttt{Thm39DirKoApproxAux}.
+
+\paragraph{Why a split, and why Sections 5.1--5.9 are included.}
+The sibling card producing \texttt{RedStage} is satisfied by the empty family of
+slices (\texttt{RedCert} carries no constraint on \texttt{rp} or on
+\texttt{rp * kap}), so the hypothesis \texttt{RedStage} supplies no usable
+certificate.  Therefore \texttt{ReadyStage} must be proved directly from the
+fixed kits and the input digraph: the genuine balanced certificate of Sections
+5.1--5.9 has to be reconstructed before Section 5.10 can be applied.  The
+card is split into two flat direct children, whose conjunction yields
+\texttt{stage\_slice}:
+
+\begin{itemize}
+  \item \texttt{...\_READY\_S3A}: proves \texttt{BalancedChain} (Sections
+    5.1--5.9).  For every valid constant hierarchy
+    \texttt{P : ReadyParams} and every prescribed cluster-size lower bound
+    \texttt{m\_min}, every admissible digraph on $n \ge n_0$ vertices carries a
+    \texttt{BalancedCert P D r $\eta$}: \texttt{rp} pairwise edge-disjoint
+    slices with $p$-clusters, cluster 1-factor $\sigma$, exceptional set
+    \texttt{exc}, red arc set \texttt{R} satisfying (Red0')--(Red6'), the
+    distance condition (Red5') with $p-3$ neutral clusters between red
+    clusters, the balance condition (B2''), the superregularity (Red7') of the
+    non-red pairs \texttt{(G $\setminus$ R)[cl j, cl ($\sigma$ j)]}, a common
+    degree scale \texttt{kap} with
+    $|\texttt{kap} - (1-\hat\alpha)\hat\beta m| \le 1$, and
+    $(1-\eta)r \le \texttt{rp}\cdot\texttt{kap} \le r$.
+  \item \texttt{...\_READY\_S3B}: proves \texttt{SliceChain} (Section 5.10).
+    For every valid \texttt{P} there is a threshold \texttt{m0} such that every
+    \texttt{BalancedCert P D r $\eta$} with \texttt{m0} $\le$ cluster size
+    yields a \texttt{ReadyCert D r $\eta$}: the reserved digraphs
+    $H_{3,i}$ obtained from Lemma~3.7 and the stability property of Claim~5.7
+    (Proposition~3.6(ii), with deletion bound $\beta_1 m/p$ and error
+    $\varepsilon_S \ge 2\sqrt{\beta_1/p}$), the $\kappa$-regular spanning
+    subdigraphs $G_i^* = R_i \cup H_i$ obtained from Lemma~4.2 with the
+    red-degree complements (using (B2'') and $\hat\beta = \beta_1 - d_S -
+    \varepsilon'^{1/12}$, $\hat\alpha = \alpha_{42}$), and their 1-factor
+    decompositions from Proposition~4.3.
+\end{itemize}
+
+\paragraph{Constant hierarchy.}
+\texttt{ReadyParams.Valid} records the relations of (4), (20), (40) of
+Osthus--Staden: $5 \le p$, $0 < \beta_1, \mathrm{redB}, d_S, \varepsilon_S,
+\varepsilon_B < 1$, $100\varepsilon_S \le d_S$, $d_S < \beta_1$,
+$100\varepsilon_B^{1/12} \le d_S$, $100\varepsilon_B^{1/12} \le \beta_1 - d_S$,
+$0 < \beta_1 - d_S - \varepsilon_B^{1/12}$,
+$\varepsilon_B^{1/12} \le \beta_1/p \le d_S$,
+$2\sqrt{\beta_1/p} \le \varepsilon_S$, and
+$100(\beta_1 - d_S - \varepsilon_B^{1/12}) \le \alpha_{42}'$,
+$100\alpha_{42}' \le \alpha_{42} < 1$.  These are exactly the hypotheses needed
+to apply Lemma~3.7(ii), Proposition~3.6(ii) and Lemma~4.2 in Section~5.10.
+
+\paragraph{Reduction.}
+In \texttt{Slice/Main.lean}, given $\alpha$ we take $\tau = \min(\tau_1,\tau_2)$
+from the two children; for $\tau' \le \tau$, $\nu \le \tau'$ and $\eta$ the
+second child supplies \texttt{P}, its validity and the threshold \texttt{m0};
+the first child supplies $n_0$ (depending on \texttt{P} and \texttt{m0}) and a
+balanced certificate with cluster size $\ge \texttt{m0}$; the second child then
+produces the \texttt{ReadyCert}.  The \texttt{RedStage} hypothesis is unused.
+\end{document}
