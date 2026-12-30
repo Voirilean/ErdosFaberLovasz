@@ -221,6 +221,7 @@ import ErdosFaberLovasz.Specs.Sec11A1
 import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Sec8Aux
 import ErdosFaberLovasz.Specs.SecFiveFinPrepPack
+import ErdosFaberLovasz.Specs.SecFiveFinPrepSliceStage
 import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux
