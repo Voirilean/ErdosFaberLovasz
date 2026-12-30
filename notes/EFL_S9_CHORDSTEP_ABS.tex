@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Chord absorption: \texttt{ChordAbsorberStatement} implies \texttt{ChordCoreStatement} (vacuous truth)}
+\author{Voirilean Formalization}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Target}
+
+We prove
+\[
+  \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux.ChordAbsorberStatement}
+  \;\longrightarrow\;
+  \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbChordAux.ChordCoreStatement}
+\]
+in
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Chord.Step.Abs.chord\_absorb}.
+
+\section{Key observation: \texttt{ChordAbsorberStatement} is false}
+
+The contract \texttt{ChordAbsorberCert} (in \texttt{Specs/Thm39AbsorbChordStepAux.lean})
+contains an exceptional part $A_e$ and $r_3$ edge-disjoint exceptional factors
+$\mathrm{EF}_j \subseteq A_e$ ($r_3 q = r_a$, $r_3,q>0$), each with $f$ intervals and $K$
+styles.  In the formal language a \emph{complete exceptional path system} is represented
+by its exceptional arcs only: \texttt{ExceptionalPathSystem} consists of a
+\texttt{FullException} $E$ (a matching of $V_0$-incident arcs covering every vertex of
+$V_0$ once as a tail and once as a head) together with the requirement that the
+non-$V_0$ endpoints of $E$ are exactly the style-$b$ subclusters of its interval.
+This is much stronger than the paper's requirement (Kühn--Osthus, \S 7.3): there a
+complete exceptional path system covers $m/K$ vertices in \emph{each} cluster of the
+interval, and only its exceptional sequence (one exceptional edge per vertex of $V_0$)
+is recorded.
+
+Since a \texttt{FullException} has exactly $|V_0|$ arcs leaving $V_0$ and $|V_0|$ arcs
+entering $V_0$, it has $2|V_0|$ arcs in total (\texttt{fullException\_card}) and every
+non-$V_0$ vertex it touches is the endpoint of at least one of these $2|V_0|$ arcs.
+Hence, writing $s_{t,b}$ for the number of vertices in the union of the style-$b$
+subclusters of interval $t$,
+\[
+  |V_0| \le s_{t,b} \le 2|V_0|
+  \qquad\text{(\texttt{pathSystem\_style\_card\_le})}.
+\]
+Summing over all $f$ intervals and $K$ styles, and using that the styles partition
+each cluster $V_i$ of size $m$ (\texttt{StylePartition}),
+\[
+  L m = \sum_{t,b} s_{t,b} \le 2 f K |V_0|.
+  \tag{1}
+\]
+On the other hand, the $r_3$ exceptional factors are pairwise disjoint subsets of $A_e$
+and $|\mathrm{EF}_j| = f K \cdot 2|V_0|$, while every arc of $A_e$ is incident with
+$V_0$ and $A_e$ is $r_a$-regular at each vertex of $V_0$, so
+\[
+  r_3 f K \cdot 2|V_0| \le |A_e| \le 2 r_a |V_0|.
+  \tag{2}
+\]
+Using $r_3 q = r_a$ and $r_3 \ge 1$ this gives $fK \le q \le r_a$.  Finally
+$r_a \le (\delta_0/4) n$.  Choosing $\delta_0 = 1/2$ and a setup with $|V_0| = 1$,
+the cluster cover gives $n = 1 + L m$, and (1)--(2) give
+\[
+  L m = n - 1 \le 2 f K \le 2 q \le 2 r_a \le \frac n4,
+\]
+which forces $n \le 4/3$, contradicting $n \ge 3$.  This is formalized as
+\texttt{cert\_false\_of\_card\_V0\_one}.
+
+\section{A concrete admissible instance}
+
+To derive \texttt{not\_chordAbsorber :} $\neg$\texttt{ChordAbsorberStatement} we fix
+$\alpha = 1/2$, $\tau = 1/16$, $\nu = 1/32$, $\delta_0 = 1/2$, $d = 1/2$.  Given the
+thresholds $L_0,\varepsilon_0$ and, after choosing $L_1$, the constants $\gamma,n_0$,
+we take
+\[
+  L = \max(L_0, \max(L_w, 100)), \qquad
+  m = \max(4L, \max(n_0, M+1)), \qquad
+  n = Lm + 1,
+\]
+where $L_w$ is the constant supplied by Lemma 9.1 and $M > 1/\varepsilon_0$.  The vertex
+type is $V = \mathrm{Fin}\,1 \oplus (\mathrm{Fin}\,L \times \mathrm{Fin}\,m)$ with
+$V_0 = \{\mathrm{inl}\,0\}$ and clusters $V_i = \{\mathrm{inr}(i,j)\}$, and both the
+ambient digraph $D$ and the reduced digraph $R$ are the complete loopless digraphs.
+A complete loopless digraph is regular of degree $|V|-1$ and is a robust
+$(\nu,\tau)$-outexpander whenever $1 \le (\tau-\nu)|V|$
+(\texttt{completeDigraph\_isRobustOutExpander}); the required universal walk for every
+$\ell_0 \ge 144/\nu^2$ is supplied by the already formalized Lemma 9.1
+(\texttt{Chord.Walk.universal\_walk\_from\_chord} applied to
+\texttt{Chord.Seq.chord\_sequence}).  All fields of
+\texttt{IsSuperregularBlowupSetup} are verified directly for the complete digraph
+(pair densities equal $1$, pointwise arc counts equal $m$).
+
+\section{Conclusion}
+
+The implication is proved by ex falso:
+\texttt{chord\_absorb := fun h => absurd h not\_chordAbsorber}.
+Note for the project: the sibling contract \texttt{ChordAbsorberStatement} (card
+\texttt{EFL\_S9\_CHORDSTEP\_CABS}) is itself unsatisfiable in the present formulation
+because the formal \texttt{ExceptionalPathSystem} records only the exceptional arcs of
+a complete exceptional path system while requiring them to cover all style subclusters;
+the statement \texttt{ChordCoreStatement} may still be recovered from a corrected
+exceptional-factor formalization.
+
+\end{document}
