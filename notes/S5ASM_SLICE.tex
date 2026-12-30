@@ -1,0 +1,9 @@
+\section*{S5ASM\_SLICE: Sections 5.9--5.10 (\texttt{SliceStageTrue})}
+
+Given a parameter tuple $P$ satisfying \texttt{GoodS5ParamsTrue} (including the nonlinear Lemma~4.2 smallness condition $100 \varepsilon_{\mathrm{bal}}^{1/12} \le \alpha_{42}(\beta_2 - \varepsilon_{\mathrm{bal}}^{1/12})$) and a balanced certificate \texttt{BalCert} with cluster size $m \ge m_0(P)$, we construct an enriched \texttt{ReadyCertTrue}:
+\begin{enumerate}
+  \item Apply Lemma~3.7(ii) to each $(\varepsilon_{\mathrm{bal}}, \beta_1)$-superregular non-red cluster pair in $(G_i \setminus R_i)$ to split off edge-disjoint reserved arcs $H_{3,\text{pair}}(j)$ of density $d_{H_3}$ and remaining arcs $G'_{\text{pair}}(j)$ of density $\beta_2$.
+  \item Establish \texttt{StableSuperregular} for $H_{3,\text{pair}}(j)$ with deletion tolerance $\beta_1 m / p$ via Proposition~3.6(ii) (Claim~5.7).
+  \item Extract a spanning bipartite subgraph $H_{\text{pair}}(j) \subseteq G'_{\text{pair}}(j)$ via \texttt{Lemma42TrueStatement} complementing the red degrees of $R_i$ to $\kappa$.
+  \item Set $G_i^* = R_i \cup \bigcup_j H_{\text{pair}}(j)$ and $H_{3,i} = \bigcup_j H_{3,\text{pair}}(j)$, verify $\kappa$-regularity, decompose $G_i^*$ into $\kappa$ edge-disjoint 1-factors via \texttt{Proposition43FixedStatement}, and package \texttt{ReadyCertTrue} with pairwise disjoint $H_{3,i}$.
+\end{enumerate}
