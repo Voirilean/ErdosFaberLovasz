@@ -1,0 +1,24 @@
+\section*{EFL\_CORE\_HARD\_CYCLE\_FAC: 1-Factorization of Regular Pure Cyclic Blow-Ups}
+
+We prove \texttt{PureCyclicBlowupFactorizationStatement} in
+\texttt{Core/Hard/Cycle/Fac/Main.lean}.
+
+\subsection*{Proof Outline}
+Given a $d_1$-regular pure cyclic blow-up $H_1$ on $V \setminus V_0$ over the
+pairwise disjoint equal-sized clusters $(V_i)_{i \in \mathrm{Fin}\,L}$:
+\begin{enumerate}
+  \item Partition $H_1$ into $L$ bipartite slices
+    $E_i = \{(u,v) \in H_1 : u \in V_i\} \subseteq V_i \times V_{\mathrm{cycSucc}(i)}$.
+    Using pairwise disjointness of $(V_i)$ and bijectivity of $\mathrm{cycSucc}$
+    on $\mathrm{Fin}\,L$, every $E_i$ is $d_1$-regular on $(V_i, V_{\mathrm{cycSucc}(i)})$.
+  \item For any balanced $k$-regular bipartite arc set $E \subseteq A \times B$
+    with $|A| = |B|$ and $k \ge 1$, double-counting arcs leaving any subset
+    $S \subseteq A$ gives $k |S| \le k |N_E^+(S)|$, hence $|S| \le |N_E^+(S)|$.
+    Hall's marriage theorem (\texttt{Finset.all\_card\_le\_biUnion\_card\_iff\_exists\_injective})
+    yields a perfect matching $M \subseteq E$, leaving a $(k-1)$-regular remainder
+    $E \setminus M$. Induction on $k$ decomposes each $E_i$ into $d_1$
+    arc-disjoint $1$-factors $M_{i,0}, \dots, M_{i,d_1-1}$.
+  \item Setting $F_t = \bigcup_{i \in \mathrm{Fin}\,L} M_{i,t}$ for each
+    $t \in \mathrm{Fin}\,d_1$ produces $d_1$ pairwise arc-disjoint $1$-regular
+    pure cyclic blow-ups whose union is $H_1$.
+\end{enumerate}
