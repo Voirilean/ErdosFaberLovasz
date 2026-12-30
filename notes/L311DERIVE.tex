@@ -1,0 +1,31 @@
+\section*{L311DERIVE: Deterministic Transfer for Lemma 3.11 (True Form)}
+
+We prove \texttt{Lemma311TrueStatement} from \texttt{UniformRefinementCore} by instantiating the core with density error $\delta = \varepsilon$.
+
+\subsection*{1. Transfer of $(\varepsilon, d)$-regularity}
+Let $P'$ be the $\varepsilon$-uniform $\ell$-refinement of $P$ given by \texttt{UniformRefinementCore} with $\delta = \varepsilon$, and let $P'.\mathrm{cl}(i') \subseteq P.\mathrm{cl}(i)$ and $P'.\mathrm{cl}(w') \subseteq P.\mathrm{cl}(w)$.
+Since $\ell \mid m$ and $\ell \ge 1$, every subcluster has size $m' = m/\ell$.
+For any $X \subseteq P'.\mathrm{cl}(i')$ and $Y \subseteq P'.\mathrm{cl}(w')$ with $|X| \ge \varepsilon' m'$ and $|Y| \ge \varepsilon' m'$, the hypothesis $\ell \varepsilon \le \varepsilon'$ gives
+\[
+  |X| \ge \varepsilon' \frac{m}{\ell} \ge \varepsilon m = \varepsilon |P.\mathrm{cl}(i)|,
+\]
+and similarly $|Y| \ge \varepsilon |P.\mathrm{cl}(w)|$.
+By $\varepsilon$-regularity of $(P.\mathrm{cl}(i), P.\mathrm{cl}(w))$ and the core density bound $|d(P'.\mathrm{cl}(i'), P'.\mathrm{cl}(w')) - d(P.\mathrm{cl}(i), P.\mathrm{cl}(w))| \le \varepsilon$, the triangle inequality yields
+\[
+  |d(P'.\mathrm{cl}(i'), P'.\mathrm{cl}(w')) - d(X, Y)| \le 2\varepsilon \le 100\varepsilon \le \varepsilon',
+\]
+and identically $|d(P'.\mathrm{cl}(i'), P'.\mathrm{cl}(w')) - d| \le 2\varepsilon \le \varepsilon'$.
+
+\subsection*{2. Transfer of $(\varepsilon, d)$-superregularity}
+For any $a \in P'.\mathrm{cl}(i') \subseteq P.\mathrm{cl}(i)$, let $\deg = \mathrm{outCardInto}(G_j, a, P.\mathrm{cl}(w))$ and $\deg' = \mathrm{outCardInto}(G_j, a, P'.\mathrm{cl}(w'))$.
+Superregularity of the parent pair gives $|\deg - d m| \le \varepsilon m$.
+Since $100\varepsilon \le d$, we have $\deg \ge (d - \varepsilon) m \ge \varepsilon m$, triggering the uniform refinement bound
+\[
+  |\deg' - \deg / \ell| \le \varepsilon (\deg / \ell).
+\]
+Moreover, $\deg \le (d + \varepsilon) m \le 2m$ (as $d \le 1$ and $\varepsilon < 1$), so $\deg / \ell \le 2 m'$.
+Dividing $|\deg - d m| \le \varepsilon m$ by $\ell$ and applying the triangle inequality gives
+\[
+  |\deg' - d m'| \le \varepsilon (\deg / \ell) + \varepsilon m' \le 3\varepsilon m' \le 100\varepsilon m' \le \varepsilon' m'.
+\]
+The symmetric argument for in-degrees of $b \in P'.\mathrm{cl}(w')$ completes the proof.
