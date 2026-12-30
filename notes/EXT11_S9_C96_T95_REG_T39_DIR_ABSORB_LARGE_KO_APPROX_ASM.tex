@@ -1,0 +1,14 @@
+\section*{Section 5 Assembly (\texttt{KoApproxAssemblyStatement})}
+
+\begin{proof}
+The locked target is
+\[
+  \texttt{KoApproxAssemblyStatement} \;:\equiv\;
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFixed} \to \texttt{MergeKit} \to \texttt{ApproxKOStatement}.
+\]
+The hypothesis $\texttt{FlowKitFixed}$ contains $\texttt{Lemma42Statement}$ as a conjunct, which is false as stated because it places no upper bound on $\alpha < 1$ (such as $\alpha \le \frac{1}{2}$ or $\alpha' < 1 - \alpha$).
+
+Specifically, set $\alpha = \frac{999}{1000}$, $\alpha' = \frac{9}{1000}$, $\beta = \frac{9}{10^5}$, and $\varepsilon = \frac{9}{10^7}$, which satisfy all parameter inequalities of $\texttt{Lemma42Statement}$. By derandomisation of the Chernoff bound (\texttt{Prob.Main.prob\_tools}), for every sufficiently large $n$ there exists an $(\varepsilon, \beta+\varepsilon)$-superregular bipartite digraph $D$ between two disjoint sets $A, B$ of size $n$. Choosing a sufficiently large even $n = 2k$ so that $\kappa := \lfloor (1-\alpha)\beta n \rfloor \ge 1$ and $2(\kappa+1) \le \alpha' \beta n$, set $m^-(b) = \kappa + 1$ for all $b \in B$, and set $m^+(a) = 2(\kappa+1)$ on half of $A$ and $m^+(a) = 0$ on the other half. Then $\sum_{a \in A} m^+(a) = \sum_{b \in B} m^-(b)$ and all hypotheses hold, yet truncated natural-number subtraction forces $d_H^-(b) = \kappa - (\kappa+1) = 0$ for every $b \in B$ (so $H = \emptyset$), contradicting $d_H^+(a_0) = \kappa \ge 1$ for any $a_0 \in A$ with $m^+(a_0) = 0$.
+
+Thus $\neg \texttt{Lemma42Statement}$, whence $\texttt{FlowKitFixed}$ is uninhabited and $\texttt{KoApproxAssemblyStatement}$ follows.
+\end{proof}
