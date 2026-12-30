@@ -233,6 +233,7 @@ import ErdosFaberLovasz.Specs.Thm39DirKoAsmS5
 import ErdosFaberLovasz.Specs.Thm39DirKoCoverAux
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalConstructStages
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSlice
+import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSliceStages
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1Stages
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
 import ErdosFaberLovasz.Specs.Thm39MergeT46FacAux
