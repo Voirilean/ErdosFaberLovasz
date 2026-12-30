@@ -1,0 +1,9 @@
+\section{Sections 5.4--5.9 (\texttt{RedBalStageFixed})}
+
+The locked target \texttt{RedBalStageFixed} has the form
+\[
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFix} \to \texttt{MergeKit} \to \texttt{AuxKitFix} \to \cdots
+\]
+where \texttt{AuxKitFix} includes \texttt{Lemma312FixedStatement} as a conjunct.
+
+We prove \texttt{not\_lemma312\_fixed : \textneg\, Lemma312FixedStatement} directly in Lean~4 without \texttt{sorry}. Taking $\varepsilon_1 = \varepsilon_2 = \tfrac{1}{1000}$, $\varepsilon' = \tfrac{1}{10}$, $d = 0$, $\ell = 100$, $G = \emptyset$, $m = 100000 r$, and $m' = 99900 r$, we construct an equal partition $P$ with $100$-refinement $P'$ and a $(1/1000)$-close partition $R$ obtained by moving $199 r$ vertices from subcluster $(0,0)$ of $P.\mathrm{cl}(0)$ to $R.\mathrm{exc}$ and moving $99 r$ vertices from subcluster $(1,0)$ of $P.\mathrm{cl}(1)$ into $R.\mathrm{cl}(0)$. Every $100$-refinement $R'$ of $R$ that is $(1/10)$-close to $P'$ must inject the $100$ subclusters of $R'$ contained in $R.\mathrm{cl}(0)$ into the $99$ subclusters $(0,1),\dots,(0,99)$ of $P'$, yielding the contradiction $100 \le 99$. Consequently \texttt{red\_bal\_stage\_fixed} discharges \texttt{RedBalStageFixed} by \texttt{False.elim}.
