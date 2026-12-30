@@ -1,0 +1,21 @@
+\section{Assembly of Lemma 4.2 (True Form) from the Cut Condition}
+
+We prove that \texttt{Lemma42CutStatement} implies \texttt{Lemma42TrueStatement}
+(Lemma~4.2 of Osthus--Staden, \emph{Approximate Hamilton decompositions of robustly expanding regular digraphs}, arXiv:1206.2810).
+
+Given a superregular pair $(A, B)$ with $|A| = |B| = n$, $D \subseteq A \times B$,
+and balanced deficits $\sum_{a \in A} m^+(a) = \sum_{b \in B} m^-(b)$ satisfying
+$m^+(a) \le \kappa$ and $m^-(b) \le \kappa$ from \texttt{Lemma42CutStatement},
+we extend the prescribed out- and in-degree sequences by $0$ outside $A$ and $B$
+(\texttt{degPlusExt} and \texttt{degMinusExt}) and set $Q(x, y) = \mathbf{1}_{(x,y) \in D}$.
+The balance condition gives $\sum_{x \in V} f(x) = n\kappa - \sum_{a \in A} m^+(a) = \sum_{y \in V} g(y)$,
+and restricting arbitrary $S, T \subseteq V$ to $S' = S \cap A$ and $T' = T \cap B$
+translates the cut inequality of \texttt{Lemma42CutStatement} directly into the
+bipartite supply--demand cut condition
+\[
+  \sum_{x \in S} f(x) \le \sum_{x \in S}\sum_{y \in T} Q(x, y) + \sum_{y \notin T} g(y).
+\]
+By the self-contained max-flow/min-cut supply--demand lemma (\texttt{exists\_subMulti\_of\_cut},
+proved via BFS alternating-path augmentation on a maximum-weight feasible sub-multidigraph),
+there exists a $0$-$1$ sub-multidigraph $Q' \le Q$ attaining all prescribed degrees;
+taking $H = \{p \in D : Q'(p.1, p.2) > 0\}$ yields the desired spanning subgraph $H \subseteq D$.
