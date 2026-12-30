@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Sections 5.1--5.9 (Osthus--Staden, corrected kits): the balanced certificate BalCert}
+\author{Card EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_CONSTRUCT\_S1}
+\begin{document}
+\maketitle
+
+\paragraph{Target.}
+We reduce the locked target
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalConstructStages.BalancedChainFix}
+(Sections 5.1--5.9 of D.~Osthus and K.~Staden, \emph{Approximate Hamilton
+decompositions of robustly expanding regular digraphs}, arXiv:1206.2810, with
+the corrected kits \texttt{RegularityKitFixed}, \texttt{FlowKitFix},
+\texttt{MergeKit}, \texttt{AuxKitFix}) to two flat independent child cards.
+
+\paragraph{Constants.}
+The choice of $\tau$ and of the parameter tuple $P:S5Params$ satisfying
+\texttt{GoodS5Params} is already formalized in the mainline theorem
+\texttt{ParamStage} (\texttt{...Fin.Prep.Param.Main.param\_stage}), and the
+packaging of a slice core \texttt{PrepCore} together with a reservoir
+\texttt{PrepReservoir} into a \texttt{FullPrepCert} is the mainline theorem
+\texttt{AuxStage} (\texttt{...Fin.Prep.Aux.Main.aux\_stage}). Both are reused
+in the reduction file without modification.
+
+\paragraph{Child 1: Sections 5.1--5.3 (\texttt{PrepBuildStage}).}
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1Stages.PrepBuildStage}
+asserts that, under the four corrected kits and a good parameter tuple $P$,
+for every $L_{\min},m_{\min}$ and every sufficiently large loopless
+$r$-regular robust $(\nu,\tau')$-outexpander $D$ on $n$ vertices with
+$r\ge \alpha n$, there exist a slice core \texttt{PrepCore} and a reservoir
+\texttt{PrepReservoir} of the five thin auxiliary digraphs $H_0^+,H_0^-,
+H_1^+,H_1^-,H_2$. This is the genuine (non-vacuous, since
+\texttt{hrp} : $0<r_p$) form of \texttt{BuildStageStatement}: it covers the
+diregularity partition and reduced multidigraph (Lemmas 3.3, 3.4 fixed, 3.5),
+the $r\tilde{\phantom r}$ 1-factors (Lemma 4.1 and Proposition 4.3 fixed), the
+thin auxiliary digraphs and their superregularity (Lemma 3.7), the unwinding
+and $p$/$2p$-cluster slices (Lemmas 3.8 fixed, 3.11, 3.12, 4.4).
+
+\paragraph{Child 2: Sections 5.4--5.9 (\texttt{RedBalStageFixed}).}
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1Stages.RedBalStageFixed}
+asserts that for every good parameter tuple $P$ there exist thresholds
+$L_0,m_0$ such that for all $L_{\min}\ge L_0$, $m_{\min}\ge m_0$ every
+loopless $r$-regular robust $(\nu,\tau')$-outexpander $D$ with $r\ge\alpha n$
+carrying a \texttt{FullPrepCert} produces a \texttt{BalCert}. This covers
+the red clusters and bridge vertices (Sections 5.4--5.7, Claims 5.1--5.4,
+using Theorem 4.6, Lemma 3.10 fixed, Proposition 3.6, Lemma 3.7 and the
+Chernoff/derandomisation tools) and the shadow/actual balancing sequences
+(Sections 5.8--5.9, Claims 5.5--5.6, using Lemma 4.1, Lemma 3.9 and the
+superregularity of $H_2$), including the balance condition \texttt{hBal} and
+the superregularity (Red7$'$) of the non-red pairs
+$\mathrm{pairPart}(G\setminus R)(cl\,j, cl(\sigma j))$.
+
+The hypotheses \texttt{IsLooplessDigraph D}, \texttt{IsRobustOutExpander}
+and \texttt{IsDigraphRegular D r} with $r\ge\alpha n$ repair the defect of
+the old statement \texttt{RedBalStageStatement} identified in the mainline
+development (an isolated vertex can lie in the exceptional set of a
+\texttt{FullPrepCert}, making \texttt{BalCert} impossible).
+
+\paragraph{Reduction.}
+The reduction file
+\texttt{...Final.Construct.Balanced.Main} selects $\tau$ and $P$ from
+\texttt{param\_stage}, extracts thresholds $L_0,m_0$ from child~2, applies
+child~1 with $L_{\min}'=\max(L_{\min},L_0)$ and
+$m_{\min}'=\max(m_{\min},m_0)$, packages the core and reservoir through
+\texttt{aux\_stage}, applies child~2 to obtain a \texttt{BalCert} with
+parameter $m_{\min}'$, and finally uses monotonicity of the field
+\texttt{hm\_min} to view it as a \texttt{BalCert} with parameter $m_{\min}$.
+
+\end{document}
