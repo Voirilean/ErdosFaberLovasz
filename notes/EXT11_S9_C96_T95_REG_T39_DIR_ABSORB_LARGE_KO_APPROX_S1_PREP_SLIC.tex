@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+
+\title{Sections 5.2--5.3 of Osthus--Staden: refinement, unwinding and slice extraction}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Card.}
+\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_S1\_PREP\_SLIC},
+proving \texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSlice.PrepSliceStage}
+(Sections 5.2--5.3 of D.~Osthus and K.~Staden, \emph{Approximate Hamilton
+decompositions of robustly expanding regular digraphs}, arXiv:1206.2810).
+
+\paragraph{Reduction.}
+The card is split into two flat sibling subcards sharing the immutable
+specification file \texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSliceStages}:
+
+\begin{itemize}
+\item \texttt{...\_PREP\_SLIC\_REFINE} proves
+  \texttt{PrepSliceRefineStage}: from a packed setup
+  \(S : \texttt{PrepPackedSetup } V D r P L_{\mathrm{req}} M_{\mathrm{req}} \varepsilon_{\mathrm{req}}\)
+  with \(S.\varepsilon_{\mathrm{reg}} \le \texttt{prepPackedEps } P\), the
+  Section~5.3 machinery (Lemma~3.8 fixed, Lemma~3.11 fixed, Lemma~3.12 fixed,
+  Proposition~3.6, and the Lemma~4.4 unwinding of blown-up cycles) produces a
+  family \(\texttt{PrepSliceFamily}\) of \(N>0\) pairwise edge-disjoint
+  \texttt{FullPrepSlice} instances of a common even cluster size \(m\), together
+  with the five thin reservoir digraphs of Section~5.2 which are superregular on
+  the \(2p\)-subcluster and \(p\)-cluster pairs of every slice, and an integer
+  budget \(\kappa\) approximating
+  \((1-\alpha_{42})(\beta_2-\varepsilon^{1/12})m\) with
+  \((1-\eta)r \le N\kappa\) and \(\kappa \le \eta r\).
+
+\item \texttt{...\_PREP\_SLIC\_ASM} proves \texttt{PrepSliceAssembleStage}:
+  given such a family, put \(r_p := \lceil (1-\eta) r / \kappa \rceil\).  Since
+  \((1-\eta)r/\kappa \le N\) one has \(r_p \le N\); since \(\kappa \le \eta r\)
+  one gets \(r_p \kappa < (1-\eta)r + \kappa \le r\); and by ceil one has
+  \((1-\eta)r \le r_p \kappa\).  Restricting the family to the first \(r_p\)
+  slices yields a genuine \texttt{PrepCore} and its \texttt{PrepReservoir}.
+\end{itemize}
+
+\paragraph{Assembly of the parent.}
+The reduction file \texttt{.../Prep/Slice/Main.lean} combines the two sibling
+contracts by function application, extracting \(0<\eta<1\) from
+\texttt{GoodS5Params} (hence from \texttt{ValidS5Params}).
+
+\paragraph{Mathematical notes.}
+The statement of \texttt{PrepSliceStage} deliberately avoids the refuted
+\texttt{BlockSliceExtractionStatement}: coarse \((\varepsilon_{\mathrm{reg}},d)\)-regularity
+of \(S\) does not transfer to arbitrary subcluster pairs.  The transfer is
+produced inside the refinement stage by the uniform refinement Lemmas
+3.11/3.12 and the cyclic superregular extraction Lemma 3.8 fixed, applied to
+each cycle of the \(1\)-factor permutations \(\sigma_t\), followed by the
+Lemma 4.4 unwinding of the \(s\)- and \(p\)-fold blow-ups.
+
+\end{document}
