@@ -1,0 +1,30 @@
+\section{Section 5.2 (Osthus--Staden, Lemma 3.7): Bounded Carving (\texttt{BoundedPrepPackedSetupStatement})}
+
+\paragraph{Target.}
+We prove \texttt{ErdosFaberLovasz.Specs.SecFiveFinPrepRefineUncondSetupSplit.BoundedPrepPackedSetupStatement}
+via \texttt{bounded\_prep\_packed\_setup} in
+\texttt{...Prep.Build.Refine.Stage.AsmCarve.Main}, with pair-density and target-vector
+lemmas modularized in \texttt{AsmCarve.Helpers}.
+
+\paragraph{Proof outline.}
+Given a good Section~5.1 parameter tuple $P$ (\texttt{GoodS5Params}), requested thresholds
+$L_{\mathrm{req}}, M_{\mathrm{req}}$, $C \ge 1$, and target regularity error $\varepsilon_{\mathrm{req}} > 0$:
+\begin{enumerate}
+\item Choose a finite density-discretization grid resolution $N_{\mathrm{grid}} \ge 2$ with
+  $\varepsilon_0 = 1 / N_{\mathrm{grid}} \le P.\beta_1 / 100$ small enough that
+  $\varepsilon_0^{1/12} \le \varepsilon_{\mathrm{req}}$ and
+  $100 \varepsilon_0^{1/12} \le \min(\mathrm{resRho}_0(P), P.d_{H2}, P.\beta_1)$.
+\item For each grid point $(q, c) \in \{1, \dots, N_{\mathrm{grid}}\} \times \{0, \dots, \lfloor 1/P.\beta_1 \rfloor\}$
+  whose target sum $2\mathrm{resRho}_0(P) + 2\mathrm{resRho}_1(P) + P.d_{H2} + c P.\beta_1$
+  does not exceed $q / N_{\mathrm{grid}}$, apply Osthus--Staden Lemma~3.7
+  (\texttt{L37.lemma37}) to obtain a uniform cluster-size threshold $M_0 \ge 3$.
+\item Given any \texttt{PrepMultiSetup} at $(L_{\mathrm{req}}, \max(M_{\mathrm{req}}, M_0), \varepsilon_0)$
+  satisfying $C \cdot k \le M_{\mathrm{cl}}$, discretize the density of each reduced pair
+  $(j, j') \in R_{\mathrm{red}}$ onto $q / N_{\mathrm{grid}}$ and carve
+  $\mathrm{pairPart}(G', \mathrm{cl}_0(j), \mathrm{cl}_0(j'))$ into five pairwise-disjoint
+  regular reservoir pieces and $c(j, j')$ regular $1$-factor pieces of density $P.\beta_1$.
+\item Assemble the resulting \texttt{PrepPackedSetup} $S$ with $S.k = \mathrm{multi}.k$ and
+  $S.M_{\mathrm{cl}} = \mathrm{multi}.M_{\mathrm{cl}}$, downgrading $hM_{\min}$ from
+  $\max(M_{\mathrm{req}}, M_0)$ to $M_{\mathrm{req}}$; the boundedness condition
+  $C \cdot S.k \le S.M_{\mathrm{cl}}$ is then preserved verbatim.
+\end{enumerate}
