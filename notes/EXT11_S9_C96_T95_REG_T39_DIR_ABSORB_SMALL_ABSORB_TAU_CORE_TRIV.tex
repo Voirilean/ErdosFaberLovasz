@@ -1,0 +1,61 @@
+\section*{Trivial regime $r \le (\delta_0/2)n$ of the core robust absorber (take $A = D$)}
+
+\paragraph{Target declaration.}
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallTauCoreSplitAux.BlowupAbsorberCoreTrivialStatement},
+proved as
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Trivial.blowup\_absorber\_core\_trivial}.
+
+\paragraph{Paper reference.}
+K\"uhn--Osthus, \emph{Hamilton decompositions of regular expanders: applications}
+(arXiv:1203.0659) / the small-$\tau$ robust decomposition lemma
+(arXiv:1202.6219, Lemma~11.2 / Lemma~12.1), in the split of
+$\texttt{BlowupAbsorberCoreStatement}$ recorded in
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallTauCoreSplitAux}: the core statement is
+decomposed into the hard regime $(\delta_0/2)n < r$
+(\texttt{BlowupAbsorberCoreHardStatement}) and the present trivial regime
+$r \le (\delta_0/2)n$ (\texttt{BlowupAbsorberCoreTrivialStatement}).
+
+\paragraph{Statement.}
+Under the parameter hierarchy
+\[
+  0<\alpha<1,\quad 0<\tau\le\min(\alpha/8,1/6),\quad 0<\nu\le\tau,\quad
+  0<\delta_0<1,\quad 0<d<1,
+\]
+there exist $L_0\ge 7$, $\varepsilon_0\in(0,1]$ with $\varepsilon_0\le\delta_0/4$
+and, for every $L_1\ge L_0$ and every $n\ge n_0\ge 3$, a threshold
+$\gamma\in(0,\delta_0/2]$ such that for every $r$-regular robust
+$(\nu,\tau)$-outexpander $D$ on $n$ vertices with
+$\alpha n\le r\le(\delta_0/2)n$, every superregular blow-up setup
+$(V_0,V_c,R)$ with $L_0\le L\le L_1$ and $4L\le m$, and every $0<\varepsilon\le\varepsilon_0$,
+there exist $A\subseteq D$ and $ra\in\mathbb{N}$ with
+$A\subseteq D$, $A$ $ra$-regular, $(ra:\mathbb{R})\le(\delta_0/2)n$, such that
+every $k$-regular $H\subseteq D$ disjoint from $A$ ($1\le k\le\gamma n$,
+no arcs inside $V_0$) satisfies $\texttt{HasDirHamiltonDecomposition}(A\cup H,\,ra+k)$.
+
+\paragraph{Proof outline.}
+The whole content is the degenerate choice of absorber $A:=D$, $ra:=r$, with the
+elementary parameter choices
+\[
+  L_0:=7,\qquad \varepsilon_0:=\delta_0/4,\qquad \gamma:=\delta_0/2,\qquad n_0:=3.
+\]
+The witnesses satisfy $L_0\ge 7$, $0<\varepsilon_0<1$, $\varepsilon_0\le\delta_0/4$,
+$0<\gamma\le\delta_0/2$, $3\le n_0$ by positivity and \texttt{linarith}.
+Once $A:=D$ and $ra:=r$ are fixed, the first three required properties are immediate:
+$D\subseteq D$, \texttt{IsDigraphRegular}~$D~r$ is the hypothesis, and
+$r\le(\delta_0/2)n$ is the regime hypothesis.
+For the absorption condition, suppose $1\le k$, $H\subseteq D$,
+$\text{Disjoint }H\,A$ and $H$ is $k$-regular. Since $A=D$, the disjointness gives
+$H\subseteq D$ disjoint from $D$, hence $H=\varnothing$
+(\texttt{Finset.subset\_empty}): indeed for $a\in H$ we would have $a\in D$
+by $H\subseteq D$ and $a\notin D$ by disjointness, a contradiction.
+But $|V|=n\ge 3>0$ (\texttt{Fintype.card\_pos\_iff}), so we may pick $v\in V$.
+Then \texttt{IsDigraphRegular}~$H~k$ yields $\texttt{dOut}\,H\,v=k$ while
+$\texttt{dOut}\,\varnothing\,v=0$ by definition of \texttt{dOut}, forcing $k=0$,
+which contradicts $1\le k$. Hence there is no such $H$ at all, and the final
+Hamilton-decomposition requirement holds vacuously.
+
+\paragraph{Remarks.}
+No looplessness, expander, regularity-partition or cluster-size hypothesis is used;
+they merely place the parameters in the regime in which the statement is stated.
+The card isolates the purely bookkeeping case $r\le(\delta_0/2)n$ of the split of
+\texttt{BlowupAbsorberCoreStatement}, and its proof is entirely self-contained.
