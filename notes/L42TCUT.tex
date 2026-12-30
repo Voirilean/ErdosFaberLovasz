@@ -1,0 +1,100 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Card L42TCUT: the cut condition for Lemma 4.2 (true form)}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+
+The card proves
+\texttt{ErdosFaberLovasz.Specs.L42TCutAux.Lemma42CutStatement}:
+for parameters $0<\varepsilon,\beta,\alpha',\alpha<1$ satisfying
+\[
+100\varepsilon\le\beta,\quad 100\beta\le\alpha',\quad 100\alpha'\le\alpha,\quad
+2\alpha'\le 1-\alpha,\quad 100\varepsilon\le\alpha\beta ,
+\]
+there is $n_0\ge3$ such that for all $n\ge n_0$, all finite sets $A,B$ with
+$|A|=|B|=n$, all $D\subseteq A\times B$ which are
+$(\varepsilon,\beta+\varepsilon)$-superregular as a pair $(A,B)_D$, all
+$\kappa\in\mathbb N$ with $|\kappa-(1-\alpha)\beta n|\le1$, and all
+$m^+:A\to\mathbb N$, $m^-:B\to\mathbb N$ bounded by $\alpha'\beta n$ with
+$\sum_A m^+=\sum_B m^-$, one has $m^+_a\le\kappa$, $m^-_b\le\kappa$, and
+for all $S\subseteq A$, $T\subseteq B$:
+\[
+\sum_{a\in S}(\kappa-m^+_a)+\sum_{b\in T}(\kappa-m^-_b)
+\ \le\ \sum_{a\in A}(\kappa-m^+_a)+e_D(S,T).
+\]
+This is exactly the max-flow/min-cut feasibility condition used in the proof
+of Lemma 4.2 of Osthus--Staden (arXiv:1206.2810), in the form of Lemma 16 of
+K\"uhn--Osthus--Treglown (arXiv:0908.3411).  The formal proof is contained in
+\texttt{Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/True/L42TCUT/Main.lean}
+as \texttt{...L42TCUT.cut\_statement}.
+
+\section*{Proof outline (network cut verification)}
+
+Set $N=n$, $s=|S|$, $t=|T|$, and
+\[
+\mathrm{Deficit}:=\sum_{a\in S}(\kappa-m^+_a)+\sum_{b\in T}(\kappa-m^-_b)
+-\sum_{a\in A}(\kappa-m^+_a).
+\]
+The desired inequality is equivalent to $\mathrm{Deficit}\le e_D(S,T)$.
+Using $\sum_A m^+=\sum_B m^-$, equal sizes and $0\le m^\pm\le\alpha'\beta n$
+we obtain the algebraic estimate
+\[
+\mathrm{Deficit}\le (s+t-N)\kappa+\alpha'\beta N\min(N-s,N-t)
+\le (s+t-N)(1-\alpha)\beta N+|s+t-N|+\alpha'\beta N\min(N-s,N-t).
+\tag{$\star$}
+\]
+The second inequality uses $|\kappa-(1-\alpha)\beta N|\le1$.
+
+\begin{itemize}
+\item \textbf{Both sides large: $s,t\ge\varepsilon N$.}
+  $\varepsilon$-regularity of the pair gives $e_D(S,T)\ge(\beta-\varepsilon)st$.
+  An elementary quadratic estimate (Lemma \texttt{F\_bound}) shows, for
+  $x,u\in[0,1]$,
+  \[
+  (1-\alpha)(x+u-1)+\alpha'\min(1-x,1-u)\le(1-\alpha/2)\,xu .
+  \]
+  With $x=s/N$, $u=t/N$ this turns $(\star)$ into
+  $\mathrm{Deficit}\le\beta(1-\alpha/2)st+N$.  Since
+  $(\beta-\varepsilon)-\beta(1-\alpha/2)=\alpha\beta/2-\varepsilon\ge\alpha\beta/4$
+  and $st\ge\varepsilon^2N^2$, the choice $4\le\alpha\beta\varepsilon^2N$
+  yields $\beta(1-\alpha/2)st+N\le(\beta-\varepsilon)st\le e_D(S,T)$.
+
+\item \textbf{Small side, e.g. $s<\varepsilon N$.}  Put $q=N-t=|B\setminus T|$.
+  The vertex out-degree bound of superregularity gives
+  $e_D(S,B)\ge s\beta N$, while $e_D(S,B\setminus T)\le s q$, so
+  $e_D(S,T)\ge s\beta N-sq$; also $e_D(S,T)\ge0$.  Hence
+  $e_D(S,T)\ge\max\{0,s\beta N-sq\}$.  A real-arithmetic case analysis
+  (\texttt{small\_side\_bound}: cases $q=N$, $q\le\beta N$ and $q>\beta N$)
+  shows that the right-hand side of $(\star)$, rewritten as
+  $(s-q)(1-\alpha)\beta N+|s-q|+\alpha'\beta Nq$, is at most
+  $\max\{0,s\beta N-sq\}$ for all large $N$ (concretely one needs
+  $1\le\alpha\beta N$ and $3\le\beta N(1-\alpha)$).
+  The case $t<\varepsilon N$ is symmetric, using in-degrees of $T$ and
+  $e_D(A,T)\ge t\beta N$ together with $e_D(A\setminus S,T)\le (N-s)t$.
+\end{itemize}
+
+The existential threshold $n_0$ is chosen as a natural number dominating
+\[
+\frac4{\alpha\beta\varepsilon^2}+\frac3{(1-\alpha)\beta}+\frac1{\alpha\beta}+3,
+\]
+which simultaneously handles the non-truncation of $\kappa-m^\pm$,
+$(\star)$ and the large-side and small-side estimates.
+
+\section*{Formalization notes}
+
+The Lean development provides the auxiliary lemmas for \texttt{pairArcCard}
+(additivity in the right argument, decomposition into singleton sums, the
+trivial bound by $|S||T|$), the out-/in-degree lower bounds from
+superregularity, and the $\varepsilon$-regularity bound
+$e_D(X,Y)\ge(\beta-\varepsilon)|X||Y|$ (reusing
+\texttt{Impl.Thm39MergeL45.SuperregMerge.pairArcCard\_ge\_of\_regular}).
+All numeric inequalities are proved over $\mathbb R$ in separate lemmas
+(\texttt{F\_bound}, \texttt{small\_side\_qN}, \texttt{small\_side\_qle},
+\texttt{small\_side\_qgt}, \texttt{small\_side\_bound}).  The final statement
+is obtained by casting the real inequality back to $\mathbb N$.  The
+development contains no \texttt{sorry}, no auxiliary axioms and passes the
+project's axiom audit.
+
+\end{document}
