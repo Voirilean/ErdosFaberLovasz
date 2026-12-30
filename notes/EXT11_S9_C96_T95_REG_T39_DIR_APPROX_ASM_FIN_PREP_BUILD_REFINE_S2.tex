@@ -1,0 +1,19 @@
+\section*{Card \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_APPROX\_ASM\_FIN\_PREP\_BUILD\_REFINE\_S2}}
+
+\subsection*{Target Statement}
+Prove \texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSliceStages.PrepSliceAssembleStage}, corresponding to the counting trim and reservoir packaging step of Sections~5.2--5.3 in Osthus--Staden (``Approximate Hamilton decompositions of robustly expanding regular digraphs'', \emph{SIAM J. Discrete Math.} 2013).
+
+\subsection*{Proof Summary}
+Given $\eta \in (0, 1)$ and a slice family $F : \texttt{PrepSliceFamily}\ V\ D\ r\ \eta\ P\ L_{\min}\ m_{\min}$ with $N > 0$ pairwise edge-disjoint slices of common even cluster size $m \ge \max(3, m_{\min})$, $\mathrm{kap} > 0$, $(1 - \eta) r \le N \cdot \mathrm{kap}$, and $\mathrm{kap} \le \eta r$:
+\begin{enumerate}
+  \item Set $r_p := \lceil (1 - \eta) r / \mathrm{kap} \rceil$. Since $(1 - \eta) r > 0$ and $\mathrm{kap} > 0$, we have $0 < r_p$. From $(1 - \eta) r / \mathrm{kap} \le N$, we obtain $r_p \le N$.
+  \item By definition of ceiling, $(1 - \eta) r \le r_p \cdot \mathrm{kap}$, and from $r_p < (1 - \eta) r / \mathrm{kap} + 1$ together with $\mathrm{kap} \le \eta r$, we get $r_p \cdot \mathrm{kap} < (1 - \eta) r + \mathrm{kap} \le r$, hence $r_p \cdot \mathrm{kap} \le r$.
+  \item Restrict the $N$ slices along $\texttt{Fin.castLE}\ (r_p \le N)$ to obtain $r_p$ pairwise edge-disjoint slices forming a \texttt{PrepCore}.
+  \item Transfer the five thin reservoir digraphs ($H_0^+, H_0^-, H_1^+, H_1^-, H_2$) along with their disjointness, superregularity, and $\varepsilon$-regularity properties via the same index restriction to form a \texttt{PrepReservoir}.
+\end{enumerate}
+
+\subsection*{Formalization}
+Implemented in
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Approx.Assembly.Core.Construct.Fin.Prep.Build.Refine.Asm.Main.prep\_slice\_assemble\_stage}
+by delegating directly to the already-verified mainline proof
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.KO.Approx.Final.Construct.Prep.Slice.Assemble.Main.prep\_slice\_assemble\_stage}.
