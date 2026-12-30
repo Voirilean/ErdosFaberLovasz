@@ -1,0 +1,41 @@
+\section*{Section 5.10 of Osthus--Staden (Fixed Kits): \texorpdfstring{$\kappa$}{kappa}-Regular Slices and Reserved Digraphs}
+
+This note documents the proof of \texttt{SliceChain} in
+\texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5Balanced}.
+
+\subsection*{Parameter Instantiation}
+We fix $\tau = 1/2$ and a concrete valid hierarchy \texttt{stdParams : ReadyParams}:
+$p = 10^{10}$, $\beta_1 = 1/40000$, $\mathrm{redB} = 1$,
+$\varepsilon_B = (10^{-16})^{12}$ (so $\varepsilon_B^{1/12} = 10^{-16}$),
+$d_S = 1/80000$, $\varepsilon_S = 1/8000000$, $\alpha_{42} = 1/2$, $\alpha_{42}' = 1/200$.
+All inequalities in \texttt{ReadyParams.Valid} hold by elementary arithmetic, including
+$2\sqrt{\beta_1 / p} \le \varepsilon_S$.
+We choose $m_0 = \max(m_{0,37}, m_{0,36}, m_{0,42}, 10^9)$ so that for all $m \ge m_0$,
+$\mathrm{redB} \le \alpha_{42}' \hat{\beta} m$ and $\mathrm{redB} \le \kappa$.
+
+\subsection*{Slice Construction}
+Given a \texttt{BalancedCert} $c$ with $m \ge m_0$:
+\begin{enumerate}
+  \item \textbf{Pair splitting (Lemma 3.7(ii)):} For each slice $i$ and cluster $j$,
+    we split the $(\varepsilon_B, \beta_1)$-superregular pair
+    $(G_i \setminus R_i)[\mathrm{cl}_j, \mathrm{cl}_{\sigma j}]$ into two edge-disjoint
+    spanning subdigraphs $H_{3,i,j}$ (with density $d_S$) and $\mathrm{Rem}_{i,j}$
+    (with density $\beta_1 - d_S = \hat{\beta} + \varepsilon_B^{1/12}$), both with error
+    $\varepsilon_B^{1/12}$.
+  \item \textbf{Stability of $H_{3,i}$ (Proposition 3.6(ii)):} Setting
+    $H_{3,i} = \bigcup_j H_{3,i,j}$, pairwise disjointness of clusters implies
+    $H_{3,i}[\mathrm{cl}_j, \mathrm{cl}_{\sigma j}] = H_{3,i,j}$. Deleting at most
+    $\beta_1 m / p$ arcs per vertex preserves $(2\sqrt{\beta_1/p}, d_S)$-superregularity,
+    hence $(\varepsilon_S, d_S)$-superregularity by monotonicity.
+  \item \textbf{Prescribed degree complements (Lemma 4.2):} On each remainder pair
+    $\mathrm{Rem}_{i,j}$, setting $m^+(a) = d_{R_i}^+(a)$ and $m^-(b) = d_{R_i}^-(b)$
+    satisfies the degree cap $\le \alpha_{42}' \hat{\beta} m$ and total balance by
+    \texttt{hBal}. Lemma 4.2 produces $H_{i,j} \subseteq \mathrm{Rem}_{i,j}$ whose union
+    with $R_i$ forms a $\kappa$-regular spanning subdigraph $G_i^* = R_i \cup \bigcup_j H_{i,j}$
+    disjoint from every $H_{3,i'}$. Because non-red arcs of $G_i$ never touch
+    $\mathrm{exc}_i$, \texttt{hRed0} transfers verbatim from $G_i$ to $G_i^*$.
+  \item \textbf{1-factor decomposition (Proposition 4.3 fixed):} Viewing the simple
+    loopless $\kappa$-regular digraph $G_i^*$ as a $\{0,1\}$-valued multidigraph and
+    applying \texttt{Proposition43FixedStatement} decomposes $G_i^*$ into $\kappa$
+    edge-disjoint 1-factors.
+\end{enumerate}
