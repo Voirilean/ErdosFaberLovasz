@@ -277,6 +277,7 @@ import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSliceStages
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1Stages
 import ErdosFaberLovasz.Specs.Thm39DirKoTrueAux
 import ErdosFaberLovasz.Specs.Thm39DirKoTrueRefineKit
+import ErdosFaberLovasz.Specs.Thm39DirKoTrueS5Stages
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
 import ErdosFaberLovasz.Specs.Thm39MergeT46FacAux
 import ErdosFaberLovasz.Specs.Thm39OrientAux
