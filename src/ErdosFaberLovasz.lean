@@ -198,6 +198,7 @@ import ErdosFaberLovasz.Specs.Thm39AbsorbSmallAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallSetupAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallSetupHamAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbSmallTauCoreAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbTauCoreStepsAux
 import ErdosFaberLovasz.Specs.Thm39Aux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5
