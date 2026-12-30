@@ -1,0 +1,57 @@
+\section{Sections 5.1--5.2 (Osthus--Staden): analytic core without the Ore--Ryser inequality}
+
+\paragraph{Target.}
+We prove \texttt{ErdosFaberLovasz.Specs.SecFiveFinPrepRefineCoreSplit.AnalyticCoreStatement}
+via \texttt{analytic\_core\_statement} in
+\texttt{...Prep.Build.Refine.Stage.AsmAnalytic.Main}, with the elementary
+monotonicity and support-cardinality lemmas in \texttt{AsmAnalytic.Helpers}.
+The result is the analytic half of Sections 5.1--5.2 of D.~Osthus and K.~Staden,
+\emph{Approximate Hamilton decompositions of robustly expanding regular digraphs},
+arXiv:1206.2810: the degree-form diregularity partition of Lemma~3.3, the reduced
+high-density outexpander of Lemma~3.5, the cleaned $\varepsilon_0$-regular
+subdigraph $G'\subseteq D$ with pair-density $\mathrm{capShift}(P,\varepsilon_0)+P.\beta_1$,
+the support semidegree bounds of Lemma~3.4, and the bounded cluster count
+$C\cdot k\le M_{\mathrm{cl}}$.
+
+\paragraph{Proof outline.}
+Given a good parameter tuple $P$ (\texttt{GoodS5Params}), natural thresholds
+$L_{\mathrm{req}}, M_{\mathrm{req}}, C$ with $C\ge 1$, and
+$\varepsilon_0\in(0,P.\beta_1/100]$:
+\begin{enumerate}
+\item Put $d' := 2\,\mathrm{resRho}_0(P)+2\,\mathrm{resRho}_1(P)+P.d_{H2}+\varepsilon_0+P.\beta_1
+  = 12(P.\beta_2-\mathrm{eps12}(P.\varepsilon_{\mathrm{bal}}))+P.d_{H2}+\varepsilon_0+P.\beta_1$
+  and let $S:=P.\beta_1+P.\beta_2+P.d_{H3}+P.\varepsilon_{\mathrm{bal}}+P.\varepsilon_S
+  +P.d_{H2}+P.\varepsilon_{H2}+P.\alpha'_{42}+P.\alpha_{42}$.
+  From the sum bound of \texttt{GoodS5Params} and $P.d_{H3}+P.\beta_2\le P.\beta_1$ we get
+  $d'\le 9S\le 9\alpha\nu/1000$, hence $d'\le \alpha/100$ and $20d'\le\nu$
+  (using $\nu<1$).
+\item Fix the regularity error
+  $\varepsilon := \min(\varepsilon_0,\,d'/100,\,\nu^2/200,\,1/100)>0$. Then
+  $\varepsilon\le\varepsilon_0$, $100\varepsilon\le d'$ and $200\varepsilon\le\nu^2$.
+\item By the fixed regularity kit Lemma~3.5 (\texttt{regularity\_kit\_fixed.2.1})
+  applied with $(\varepsilon,d,d',\nu,\tau)=( \varepsilon,d',d',\nu,\tau')$ there is
+  $M_0\ge 1$ such that every $M'\ge M_0$ admits $n_0^{(3.5)}$ for which
+  $\mathrm{reducedHighGraph}\,\varepsilon\,d'\,P_{\mathrm{part}}\,G'$ is a robust
+  $(\nu/4,3\tau')$-outexpander, hence a robust $(P.\nu_R,P.\tau_R)$-outexpander
+  because $4P.\nu_R\le\nu$ and $3\tau'\le P.\tau_R$.
+\item Choose $M' := \max(3,L_{\mathrm{req}},\lceil 3/P.\alpha_R\rceil,M_0)$ and apply
+  the degree-form diregularity lemma Lemma~3.3 (\texttt{regularity\_kit\_fixed.1})
+  with error $\varepsilon$ and parameter $d'$. This yields an equal partition
+  $(L,m,P_{\mathrm{part}})$ with $M'\le L\le M$ and a cleaned digraph $G'\subseteq D$ such
+  that every off-diagonal pair is $\varepsilon$-regular with density $0$ or $\ge d'$,
+  $G'$ has no arcs inside a cluster, and each vertex loses at most
+  $(d'+\varepsilon)n$ in- and out-degree relative to $D$.
+\item Since $D$ is $r$-regular with $r\ge\alpha n$, the clusters cover
+  $(1-\varepsilon)n\ge 98n/100$ vertices, $L\ge 3$, $L\ge L_{\mathrm{req}}$, and
+  the double counting of \texttt{reduced\_min\_semidegree} (Lemma~3.4, from
+  \texttt{Thm39MergeT46.Fac.RightShift}) gives
+  $(\alpha/2)\,L\le d^{\mathrm{out}},d^{\mathrm{in}}$ of
+  $R_{\mathrm{red}}=\mathrm{reducedHighGraph}\,\varepsilon\,d'\,P_{\mathrm{part}}\,G'$;
+  since $P.\alpha_R\le\alpha/2$ this yields the semidegree bound
+  $P.\alpha_R L\le d^{\mathrm{out}},d^{\mathrm{in}}$.
+\item Choosing the final threshold $n_0$ large enough that
+  $n\ge 2 M M_{\mathrm{req}}$ and $n\ge 2 C M^2$ (together with $n_0^{(3.3)}$ and
+  $n_0^{(3.5)}$) gives $M_{\mathrm{cl}}=m\ge M_{\mathrm{req}}$ and $C L\le m$,
+  while $P.\alpha_R L\ge P.\alpha_R M'\ge 3$ gives the support degree bounds $3$.
+  This assembles the \texttt{PrepCoreAnalytic} record.
+\end{enumerate}
