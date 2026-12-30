@@ -1,0 +1,18 @@
+\section{Proof Architecture for \texttt{EFL\_CORE\_HARD\_CYCLE\_ONE}}
+
+This note documents the Lean 4 formalization of \texttt{SingleParityCycleAbsorberStatement} (K\"uhn--Osthus \S10, single-layer parity-extended cycle absorber for $1$-regular pure cyclic blow-ups) under
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Hard.Cycle.One}.
+
+\subsection{Module Breakdown}
+\begin{enumerate}
+  \item \texttt{LowerSuperreg.lean}: Regularity and superregularity inheritance after deleting bounded-semidegree subdigraphs, plus K\"onig--Hall perfect matching and bipartite matching extraction in $(\varepsilon, \ge d)$-superregular pairs.
+  \item \texttt{Antipodal.lean}: Pure cyclic blow-up cluster indexing (\texttt{cycShift}, \texttt{cycDistPos}, \texttt{cycPred}) and antipodal / interval arithmetic on $\mathrm{Fin}\,L$.
+  \item \texttt{SwitchAlgebra.lean}: Permutation-graph $1$-factor algebra, $C_4$-switch and parity-switch cycle-merging identities on $\mathrm{Equiv.Perm}\,V$.
+  \item \texttt{ReducedWalk.lean}: Bounded-length directed walks in the reduced robust $(\nu/2, 2\tau)$-outexpander $R$ avoiding small forbidden cluster sets.
+  \item \texttt{V0Skeleton.lean} and \texttt{V0SkeletonBuild.lean}: Construction of a vertex-disjoint directed path system $P_{V_0} \subseteq D_{\mathrm{avail}}$ covering every exceptional vertex $v \in V_0$, with endpoints placed in prescribed non-forbidden clusters.
+  \item \texttt{HamiltonClose.lean}: Completion of a path system plus cyclic cluster matchings into a single directed Hamilton cycle $C$ using $R$-walks and the cycle-merging lemma (\texttt{Thm39MergeL45}).
+  \item \texttt{PathSwitch.lean}: Embedding of prescribed $C_4$-switch slots and parity-switch gadgets along a directed Hamilton cycle with controlled cluster vertex usage.
+  \item \texttt{C4Chain.lean}: Construction of $T = 2 N_{\mathrm{half}} + 2$ consecutive cluster layers carrying disjoint $C_4$-chunk pairs that connect all $m$ vertices of the exit cluster into a single cycle upon switching.
+  \item \texttt{LayerBuild.lean}: Assembly of a single layer absorber $P_k = L_k \cup \mathrm{Sw}_k \subseteq D_{\mathrm{avail}}$ for a contiguous cluster interval $I_k$ of length $\mathrm{len}_k$, achieving out-degree $3T$ on $V_c(i)$ and in-degree $3T$ on $V_c(i+1)$ for $i \in I_k$, degree $3T+1$ elsewhere (including $V_0$), and absorbing every $1$-regular pure cyclic blow-up $F_k$ supported on $I_k$ into $3T+1$ edge-disjoint directed Hamilton cycles.
+  \item \texttt{Main.lean}: Monotonicity of \texttt{IsSuperregularBlowupSetup} in $\varepsilon$, balanced partition of $\mathrm{Fin}\,L$ into $K = \max(2, \lceil 6/\nu \rceil)$ contiguous intervals $I_0,\dots,I_{K-1}$, sequential extraction of $K$ arc-disjoint layer absorbers $P_0,\dots,P_{K-1}$ avoiding $Q'$, verification of \texttt{IsV0Biregular} with $c = K(3T+1)-1$, and decomposition of $P \cup F$ into $c+1 = K(3T+1)$ directed Hamilton cycles.
+\end{enumerate}
