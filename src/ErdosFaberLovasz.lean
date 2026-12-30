@@ -202,6 +202,7 @@ import ErdosFaberLovasz.Specs.Thm39AbsorbTauCoreStepsAux
 import ErdosFaberLovasz.Specs.Thm39Aux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5
+import ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5Balanced
 import ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5Stage
 import ErdosFaberLovasz.Specs.Thm39DirApproxAux
 import ErdosFaberLovasz.Specs.Thm39DirAux
