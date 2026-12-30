@@ -222,6 +222,7 @@ import ErdosFaberLovasz.Specs.SecFiveFinPrepPack
 import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardCycleAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardStepsAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbKOAux
