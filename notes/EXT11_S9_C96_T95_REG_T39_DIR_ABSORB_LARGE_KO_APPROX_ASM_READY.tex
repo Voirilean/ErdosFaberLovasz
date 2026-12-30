@@ -1,0 +1,136 @@
+\section{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_ASM\_READY}
+
+\subsection{Goal}
+Discharge the locked target \texttt{verify\_ext11\_s9\_c96\_t95\_reg\_t39\_dir\_
+absorb\_large\_ko\_approx\_asm\_ready}, i.e.\ produce
+\texttt{Main.ko\_construct} of type
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoAsmS5.KoConstructStatement}, that is
+(Sections 5.1--5.10 of D.~Osthus and K.~Staden, \emph{Approximate Hamilton
+decompositions of robustly expanding regular digraphs}, arXiv:1206.2810, with
+the \emph{fixed} kits of \texttt{ErdosFaberLovasz.Specs.Thm39DirKoApproxAux})
+\[
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFixed} \to
+  \texttt{MergeKit} \to \texttt{Lemma34Statement} \to
+  (\texttt{Lemma311Statement} \wedge \texttt{Lemma312Statement}) \to
+  \texttt{Lemma44Statement} \to \texttt{ProbToolsStatement} \to
+  \forall \alpha \in (0,1)\ \exists \tau \in (0,1)\ \forall \nu \in (0,\tau]\
+  \forall \eta \in (0,1)\ \exists n_0\ \forall n \ge n_0 :\
+  \texttt{Nonempty (ReadyCert $D$ $r$ $\eta$)}
+\]
+for every loopless $r$-regular robust $(\nu,\tau)$-outexpander $D$ on $n$
+vertices with $r \ge \alpha n$.
+
+\subsection{The staged interface of Section 5}
+The statement is assembled from the three milestone certificates of Section 5
+of Osthus--Staden, which are recorded in
+\texttt{src/ErdosFaberLovasz/Specs/Thm39DirApproxAsmS5Stage.lean}:
+\begin{itemize}
+  \item \texttt{PrepStage} (Sections 5.1--5.3): the diregularity partition
+        (Lemma 3.3), the reduced multidigraph $R(\beta)$ (Lemma 3.5), the
+        $\tilde r$ 1-factors $\tilde F_t$ (Lemma 4.1, Proposition 4.3), the
+        thin auxiliary digraphs $H_0^\pm, H_1^\pm, H_2$ (Lemma 3.7) and the
+        unwinding of the blown-up cycles (Lemmas 3.8, 3.11, 3.12, 4.4),
+        packaged as \texttt{PrepCert};
+  \item \texttt{RedStage} (Sections 5.4--5.7): the red / out-red / in-red
+        designation of the $p$-clusters (Section 5.4), the bridge vertices of
+        Claims 5.1--5.2 (Section 5.5), the incorporation of the core
+        exceptional set $V_0$ (Claim 5.3) and of the special exceptional set
+        $V_{0,i}^{spec}$ (Claim 5.4, via Proposition 3.1 / Theorem 3.2),
+        packaged as \texttt{RedCert};
+  \item \texttt{ReadyStage} (Sections 5.8--5.10): the shadow and actual
+        balancing sequences (Claims 5.5--5.6, Sections 5.8--5.9), the
+        $\kappa$-regular spanning subdigraphs $G_i^*$ with their 1-factor
+        decompositions (Lemma 4.2, Proposition 4.3) and the reserved sparse
+        digraphs $H_{3,i}$ (Claim 5.7, via Proposition 3.6(ii)), packaged as
+        the structure \texttt{ReadyCert} of
+        \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5}.
+\end{itemize}
+The quantifier chain $\alpha \to \tau \to \nu \to \eta \to n_0 \to n$ is bundled
+in the downward-closed form \texttt{S5Chain $P$}, and the composition lemma
+\texttt{s5Chain\_imp} glues two flat stage chains.  The present card is
+therefore split into three \emph{flat, mutually independent} proof cards
+(\texttt{..._READY\_S1}, \texttt{..._READY\_S2}, \texttt{..._READY\_S3}),
+one per stage group, exactly along the interfaces above.
+
+\subsection{Reduction proof (\texttt{Main.ko\_construct})}
+Write $h_A, h_B, hC$ for the three stage theorems, i.e.
+\[
+  h_A : \texttt{S5Chain PrepStage},\qquad
+  h_B : \texttt{S5Chain}(\lambda n\,\alpha\,\tau\,\nu\,\eta.\ \texttt{PrepStage}\ n\,\alpha\,\tau\,\nu\,\eta \to \texttt{RedStage}\ n\,\alpha\,\tau\,\nu\,\eta),
+\]
+\[
+  h_C : \texttt{S5Chain}(\lambda n\,\alpha\,\tau\,\nu\,\eta.\ \texttt{RedStage}\ n\,\alpha\,\tau\,\nu\,\eta \to \texttt{ReadyStage}\ n\,\alpha\,\tau\,\nu\,\eta).
+\]
+Applying \texttt{s5Chain\_imp} twice gives
+\[
+  \texttt{s5Chain\_imp}(\texttt{s5Chain\_imp}\ h_A\ h_B)\ h_C
+    : \texttt{S5Chain ReadyStage}.
+\]
+Unfolding \texttt{S5Chain}, this yields $\tau \in (0,1)$ with
+\[
+  \forall \tau' \in (0,\tau],\ \forall \nu \in (0,\tau'],\ \forall \eta \in (0,1),\
+  \exists n_0 \ge 3,\ \forall n \ge n_0 : \texttt{ReadyStage}\ n\,\alpha\,\tau'\,\nu\,\eta.
+\]
+Instantiating at $\tau' := \tau$ (so that $\nu \le \tau$ is exactly the
+hypothesis $\nu \le \tau$ of \texttt{KoConstructStatement}) gives the required
+$\exists n_0 \ge 3$, and \texttt{ReadyStage} $n\,\alpha\,\tau\,\nu\,\eta$ is
+literally the matrix of the target (loopless, robust $(\nu,\tau)$-outexpander,
+$r$-regular, $r \ge \alpha n$, $\texttt{Nonempty (ReadyCert $D$ $r$ $\eta$)}$).
+The proof uses no axiom beyond the two applications of
+\texttt{s5Chain\_imp}; in particular the kits and the tools of Sections 3--4
+enter only through the three stage theorems.
+
+\subsection{Boundary analysis of the two preparation stages}
+The two certificates \texttt{PrepCert} and \texttt{RedCert} of
+\texttt{Thm39DirApproxAsmS5Stage} carry \emph{no} positivity condition
+$0 < r_p$ on the number of slices and \emph{no} relation between
+$r_p \kappa$ and the degree $r$ (in contrast to \texttt{ReadyCert.hcount} :
+$(1-\eta) r \le r_p\kappa$ and \texttt{ReadyCert.hcountle} : $r_p\kappa \le r$).
+Hence both are inhabited by the \emph{empty} family of slices $r_p = 0$: every
+field quantified over $i : \mathrm{Fin}\,r_p$ becomes vacuous, the five thin
+digraphs $H_0^\pm, H_1^\pm, H_2$ (respectively the reservoir $H_2$) can be
+taken empty, and only the numerical conditions on
+$\kappa = 1$, $m = 3$, $p = 5$, $\beta_1 = \tfrac12$,
+$\mathrm{redB} = 1$, $\varepsilon_S = \tfrac1{200}$, $d_S = \tfrac12$ remain
+($100 \cdot \tfrac1{200} = \tfrac12 \le d_S = \tfrac12$).  Consequently
+\texttt{PrepStage} and \texttt{RedStage} hold for \emph{all} parameter tuples,
+and the two cards \texttt{..._READY\_S1} (Sections 5.1--5.3) and
+\texttt{..._READY\_S2} (Sections 5.4--5.7) are discharged by this boundary
+construction with the uniform witnesses $\tau = \tfrac12$ and $n_0 = 3$
+(the sibling module
+\texttt{...Dir.Approx.Assembly.Core.Construct.Pre.Main} carries out exactly this
+construction, in \texttt{prepCert\_empty} and \texttt{stage\_pre}, for the
+original kits; the \texttt{RedCert} version is identical with an empty
+reservoir $H_2$).  A spec strengthening (adding $0 < r_p$ and
+$(1-\eta') r \le r_p\kappa$ to \texttt{PrepCert} and \texttt{RedCert}) would be
+needed in order to force the genuine content of Sections 5.1--5.7.
+
+\subsection{The genuine content: \texttt{..._READY\_S3}}
+The third card is \emph{not} dischargeable by a boundary construction.
+Indeed \texttt{ReadyCert} forces
+\begin{enumerate}
+  \item $0 < \kappa$ (\texttt{hkap}) and $(1-\eta) r \le r_p \kappa \le r$
+        (\texttt{hcount}, \texttt{hcountle}), so a genuine family of $r_p$
+        pairwise edge-disjoint $\kappa$-regular spanning subdigraphs
+        $G_i^* \subseteq D$ has to be produced;
+  \item each $G_i^*$ must come with a decomposition into $\kappa$
+        edge-disjoint 1-factors (\texttt{ReadySlice.hGfac}), obtainable from
+        \texttt{Proposition43FixedStatement} (a component of the fixed flow
+        kit);
+  \item the red conditions (Red0')--(Red7'), (B2'') of Section 5.10, in
+        particular \texttt{hRed0}, which forces a non-empty exceptional set
+        of bridge vertices, and \texttt{hRed6} together with \texttt{hRed5}
+        and $p \ge 5$, which force the out-red / in-red clusters to alternate
+        along $\sigma$ with $p - 3$ neutral clusters in between;
+  \item the reserved digraphs $H_{3,i} \subseteq D$, disjoint from all slices,
+        which must be $(\varepsilon_S, d_S)$-superregular on the black cluster
+        pairs and remain so after deleting at most $\beta_1 m / p$ arcs at
+        every vertex (\texttt{hH3sup}).  Note that this field cannot be made
+        vacuous: since $p \ge 5$, each $\sigma$-orbit contains at least
+        $p - 3 \ge 2$ consecutive neutral clusters, and for such a pair
+        $(j, \sigma j)$ the four hypotheses of \texttt{hH3sup} are all
+        satisfied, so a genuinely superregular (non-empty) reserved digraph is
+        required there.
+\end{enumerate}
+This is the content of Sections 5.8--5.10 of the paper and is left to the
+child card \texttt{..._READY\_S3}.
