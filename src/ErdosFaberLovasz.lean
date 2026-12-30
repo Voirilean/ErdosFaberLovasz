@@ -224,6 +224,7 @@ import ErdosFaberLovasz.Specs.Sec11Cases
 import ErdosFaberLovasz.Specs.Sec8Aux
 import ErdosFaberLovasz.Specs.SecFiveFinPrepMultSplit
 import ErdosFaberLovasz.Specs.SecFiveFinPrepPack
+import ErdosFaberLovasz.Specs.SecFiveFinPrepRefineStageKit
 import ErdosFaberLovasz.Specs.SecFiveFinPrepRefineUncond
 import ErdosFaberLovasz.Specs.SecFiveFinPrepSliceStage
 import ErdosFaberLovasz.Specs.Thm39AbsorbAux
