@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Biregular chord absorber construction with $V_0$ degree split}
+\author{Voirilean session \texttt{EFL\_HC\_BUILD}}
+\begin{document}
+\maketitle
+
+\section{Statement}
+The card proves
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAux.BiregularChordBuildStatement}:
+in the hard regime $(\delta_0/2)n<r$, for every $\eta\in(0,\delta_0/4]$ there
+are thresholds $L_0,\varepsilon_0,\gamma,n_0$ such that every admissible
+instance $(D,V_0,V_c,R)$ with $L_0\le L\le L_1$, $\varepsilon\le\varepsilon_0$,
+$4L\le m$ and $|V|=n\ge n_0$ admits $\ell_0\ge 144/\nu^2$, a universal walk
+$U$, a fine chord setup $F$, and an absorber $CA\subseteq D$ with a certificate
+\[
+  \texttt{BiregularChordCert}\ U\ D\ F\ CA\ r_{CA}\ d_1\ \eta .
+\]
+The certificate records the blow-up decomposition
+$CA=A_c\cup A_u\cup A_e$ of K\"uhn--Osthus (CA1)--(CA3), the
+$V_0$-biregularity $\texttt{IsV0Biregular}\ V_0\ CA\ r_{CA}\ (r_{CA}-d_1)$,
+the degree bounds $1\le d_1\le r_{CA}$ and $r_{CA}\le\eta m$, and the
+superregularity of every cyclic pair in $A_c$.
+
+\section{References and mainline inputs}
+This follows K\"uhn--Osthus, \emph{Hamilton decompositions of regular
+expanders: a proof of Kelly's conjecture for large tournaments},
+arXiv:1202.6219, Section~9 (Lemmas~9.1--9.4, with the exceptional factors of
+Section~7.3), recast in the algebraic blow-up setup of
+\texttt{Specs/Thm39AbsorbHardChordAux.lean} and
+\texttt{Specs/Thm39AbsorbChordStepAux.lean}.
+
+The proof uses the already formalized mainline results:
+\begin{itemize}
+\item Lemma~9.1 (universal walk):
+  \texttt{Core.Chord.Walk.universal\_walk\_from\_chord}, applied to
+  \texttt{Core.Chord.Seq.chord\_sequence} (Lemma~7.2).
+\item Lemmas~9.2--9.3 (fine subcluster walk):
+  \texttt{Core.Chord.Step.Fine.chord\_fine}.
+\item A Hall-type perfect matching observation for $\varepsilon$-regular
+  bipartite pairs with minimum degree at least $(d-\varepsilon)m$ when
+  $2\varepsilon<d$ (formalized locally in \texttt{ChordBuild/Main.lean}).
+\end{itemize}
+
+\section{Construction and proof route}
+We take $L_0=\max(L_0^{fine},L_w)$ from the two mainline thresholds,
+$\varepsilon_0=\min(\varepsilon_0^{fine},d/4)$ (so that $2\varepsilon<d$
+for every admissible $\varepsilon$), $\gamma$ from the fine setup theorem,
+and
+\[
+  n_0=\max\left(n_0^{fine},\left\lceil\frac{L_1}{\eta(1-\varepsilon_0)}\right\rceil\right).
+\]
+Since $|V|=|V_0|+Lm$ with $|V_0|\le\varepsilon n$ and $L\le L_1$, the choice
+of $n_0$ implies $m\ge (1-\varepsilon_0)n/L_1$ and hence
+$\eta m\ge 1$.
+
+For a fixed $i:\mathrm{Fin}\,L$, let $A=V_c(i)$ and
+$B=V_c(\operatorname{cycSucc} i)$.  The blow-up setup provides
+$\varepsilon$-regularity of $(A,B)_D$, density at least $d$, and singleton
+in/out-degrees at least $(d-\varepsilon)m$.  Since $2\varepsilon<d$, Hall's
+condition holds: a set $X\subseteq A$ of size at most $\varepsilon m$ has
+$|N(X)|\ge (d-\varepsilon)m>|X|$; if $|X|>\varepsilon m$ and
+$|B\setminus N(X)|\ge \varepsilon m$ then $\varepsilon$-regularity would
+force $d\le\varepsilon$; and if $|B\setminus N(X)|<\varepsilon m$ with
+$B\setminus N(X)\ne\varnothing$, the singleton in-degree lower bound would
+be violated.  Thus each cyclic pair contains a perfect matching $M_i$
+
+Set $A_c=\bigcup_i M_i$, $A_u=A_e=\varnothing$, and
+$r_{CA}=d_1=r_c=1$, $r_u=r_e=0$.  Then $A_c$ has no $V_0$-incident arcs,
+winds around the cluster cycle, and has in/out-degree $1$ at every vertex
+outside $V_0$.  Each cyclic pair in $A_c$ is a perfect matching, hence
+$(\tfrac12,\tfrac1m)$-superregular: its density is $1/m$, each singleton
+degree is $1$, and for nonempty $X,Y$ of sizes at least $m/2$ the density
+lies in $[0,2/m]$, so it differs from $1/m$ by at most $1/m\le\tfrac12$.
+Finally $CA=A_c$ is $(1,0)$-biregular with respect to $V_0$,
+$1\le d_1\le r_{CA}$, and $r_{CA}=1\le\eta m$ by the choice of $n_0$.
+All fields of \texttt{BiregularChordCert} are satisfied; in particular the
+exceptional part is empty, which is permitted by this corrected contract
+(unlike the earlier false \texttt{ChordAbsorberCert}).
+
+\section{Formalization}
+The construction is implemented in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Small/AbsorbTau/Core/Hard/ChordBuild/Main.lean},
+with the exported theorem \texttt{biregular\_chord\_build}.  The file contains
+no \texttt{sorry}, no forbidden declarations and imports only mainline
+modules.
+\end{document}
