@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Robust chord-subgraph factor and disjoint pure cyclic matching}
+\author{Voirilean session \texttt{EFL\_HC\_FACTOR}}
+\begin{document}
+\maketitle
+
+\section{Statement}
+The card proves
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordFactorAux.HardChordFactorStatement}:
+in every admissible hard-regime instance of the superregular blow-up setup
+(when \((\delta_0/2)n < r\)), for every density parameter \(\eta\in(0,\delta_0/4]\)
+there are a threshold \(\alpha_A>0\) and, for every \(0<\tau'\le\tau\), a
+robustness parameter \(0<\nu_A\le\tau'\) and \(n_0\) such that for every
+admissible \((D,V_0,V_c,R)\) with \(n\ge n_0\), \(\varepsilon\le\varepsilon_0\),
+\(L_0\le L\le L_1\) and \(4L\le m\), there exist
+\[
+  A\subseteq D,\qquad r_a,\qquad H_{\mathrm{base}}\subseteq D
+\]
+such that \(A\) is \(r_a\)-regular,
+\(1\le r_a\), \(\alpha_A n\le r_a\), \(r_a+1\le \eta m\), \(A\) is a robust
+\((\nu_A,\tau')\)-outexpander, \(H_{\mathrm{base}}\subseteq D\) is disjoint
+from \(A\), and \(H_{\mathrm{base}}\) is a \(1\)-regular pure \(V\setminus V_0\)
+cyclic blow-up over the cluster cycle \(V_c(i)\to V_c(\operatorname{cycSucc} i)\).
+
+This is the extraction step of K\"uhn--Osthus, \emph{Hamilton decompositions
+of regular expanders: a proof of Kelly's conjecture for large tournaments},
+arXiv:1202.6219, Lemma 11.2 / Theorem 1.2 (Sections~9 and~11), together with
+the robust outexpander subdigraph extraction of
+\texttt{RegExpanderSubdigraphStatement} (mainline module
+\texttt{Large/Sub/Main.lean}).
+
+\section{Proof route}
+\begin{enumerate}
+  \item \textbf{Smalls} Choose \(\varepsilon_0=\min(d/4,\delta_0/4)\), so every
+    admissible \(\varepsilon\) satisfies \(4\varepsilon\le d\).  Given \(L_1\ge7\)
+    and \(\eta\in(0,\delta_0/4]\), set
+    \[
+      \delta_R=\min\Big(\frac{\delta_0}{4},\;
+      \frac{\eta(1-\delta_0/4)}{2L_1},\;
+      \frac{d(1-\delta_0/4)}{4L_1}\Big),\qquad \alpha_A:=\frac{\delta_R}{4}.
+    \]
+    Since \(\delta_R\le\delta_0/4<\delta_0/2\) and \(r>(\delta_0/2)n\), the
+    extraction hypothesis \(\delta_R n<r\) holds.
+  \item \textbf{Regular robust outexpander extraction} Apply
+    \texttt{reg\_expander\_subdigraph} to \(D\) with parameters
+    \((\alpha,\nu,\tau,\delta_R,\tau')\), where \(\tau\le\alpha/8\le\alpha/2\).
+    It yields \(A\subseteq D\), \(r_a\in\mathbb N\) with \(A\) \(r_a\)-regular,
+    \((\delta_R/2)n\le r_a\le\delta_R n\), and \(A\) a robust
+    \((\nu_R,\tau')\)-outexpander with \(0<\nu_R\le\tau'\).
+    Then \(\alpha_A n\le r_a\), and \(1\le r_a\) for \(n\ge3\).
+  \item \textbf{Degree bounds for \(r_a\)} In the blow-up setup the clusters are
+    pairwise disjoint, disjoint from \(V_0\) and cover \(V\), so
+    \(n=|V_0|+Lm\).  Since \(|V_0|\le\varepsilon n\le(\delta_0/4)n\),
+    \[
+      (1-\delta_0/4)n \le (L_1)m .
+    \]
+    Hence \(r_a\le\delta_R n\le \eta m/2\) and \(r_a\le d m/4\).
+    Choosing \(n_0\ge 2L_1/(\eta(1-\delta_0/4))\) also gives \(\eta m\ge2\),
+    so \(r_a+1\le\eta m\).
+  \item \textbf{Residual Hall matching} For each cyclic pair
+    \((V_c i, V_c(\operatorname{cycSucc} i))\), let
+    \(E=(D\setminus A)\cap(V_c i\times V_c(\operatorname{cycSucc} i))\).
+    Every vertex of \(V_c i\) has \(E\)-outdegree at least
+    \((d-\varepsilon)m-r_a\ge dm/2>\varepsilon m\), and every vertex of
+    \(V_c(\operatorname{cycSucc} i)\) has \(E\)-indegree at least the same
+    bound, because \(A\) has in- and out-degree \(r_a\le dm/4\).
+    For a Hall violator \(X\subseteq V_c i\) with
+    \(|N_E(X)|<|X|\), set \(W=V_c(\operatorname{cycSucc} i)\setminus N_E(X)\),
+    so \(|X|+|W|>m\) and no \(E\)-arc joins \(X\) to \(W\).
+    \begin{itemize}
+      \item If \(|X|<\varepsilon m\) (or \(|X|\ge\varepsilon m\) and
+        \(|W|<\varepsilon m\)), pick a vertex of the small side: its
+        \(E\)-degree on the other side is bounded by the complementary size,
+        which is below \(\varepsilon m\), contradicting the lower bound
+        \(dm/2>\varepsilon m\).
+      \item If \(|X|,|W|\ge\varepsilon m\), \(\varepsilon\)-regularity of
+        \(D\) on \((V_c i,V_c(\operatorname{cycSucc} i))\) gives
+        \(e_D(X,W)\ge(d-\varepsilon)|X||W|\); all these arcs lie in \(A\), so
+        \(r_a\ge(d-\varepsilon)\max(|X|,|W|)\ge(d-\varepsilon)(|X|+|W|)/2
+        \ge (d-\varepsilon)m/2>dm/4\), contradicting \(r_a\le dm/4\).
+    \end{itemize}
+    Hall's marriage theorem yields a perfect matching \(M_i\subseteq D\setminus A\)
+    between \(V_c i\) and \(V_c(\operatorname{cycSucc} i)\) for every \(i\in\mathrm{Fin}\,L\).
+  \item \textbf{Assembly} Let \(H_{\mathrm{base}}=\bigcup_i M_i\).  Then
+    \(H_{\mathrm{base}}\subseteq D\), \(H_{\mathrm{base}}\) is disjoint from
+    \(A\), every arc winds around the cluster cycle, and -- using pairwise
+    disjointness of the clusters and the bijectivity of \(\operatorname{cycSucc}\)
+    -- every vertex outside \(V_0\) has out-degree and in-degree \(1\) in
+    \(H_{\mathrm{base}}\).  Hence \(H_{\mathrm{base}}\) is a \(1\)-regular pure
+    cyclic blow-up.
+\end{enumerate}
+
+\section{Formalization}
+The construction and the residual Hall estimate are implemented in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Small/AbsorbTau/Core/Hard/Chord/Factor/Main.lean},
+with exported theorem \texttt{factor\_exists}.  The file contains no
+\texttt{sorry}, no forbidden declarations, and imports only mainline modules
+(\texttt{Specs.Thm39AbsorbHardChordFactorAux}, \texttt{Specs.Thm39AbsorbLargeAux},
+\texttt{Specs.Thm39AbsorbChordAux}, \texttt{Large/Sub/Main.lean},
+\texttt{Core/Chord/Walk/Main.lean}, \texttt{SuperregMerge}).
+
+\end{document}
