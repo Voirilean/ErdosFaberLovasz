@@ -1,0 +1,74 @@
+\section{Split reduction for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_S1\_PREP}}
+
+The card target is
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1Stages.PrepBuildStage},
+the Sections 5.1--5.3 construction of D. Osthus and K. Staden,
+\emph{Approximate Hamilton decompositions of robustly expanding regular
+digraphs} (arXiv:1206.2810), with the corrected kits
+\texttt{RegularityKitFixed}, \texttt{FlowKitFix}, \texttt{MergeKit} and
+\texttt{AuxKitFix}.
+
+We split it into two flat independent proof cards, recorded in the new
+interface \texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSlice}:
+
+\begin{enumerate}
+\item \texttt{PrepMultiFromKits} (Section 5.1): the packed regularity skeleton
+  \texttt{PrepMultiSetupStatement} of
+  \texttt{ErdosFaberLovasz.Specs.SecFiveFinPrepPack} follows from the four kits.
+  Its content is the diregularity lemma (Lemma 3.3), the corrected degree
+  bounds (Lemma 3.4 fixed), the robust outexpander reduced digraph (Lemma 3.5),
+  the almost regular spanning sub-multidigraph (Lemma 4.1) and the
+  $1$-factorization of the remaining $r$-regular multidigraph (Proposition 4.3
+  fixed), yielding a partition into $k$ clusters of size $M_{\mathrm{cl}}$,
+  a reduced loopless robust $(\nu_R,\tau_R)$-outexpander $R_{\mathrm{red}}$,
+  a subdigraph $G'\subseteq D$ that is $\varepsilon_0$-regular on the pairs of
+  $R_{\mathrm{red}}$ with the pair-density capacity
+  $2\rho_0+2\rho_1+d_{H2}+\mathrm{mult}(j,j')\beta_1+\varepsilon_0
+  \le \mathrm{pairDensity}\,G'(\mathrm{cl}_0 j,\mathrm{cl}_0 j')$,
+  and $T$ 2-cycle-free permutations in $R_{\mathrm{red}}$ with cycles of
+  length at least $3$ and
+  $T\ge \frac{80}{100}\frac{(r/n)k}{(102/100)\beta_1}$.
+
+\item \texttt{PrepSliceStage} (Sections 5.2--5.3 after the carving): for a good
+  parameter tuple $P$ and prescribed $L_{\min},m_{\min}$ there is a threshold
+  $M_0$ such that every packed setup
+  $S:\mathrm{PrepPackedSetup}\;V\,D\,r\,P\,L_{\mathrm{req}}\,M_{\mathrm{req}}\,\varepsilon_{\mathrm{req}}$
+  with $L_{\mathrm{req}}\ge L_{\min}$, $M_{\mathrm{req}}\ge\max(M_0,m_{\min})$
+  and actual regularity error $S.\varepsilon_{\mathrm{reg}}\le
+  \mathrm{prepPackedEps}\,P$ yields a slice core
+  $\mathrm{PrepCore}\;V\,D\,r\,\eta\,P\,L_{\min}\,m_{\min}$ and a reservoir
+  $\mathrm{PrepReservoir}$.  The proof uses the corrected
+  Lemmas 3.8, 3.11, 3.12 and 4.4: uniform $2$-refinements transfer
+  (super)regularity to the $2p$-subclusters, the cyclic superregular extraction
+  Lemma 3.8 fixed and the unwindings Lemma 4.4 produce the $p$-cluster slices
+  with pairwise edge-disjoint $G_i$, the reduced digraph $R_{\mathrm{red}}$ and
+  the five auxiliary digraphs, and the arithmetic with
+  $\kappa=\lfloor(1-\alpha_{42})(\beta_2-\varepsilon^{1/12})\,m\rfloor$
+  gives $(1-\eta)r\le r_p\kappa\le r$ and $|\kappa-(1-\alpha_{42})
+  (\beta_2-\varepsilon^{1/12})m|\le 1$.
+
+The interface deliberately avoids the historically refuted
+\texttt{BlockSliceExtractionStatement}: coarse $\varepsilon_{\mathrm{reg}}$-regularity
+of a \texttt{PrepPackedSetup} does not imply superregularity of arbitrary
+subcluster pairs (deleting all out-arcs of a single vertex preserves
+regularity while destroying point-degree bounds).  The uniform refinement is
+therefore produced inside \texttt{PrepSliceStage}, exactly as in Section 5.3
+of the paper.
+
+The parent reduction in
+\texttt{Impl/\dots/Final/Construct/Prep/Main.lean} composes:
+\begin{enumerate}
+\item the mainline carving theorem
+  \texttt{prep\_carve\_from\_multi} (\texttt{PrepCarveFromMultiStatement},
+  Section 5.2) with the regularity error
+  $\varepsilon_{\mathrm{req}}=\mathrm{prepPackedEps}\,P$;
+\item the Section 5.1 child \texttt{PrepMultiFromKits} with
+  $L_{\mathrm{req}}=L_{\min}$ and
+  $M_{\mathrm{req}}=\max(\max M_0 M_{\mathrm{carve}})\,m_{\min}$;
+\item the Section 5.3 child \texttt{PrepSliceStage}.
+\end{enumerate}
+For every $n$ above the Section 5.1 threshold and every loopless $r$-regular
+robust $(\nu,\tau')$-outexpander $D$ with $r\ge\alpha n$ this produces a
+\texttt{PrepCore} together with a \texttt{PrepReservoir}, i.e.
+\texttt{PrepBuildStage}.  The reduction proof contains no \texttt{sorry} and
+imports no \texttt{Targets} module.
