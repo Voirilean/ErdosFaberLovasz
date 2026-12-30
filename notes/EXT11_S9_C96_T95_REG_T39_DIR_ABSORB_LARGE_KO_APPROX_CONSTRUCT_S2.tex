@@ -1,0 +1,11 @@
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_CONSTRUCT\_S2: Sections 5.9--5.10 (Osthus--Staden, corrected kits)}
+
+\subsection*{Target}
+We prove \texttt{ErdosFaberLovasz.Specs.Thm39DirKoFinalConstructStages.SliceStageFix}: given the corrected kits (\texttt{RegularityKitFixed}, \texttt{FlowKitFix}, \texttt{MergeKit}, \texttt{AuxKitFix}), a good parameter tuple $P : \texttt{S5Params}$, and a balanced certificate $\texttt{bal} : \texttt{BalCert}\, V\, D\, r\, \eta\, P\, m_{\min}$ with $m_{\min} \ge m_0(P)$, we construct a ready certificate $\texttt{ReadyCert}\, D\, r\, \eta$.
+
+\subsection*{Proof Overview}
+\begin{enumerate}
+  \item \textbf{Threshold selection.} Using Lemma~3.7(ii) with $K=2$ and densities $(d_{H_3}, \beta_2)$, Proposition~3.6(ii) with $(\varepsilon^{1/12}, d_{H_3}, \beta_1/p)$, and the fixed Lemma~4.2 (\texttt{Lemma42FixedStatement}, discharging the added regime condition $2\alpha'_{42} \le 1 - \alpha_{42}$ from $100\alpha'_{42} \le \alpha_{42} \le \tfrac12$), together with a gap threshold $m_{0,\mathrm{gap}}$ ensuring $\alpha'_{42}(\beta_2 - \varepsilon^{1/12}) m \le \kappa$, we obtain a uniform threshold $m_0(P)$.
+  \item \textbf{Per-pair carving and degree completion.} For each slice $S = \texttt{bal.slices}\, i$ and each cluster index $j$, Lemma~3.7(ii) splits the superregular pair $(G_i \setminus R_i)[C_j, C_{\sigma(j)}]$ into edge-disjoint superregular subdigraphs $H_{3,j}$ (density $d_{H_3}$) and $G'_j$ (density $\beta_2$). Applying \texttt{Lemma42FixedStatement} to $G'_j$ with red-degree deficits $m^+(a) = d^+_{R_i}(a)$ and $m^-(b) = d^-_{R_i}(b)$ (balanced by \texttt{S.hBal}) yields $H_j \subseteq G'_j$ completing every cluster vertex's out- and in-degree in $G_i^* = R_i \cup \bigcup_j H_j$ to $\kappa$.
+  \item \textbf{1-factorization and stability.} Since $G_i^*$ is loopless and $\kappa$-regular, its $\{0,1\}$-valued indicator multidigraph $Q$ decomposes via \texttt{Proposition43FixedStatement} into $\kappa$ multi-1-factors $F_t$ summing pointwise to $Q$; since $Q(u,v) \le 1$, any two distinct factors are automatically edge-disjoint. Finally, Proposition~3.6(ii) establishes \texttt{StableSuperregular} for each reserved pair $H_{3,j}$ under vertex deletions of at most $\beta_1 m / p$, packaging \texttt{ReadyCert}.
+\end{enumerate}
