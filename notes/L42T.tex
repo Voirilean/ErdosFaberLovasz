@@ -1,0 +1,27 @@
+Reduction of the card L42T (Lemma 4.2 of Osthus--Staden, arXiv:1206.2810,
+in the true form of Lemma 16 of K\"uhn--Osthus--Treglown, arXiv:0908.3411).
+
+The proof is decomposed into two independent direct subcards:
+
+* L42TCUT proves `ErdosFaberLovasz.Specs.L42TCutAux.Lemma42CutStatement`:
+  for an `(\epsilon, \beta+\epsilon)`-superregular pair `(A,B)` with
+  `|A|=|B|=n` and prescribed degrees `\kappa - m^+` and `\kappa - m^-`
+  bounded by `\alpha'\beta n` with equal sums, the extensions of the
+  prescribed degrees by `0` outside `A` and `B` satisfy the max-flow/min-cut
+  cut condition
+  `\sum_{a\in S} c_a + \sum_{b\in T} d_b \le \sum_{a\in A} c_a + e(S,T)`
+  for all `S \subseteq A`, `T \subseteq B`, together with the non-truncation
+  bounds `m^+_a \le \kappa` and `m^-_b \le \kappa`.  This is verified using
+  `\epsilon`-regularity for `|S|,|B\setminus T| \ge \epsilon n` and the
+  vertex-degree lower bound `\beta n` otherwise, under the two regime
+  conditions `2\alpha' \le 1-\alpha` and `100\epsilon \le \alpha\beta`.
+
+* L42TASM proves `Lemma42CutStatement \to Lemma42TrueStatement`: given the
+  cut condition, the bipartite degree-constrained subgraph theorem
+  `ErdosFaberLovasz.Impl....Orient.L33.exists_bipartite_degree_subgraph`
+  (integral max-flow/min-cut) applied to the network on `V \sqcup V` with
+  edge capacities `1` on `D` produces the desired subgraph `H \subseteq D`
+  with the prescribed out-degrees on `A` and in-degrees on `B`.
+
+The two subcards are flat and independent; the parent card is obtained by
+function composition of the two statements in `...True.L42T.Main`.
