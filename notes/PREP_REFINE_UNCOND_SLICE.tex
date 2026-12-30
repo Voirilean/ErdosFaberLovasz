@@ -1,0 +1,28 @@
+\section{Proof of \texttt{PREP\_REFINE\_UNCOND\_SLICE}}
+
+We prove \texttt{BoundedPackedRefineStatement} directly from \texttt{PrepRefineKit.uniform\_core}
+without invoking Lemma~3.12 or Lemma~4.4.
+
+\begin{enumerate}
+  \item Set $q := \lfloor 95 / (100 (1 - \gamma)) \rfloor \ge 9$, so $0.85 \le q(1-\gamma) \le 0.95$.
+  \item For each 1-factor $t \in \mathrm{Fin}\,T$ of the packed setup $S$, remove from every
+    cluster $\mathrm{cl}_0(j)$ the vertices failing any of the 10 two-sided degree bounds
+    ($\pm 2\varepsilon_{\mathrm{reg}} M_{\mathrm{cl}}$) in $G_{\mathrm{fac}}(t), H_0^+, H_0^-, H_1^+, H_1^-$
+    along $\sigma_t$. By $(\varepsilon_{\mathrm{reg}}, d)$-regularity (\texttt{PairAux.lean}),
+    each condition flags fewer than $2\varepsilon_{\mathrm{reg}} M_{\mathrm{cl}}$ vertices, so
+    every cluster retains at least $M_{\mathrm{trim}} := 2 q h$ vertices, where
+    $h := \lfloor (M_{\mathrm{cl}} - \lceil 20\varepsilon_{\mathrm{req}} M_{\mathrm{cl}}\rceil)/(2q)\rfloor$,
+    with two-sided degree error at most $25\varepsilon_{\mathrm{req}} M_{\mathrm{trim}}$
+    (\texttt{Trim.lean}).
+  \item Apply \texttt{kit.uniform\_core.exists\_uniform} with $\ell = 2q$ to the trimmed
+    equal partition $P_{\mathrm{trim}}$ and the 6 digraphs $(G_{\mathrm{fac}}(t), H_0^+, H_0^-, H_1^+, H_1^-, H_2)$.
+    Pair the $2q$ subclusters of each cluster into $q$ blocks of even size $m = 2h$ with
+    explicit halves $\mathrm{cl}_2$. Slicing regularity and \texttt{IsUniformRef} transfer
+    superregularity to all halves and blocks (\texttt{Transfer.lean}, \texttt{Refine.lean}).
+  \item Using the explicit $q^2$ edge-disjoint cycle colorings on every orbit of length
+    $L \ge 3$ (\texttt{CycleColor.lean}), extract $q^2$ pairwise edge-disjoint
+    \texttt{FullPrepSlice} instances per factor $t$, giving $N = q^2 T$ slices in total.
+    Choosing $\kappa := \lfloor (1 - \alpha_{42})(\beta_2 - \varepsilon_{\mathrm{bal}}^{1/12}) m \rfloor$
+    and sufficiently large $L_{\mathrm{req}}, M_{\mathrm{req}}$ with $C = 2$ verifies all
+    numerical bounds of \texttt{PrepSliceFamily} (\texttt{Main.lean}).
+\end{enumerate}
