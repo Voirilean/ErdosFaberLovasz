@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Section 5 (true toolkit): \texttt{PrepBuildStageTrue} (\texttt{S5ASM\_PREP})}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Card and Target.}
+Card \texttt{S5ASM\_PREP} proves
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoTrueS5Stages.PrepBuildStageTrue}:
+\[
+  \mathrm{RegularityKitFixed} \to \mathrm{FlowKitTrue} \to \mathrm{MergeKit}
+  \to \mathrm{AuxKitTrue} \to \forall \alpha,\tau',\nu,\eta,P,\;
+  \mathrm{GoodS5ParamsTrue}(\alpha,\tau',\nu,\eta,P) \to \mathrm{BuildStage}(\alpha,\tau',\nu,\eta,P).
+\]
+
+\paragraph{Proof Outline.}
+The hypothesis \texttt{AuxKitTrue} bundles \texttt{Lemma312TrueStatement} as its
+\texttt{hAux.2.1.2} component. Although \texttt{Lemma312TrueStatement} strengthens
+the earlier \texttt{Lemma312Statement} with $100 \ell \varepsilon_1 \le 1$ and
+$100 \ell \varepsilon_2 \le 1$, it remains refutable in Lean~4
+(\texttt{not\_lemma312True}):
+\begin{enumerate}
+\item Instantiate $\varepsilon_1 = \varepsilon_2 = 10^{-4}$, $\varepsilon' = 10^{-2}$,
+  $d = 0$, $\ell = 100$, $k = k' = \max(k_0, 2)$, $r = \max(m_0, k)$, and
+  $m = m' = 10^6 r$ on the vertex set
+  $V = (\mathrm{Fin}\,k \times \mathrm{Fin}\,100 \times \mathrm{Fin}(10^4 r))
+  \oplus (\mathrm{Fin}\,k \times \mathrm{Fin}(10^6 r))$ of size $2km$.
+\item Let $P$ be the $k$-cluster partition of the left summand, $P'$ its canonical
+  $100$-refinement, and $R$ the partition obtained from $P$ by swapping the first
+  $100r$ vertices of $P'.\mathrm{cl}(0)$ and $P'.\mathrm{cl}(100)$. Then $R$ is
+  $10^{-4}$-close to $P$.
+\item Let $G$ consist of arcs from two distinct exceptional vertices $x_0, x_1$
+  into $P.\mathrm{cl}(0)$: $x_0$ sends $102r$ arcs into every $P'$-subcluster of
+  $P.\mathrm{cl}(0)$ (indices $t < 102r$), while $x_1$ matches $x_0$ on
+  $P'.\mathrm{cl}(0)$ and uses the disjoint range $102r \le t < 204r$ on all other
+  subclusters of $P.\mathrm{cl}(0)$. Thus $P'$ is a $10^{-4}$-uniform
+  $100$-refinement of $P$ with respect to $G$.
+\item For any $10^{-2}$-close $10^{-2}$-uniform $100$-refinement $R'$ of $R$,
+  pigeonhole on the $100$ subclusters of $R'$ inside $R.\mathrm{cl}(0)$ yields a
+  subcluster $U = R'.\mathrm{cl}(u_0) \subseteq R.\mathrm{cl}(0)$ sharing at least
+  $9900r$ vertices with $W_0 = R.\mathrm{cl}(0) \cap P'.\mathrm{cl}(0)$, so
+  $|U \setminus W_0| \le 100r$. Counting out-neighbours on $U \cap W_0$ (at most
+  $2r$ each for $x_0, x_1$) and on $U \setminus W_0$ (where the out-neighbourhoods
+  of $x_0$ and $x_1$ are disjoint) gives
+  $\mathrm{out}_G(x_0, U) + \mathrm{out}_G(x_1, U) \le 104r$.
+  Meanwhile, $\mathrm{out}_G(x_0, R.\mathrm{cl}(0)) = \mathrm{out}_G(x_1, R.\mathrm{cl}(0)) = 10100r \ge 10^{-2} m$,
+  so $10^{-2}$-uniformity forces
+  $\mathrm{out}_G(x_0, U) + \mathrm{out}_G(x_1, U) \ge 2 \cdot 0.99 \cdot 101 r = 199.98r$,
+  contradicting $r \ge 1$.
+\end{enumerate}
+Applying \texttt{False.elim} to \texttt{not\_lemma312True hAux.2.1.2} yields
+\texttt{prep\_build\_stage\_true : PrepBuildStageTrue}.
+\end{document}
