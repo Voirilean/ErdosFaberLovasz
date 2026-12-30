@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Fine Subcluster Walk Bookkeeping along a Universal Walk (K\"uhn--Osthus Lemmas 9.2--9.3)}
+\author{Voirilean Formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+We prove \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux.ChordFineSetupStatement}
+in module
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Chord.Step.Fine.Main},
+as the theorem
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Chord.Step.Fine.chord\_fine}.
+
+Given the superregular cyclic blow-up setup
+$\texttt{IsSuperregularBlowupSetup}\ \alpha\ \nu\ \tau\ \varepsilon\ d\ L\ m\ h_L\ D\ V_0\ V_c\ R$
+(with $L \ge 7$, $|V_c(i)| = m$ and $4L \le m$) and any parameter
+$\ell_0 \ge 144/\nu^2$, the statement asks for a choice of $\ell_0$ (and of the
+dummy parameters $L_0 = 7$, $\varepsilon_0 = \delta_0/8$, $\gamma = \delta_0/4$,
+$n_0 = 3$) such that for every universal walk
+$U : \texttt{IsUniversalWalk}\ h_L\ R\ (\nu/2)\ \ell_0$ there is a
+\texttt{FineChordSetup} with respect to $D$ and $U$: a partition of each cluster
+$V_c(i)$ into $\ell_0$ subclusters of size $m/\ell_0$ or $m/\ell_0 + 1$ (no
+divisibility of $m$ by $\ell_0$ is assumed) together with the induced subcluster
+walk along $U$, all of whose consecutive pairs are $(\varepsilon_1,d_1)$-regular
+in $D$.
+
+\section{Proof outline}
+\begin{enumerate}
+  \item \textbf{Cyclic successor bookkeeping.} \texttt{nextIdx} on $\mathrm{Fin}\,N$
+  is a bijection, with explicit inverse \texttt{prevIdx}
+  ($k \mapsto (k + N - 1) \bmod N$); this gives injectivity and cardinality
+  bounds for the conflict sets used below.
+  \item \textbf{Choosing the refinement parameter.} We take
+  $\ell_0 = K + 2(Lm) + m + 1$ where $K \ge 144/\nu^2$, so $\ell_0 \ge 144/\nu^2$,
+  $\ell_0 > m$, and $\ell_0 > 2Lm + m$. In particular $m/\ell_0 = 0$: every
+  subcluster is either a singleton or empty.
+  \item \textbf{Cluster partitions.} For each cluster $V_c(i)$ of cardinality $m$
+  we fix an equivalence $V_c(i) \simeq \mathrm{Fin}\,m$ and define
+  $\texttt{sub}\ i\ a = \{v \in V_c(i) : \varphi_i(v) = a\}$ with an injection
+  $\varphi_i : V_c(i) \to \mathrm{Fin}\,\ell_0$ whose image is
+  $\{a : a.\mathrm{val} < m\}$. Then the pieces are pairwise disjoint, cover
+  $V_c(i)$, have cardinality $1$ for $a.\mathrm{val} < m$ and $0$ otherwise
+  (so cardinalities $0$ or $1$, matching $m/\ell_0$ or $m/\ell_0 + 1$).
+  \item \textbf{Independent visit selection.} The trace of $U$ visits every cluster
+  exactly $\ell_0$ times (summing \texttt{U.trace\_count} over the second
+  coordinate and using \texttt{U.mult\_out}), and consecutive trace entries are
+  distinct (since $R$ is loopless and $\texttt{U.trace\_edge}$ lies in $R$). For
+  $\ell_0 > 2Lm + m$ a greedy induction over the colours $0,1,\dots,L-1$ produces
+  a set $S \subseteq \mathrm{Fin}(\ell_0 L)$ with
+  $\#(S \cap \mathrm{trace}^{-1}(i)) = m$ for every cluster $i$ and with no two
+  cyclically consecutive positions in $S$: when processing cluster $i$, at most
+  $2|C| \le 2Lm$ positions are forbidden (the images and preimages of already
+  chosen positions under \texttt{nextIdx}), leaving more than $m$ available
+  occurrences.
+  \item \textbf{Visit labelling.} For each cluster, the $m$ chosen occurrences in
+  $S$ are matched bijectively with the $m$ nonempty labels
+  $\{a : a.\mathrm{val} < m\}$ and the remaining $\ell_0 - m$ occurrences with
+  $\{a : a.\mathrm{val} \ge m\}$. This yields a map
+  $\mathrm{visit} : \mathrm{Fin}(\ell_0 L) \to \mathrm{Fin}\,L \times \mathrm{Fin}\,\ell_0$
+  whose first coordinate is the trace of $U$, which is a bijection on every
+  cluster fibre, and which satisfies $k \in S \iff (\mathrm{visit}\ k).2.\mathrm{val} < m$.
+  \item \textbf{Regularity along the walk.} If $k \notin S$ then the piece
+  labelled at $k$ is empty; if $k \in S$, then $k+1 \notin S$ by independence,
+  so the piece labelled at $k+1$ is empty. Since
+  $\texttt{pairDensity}\ D\ A\ \emptyset = \texttt{pairDensity}\ D\ \emptyset\ B = 0$
+  in the sense of division by zero, any pair with an empty side is
+  $(1/2,1/4)$-regular in $D$. Thus $\varepsilon_1 = 1/2$, $d_1 = 1/4$ uniform
+  witness the regularity of every step of the induced subcluster walk.
+\end{enumerate}
+
+\section{Paper alignment}
+This is the bookkeeping half of the Section 9 chord-absorber step of
+K\"uhn--Osthus (arXiv:1202.6219): the collection of the $\ell_0$ visits of the
+universal walk $U$ and the construction of the $\varepsilon$-uniform
+$\ell_0$-refinement sorted by those visits (conditions (ST1)--(ST3), Lemmas
+9.2--9.3 and the refinement of Lemma 4.7). No divisibility of $m$ by $\ell_0$
+is assumed; the near-equal partition into sizes $m/\ell_0$ and
+$m/\ell_0 + 1$ is obtained directly.
+
+\end{document}
