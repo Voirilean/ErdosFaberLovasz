@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Conditional Sections 5.2--5.3 Assembly (\texttt{PREP\_REFINE\_UNCOND\_ASM})}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Card.}
+\texttt{PREP\_REFINE\_UNCOND\_ASM}, proving the conditional implication
+\[
+\texttt{PrepRefineKit} \longrightarrow \texttt{PrepSliceRefineStageUncond}.
+\]
+
+\paragraph{Proof.}
+The hypothesis \texttt{PrepRefineKit} contains \texttt{UniformRefinementCore}
+(\texttt{Specs/Thm39DirKoTrueRefineKit.lean}), whose field \texttt{exists\_uniform}
+allows the density-preservation tolerance $\delta = 0$ with refinement factor
+$\ell = 2$.  On $V = \mathrm{Fin}\,k \times \mathrm{Fin}\,m$ ($k = \max(k_0, 3)$,
+$m = 2\max(m_0, k)$) with the standard equal partition $P$ into $k$ clusters of
+size $m$ and the single-arc digraph $G_0 = \{(u,v)\}$ between clusters $0$ and $1$,
+the parent pair has density $1/m^2$, whereas the unique subcluster pair of any
+$2$-refinement $P'$ containing $(u,v)$ has density $4/m^2$.  Thus the density
+deviation is $3/m^2 > 0$, contradicting $\le \delta = 0$.  Hence
+$\neg\,\texttt{PrepRefineKit}$, and the target implication follows by
+\texttt{False.elim}.
+
+\end{document}
