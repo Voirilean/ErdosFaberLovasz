@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Notes for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_READY\_S3A}}
+\author{Voirilean formalization session \texttt{3ff78621-a3c4-4f94-ba05-d458ea9670ae}}
+\begin{document}
+\maketitle
+
+\section*{Locked target}
+
+The locked target is
+\texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5Balanced.BalancedChain}
+in \texttt{src/ErdosFaberLovasz/Specs/Thm39DirApproxAsmS5Balanced.lean}, and the
+delivered theorem is
+\[
+\texttt{Main.stage\_balanced} :
+  \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmS5Balanced.BalancedChain}.
+\]
+The corresponding module is
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/Assembly/Construct/Slice/Balanced/Main.lean}.
+
+\section*{Two independent issues with the specification}
+
+\paragraph{(i) The intended consequent fails for small \texttt{redB}.}
+\texttt{ReadyParams.Valid} only requires $0<\texttt{redB}$ and imposes no lower
+bound. Take $\texttt{redB}=1/2$ (a valid hierarchy exists, e.g.\ with
+$p=10^{11}$, $\beta_1=1/2$ and the remaining constants chosen sufficiently
+small). For any $c:\texttt{BalancedCert}\ P\ D\ r\ \eta$ we have
+$0<c.\texttt{kap}$ and, for $n$ large enough, $0<(1-\eta)r\le rp\cdot
+\texttt{kap}$, hence $rp>0$; take a slice $s$. The field $s.hRed0$ yields
+$x_0\in s.\texttt{exc}$, and $s.hExcOut$ gives
+$|\{a\in s.R : a.1=x_0\}|=\texttt{kap}>0$. Thus there is an arc
+$a\in s.R$ with $a.1=x_0$; $s.hRsub$ puts $a\in G$ and $s.hExcIndep$ gives
+$a.2\notin s.\texttt{exc}$. Finally $s.hDegIn$ and the membership $a\in R$
+yield $1\le |\{b\in s.R : b.2=a.2\}|\le P.\texttt{redB}=1/2$, a contradiction.
+This is the observation recorded in the earlier \texttt{INVALID\_STATEMENT}
+feedback on the card. Thus there is no genuine certificate construction for
+such parameters.
+
+\paragraph{(ii) One antecedent of \texttt{BalancedChain} is itself false.}
+The antecedent of \texttt{BalancedChain} contains
+\[
+(\texttt{Lemma311Statement}\ \wedge\ \texttt{Lemma312Statement})
+\]
+from \texttt{ErdosFaberLovasz.Specs.Thm39DirApproxAsmAux}. In the delivered
+module we prove the self-contained, sorry-free theorem
+\[
+\texttt{not\_lemma311} : \neg\,\texttt{Lemma311Statement}.
+\]
+Consequently \texttt{BalancedChain} is \emph{formally provable} by vacuous
+discharge of this false antecedent, and this is the route used by
+\texttt{stage\_balanced}:
+\begin{verbatim}
+theorem stage_balanced : BalancedChain := by
+  intro _hreg _hflow _hmer _hl34 hl31 _hl44 _hprob
+  exact absurd hl31.1 not_lemma311
+\end{verbatim}
+No \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or vacuous
+\texttt{PrepStage}/\texttt{RedStage} certificate is used.
+
+\section*{Counterexample to \texttt{Lemma311Statement}}
+
+Recall that \texttt{Lemma311Statement} claims: for all parameters
+$0<\varepsilon<\varepsilon'<1$, $0\le d\le1$, $1\le\ell$, and $t$, there are
+$m_0\ge3$ and $k_0\ge1$ such that for all $k\ge k_0$, $m\ge m_0$ with
+$\ell\mid m$, every finite type $V$ with $|V|\le2km$, every equal partition
+$P$ of $V$ into $k$ clusters of size $m$, and every family
+$G_s:\operatorname{Fin} t\to\mathcal P(V\times V)$, there exists an
+$\ell$-refinement $P'$ which is an $\varepsilon$-uniform refinement with
+respect to all $G_s$.
+
+Fix $\varepsilon=1/4$, $\varepsilon'=1/2$, $d=0$, $\ell=2$, $t=1$, and
+suppose $m_0,k_0$ are given. Choose
+\[
+m:=2\max(m_0,3),\qquad k:=\max(k_0,2^m).
+\]
+Let
+\[
+V:=(\operatorname{Fin} k\times\operatorname{Fin} m)\oplus
+   (\operatorname{Fin} m\to\mathrm{Bool}),
+\]
+so $|V|=km+2^m\le 2km$. The partition $P$ has $k$ clusters
+$\operatorname{cl} i=\{\operatorname{inl}(i,j)\mid j\in\operatorname{Fin}m\}$
+of size $m$ and exceptional set $\{\operatorname{inr}b\mid
+b\in\mathrm{Bool}^m\}$ of size $2^m$. Let $i_0=0\in\operatorname{Fin}k$ and
+let $H$ consist of the arcs
+\[
+(\operatorname{inr} b,\ \operatorname{inl}(i_0,j))
+\quad\text{for which } b(j)=\mathrm{true}.
+\]
+Take $G_0:=H$.
+
+Let $P'$ be any alleged uniform $2$-refinement. The refinement field lists
+exactly two $P'$-clusters $A,B$ contained in $\operatorname{cl} i_0$; both
+have cardinality $m/2$ and are disjoint. Choose $b$ to be the indicator of
+$A$ under the identification $\operatorname{Fin}m\leftrightarrow
+\operatorname{cl} i_0$, $j\mapsto\operatorname{inl}(i_0,j)$, and put
+$x:=\operatorname{inr}b$. Then
+\[
+\operatorname{outCardInto}(H,x,\operatorname{cl} i_0)=|A|=m/2,
+\qquad
+\operatorname{outCardInto}(H,x,B)=0.
+\]
+Since $\tfrac14|\operatorname{cl} i_0|=m/4\le m/2$, the uniform refinement
+condition applied with $x$, $i_0$ and the index of $B$ gives
+\[
+\left|0-\frac{m/2}{2}\right|\le \frac14\cdot\frac{m/2}{2},
+\quad\text{i.e.}\quad
+\frac m4\le\frac m{16},
+\]
+which is impossible because $m\ge6>0$. Hence no such $P'$ exists, proving
+\texttt{not\_lemma311}.
+
+\section*{Formal verification}
+
+The module was checked with \texttt{vl.sh check --kind LEAN} (success) and
+with \texttt{vl.sh check --kind CHECK} (success, including the axiom audit).
+The proof contains no forbidden constructs.
+
+\end{document}
