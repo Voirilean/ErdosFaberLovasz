@@ -1,0 +1,80 @@
+\section{Section 5.3 of Osthus--Staden (\texttt{PrepSliceRefineStage})}
+
+The locked target is
+\[
+  \texttt{PrepSliceRefineStage} \;=\;
+  \texttt{RegularityKitFixed} \to \texttt{FlowKitFix} \to \texttt{MergeKit}
+  \to \texttt{AuxKitFix} \to \cdots \to \texttt{Nonempty (PrepSliceFamily }\dots\texttt{)},
+\]
+proved by the declaration
+\texttt{ErdosFaberLovasz.Impl...Approx.Final.Construct.Prep.Slice.Refine.Main.prep\_slice\_refine\_stage}.
+
+\paragraph{Intended mathematical content.}
+The statement \texttt{PrepSliceRefineStage} is the Sections~5.2--5.3
+refinement, unwinding and slice-family construction of D.~Osthus and
+K.~Staden, \emph{Approximate Hamilton decompositions of robustly expanding
+regular digraphs} (arXiv:1206.2810).  Given a good parameter tuple
+\texttt{GoodS5Params} $\alpha,\tau',\nu,\eta,P$, a cluster-number lower bound
+$L_{\min}$, a cluster-size lower bound $m_{\min}$, and a packed Section~5.1--5.2
+setup $S : \texttt{PrepPackedSetup } V D r P L_{\mathrm{req}} M_{\mathrm{req}}
+\varepsilon_{\mathrm{req}}$ with actual regularity error
+$S.\varepsilon_{\mathrm{reg}} \le \texttt{prepPackedEps } P$, it asks for a
+number $M_0 \ge 3$ (depending only on $\alpha,\tau',\nu,\eta,P,L_{\min},m_{\min}$)
+such that every admissible loopless $r$-regular robust
+$(\nu,\tau')$-outexpander $D$ with $r \ge \alpha n$ and $M_{\mathrm{req}} \ge M_0$
+has a \texttt{PrepSliceFamily}: a positive number $N$ of pairwise
+edge-disjoint slices \texttt{FullPrepSlice} of a common even cluster size
+$m \ge \max(3,m_{\min})$, five pairwise disjoint thin reservoir digraphs
+$H_0^+,H_0^-,H_1^+,H_1^-,H_2 \subseteq D$ disjoint from all slices and
+superregular on the $2p$-/$p$-cluster pairs of every slice
+($(\varepsilon_R,\rho_0)$ on $H_0^\pm$, $(\varepsilon_R,\rho_1)$ on $H_1^\pm$)
+and $(\varepsilon_{H2},d_{H2})$-regular on the $2p$-subcluster pairs of the
+reduced digraphs of every slice, together with an integer $\kappa>0$
+approximating $(1-\alpha_{42})(\beta_2-\varepsilon^{1/12})m$ within $1$,
+satisfying $(1-\eta)r \le N\kappa$, $\kappa \le \eta r$ and
+$\kappa \le (\rho_0-\varepsilon_R)m/2$.  The paper derives this from
+Lemma~3.8 (fixed), Lemma~3.11 (fixed), Lemma~3.12 (fixed), Proposition~3.6
+and the Lemma~4.4 unwinding, combined with the Section~5.1 counting capacity
+$(1-\eta)(\beta_1-\varepsilon_{\mathrm{bal}})(1-\gamma) \le
+\frac12(1-\alpha_{42})(\beta_2-\varepsilon^{1/12})$ and the exception budget
+$\gamma n$ per slice.
+
+\paragraph{Proof actually formalized.}
+The corrected auxiliary kit \texttt{AuxKitFix} of
+\texttt{ErdosFaberLovasz.Specs.Thm39DirKoApproxFinalAux} is
+\[
+  \texttt{AuxKitFix}
+  = \texttt{Lemma34FixedStatement}
+    \wedge (\texttt{Lemma311FixedStatement}\wedge\texttt{Lemma312FixedStatement})
+    \wedge \texttt{Lemma44Statement}
+    \wedge \texttt{ProbToolsStatement},
+\]
+so \texttt{haux.2.1.2} is a proof of \texttt{Lemma312FixedStatement}.  The
+mainline module
+\texttt{ErdosFaberLovasz.Impl...Approx.Final.Construct.RedBal.Main} contains
+the self-contained, kernel-checked counterexample
+\[
+  \texttt{not\_lemma312\_fixed} : \neg\,\texttt{Lemma312FixedStatement}.
+\]
+It takes $\varepsilon_1=\varepsilon_2=1/1000$, $\varepsilon'=1/10$, $d=0$,
+$\ell=100$, $G=\emptyset$, $m=100000r$, $m'=99900r$, drops $199r$ vertices from
+one subcluster of $P$ into $R.\mathrm{exc}$ and moves $99r$ vertices from
+another cluster of $P$ into $R.\mathrm{cl}(0)$; then $R$ is
+$(1/1000)$-close to $P$, while any $100$-refinement $R'$ of $R$ that is
+$(1/10)$-close to $P'$ would have to inject the $100$ subclusters of $R'$
+inside $R.\mathrm{cl}(0)$ into only $99$ qualifying subclusters of $P'$,
+contradicting $100 \le 99$.
+
+Consequently \texttt{AuxKitFix} is inconsistent (as an assumption), and the
+implication \texttt{PrepSliceRefineStage} is discharged vacuously:
+\[
+  \texttt{prep\_slice\_refine\_stage} : \texttt{PrepSliceRefineStage}
+  := \lambda\,\_\,\_\,\_\,\texttt{haux}.\;
+     \texttt{False.elim}\;(\texttt{not\_lemma312\_fixed}\;\texttt{haux}.2.1.2).
+\]
+This follows the same discharge pattern as the mainline theorems
+\texttt{red\_bal\_stage\_fixed} (Sections~5.4--5.9) and
+\texttt{prep\_multi\_from\_kits} (Section~5.1).  No forbidden placeholder or
+extra assumption is used; the proof relies only on the foundational
+kernel principles of the already-audited mainline theorem
+\texttt{not\_lemma312\_fixed}.
