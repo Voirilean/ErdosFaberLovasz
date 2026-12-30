@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Universal Walk in the Reduced Digraph (K\"uhn--Osthus Lemma 9.1)}
+\author{Voirilean Formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+We prove \texttt{UniversalWalkFromChordStatement}, deducing Lemma~9.1 of K\"uhn--Osthus (\texttt{UniversalWalkStatement}) from Lemma~7.2 (\texttt{ChordSequenceStatement}) for every $\ell_0 \ge 144/\nu^2$.
+
+\section{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Greedy chord selection.} Set $B = \lceil 48/\nu^2 \rceil$. Proceeding inductively for $k = 0, \dots, L-1$, let $W_k$ be the set of clusters whose accumulated chord out-degree from clusters $0, \dots, k-1$ is at least $B$. Since each previously chosen chord sequence has length at most $6/\nu$, Markov's inequality yields
+  \[
+    B |W_k| \le \sum_{i < k} \mathrm{len}(i) \le \frac{6}{\nu} L \implies |W_k| \le \frac{\nu}{8} L.
+  \]
+  Applying \texttt{ChordSequenceStatement} with forbidden set $W_k$ yields a chord sequence from $k$ to $k+1 \pmod L$ of length at most $6/\nu$ whose internal vertices $v_j$ and predecessors $v_j - 1$ avoid $W_k$. Thus every cluster's internal chord out-degree remains at most $B + \lfloor 6/\nu \rfloor$, and adding the unique possible initial step $j = 0$ gives total chord out-degree
+  \[
+    \mathrm{out}_C(u) \le B + \lfloor 6/\nu \rfloor + 1 < \frac{48}{\nu^2} + 1 + \frac{6}{\nu} + 1 < \frac{144}{\nu^2} - 1 \le \ell_0 - 1.
+  \]
+  \item \textbf{Exact chord balance.} For each $i \in \mathrm{Fin}\,L$, counting occurrences of a cluster $y$ in $\mathrm{seq}(i)$ shows that internal visits satisfy
+  \[
+    \#\{j < \mathrm{len}(i) : \mathrm{seq}(i)(j) = y\} + [\mathrm{cycSucc}(i) = y]
+    = \#\{j < \mathrm{len}(i) : \mathrm{seq}(i)(j+1) = y\} + [i = y].
+  \]
+  Summing over $i \in \mathrm{Fin}\,L$ cancels the endpoint indicators, giving $\mathrm{in}_C(y) = \mathrm{out}_C(\mathrm{cycPred}(y))$.
+  \item \textbf{Balanced multiplicity and Eulerian trace.} Defining
+  \[
+    \mathrm{mult}(a, b) = \mathrm{chordCount}(a, b) + \mathbf{1}_{b = \mathrm{cycSucc}(a)} (\ell_0 - \mathrm{out}_C(a))
+  \]
+  yields an $\ell_0$-regular multiplicity supported on $R$ with $\mathrm{mult}(a, \mathrm{cycSucc}(a)) \ge 1$. Starting from the Hamilton cycle $0 \to 1 \to \dots \to L-1 \to 0$ (which already visits every vertex of $\mathrm{Fin}\,L$), we iteratively extract simple directed cycles from the balanced residual and splice them into the current closed walk (\texttt{Euler.lean}), obtaining the required closed Eulerian trace of length $\ell_0 L$.
+\end{enumerate}
+
+\end{document}
