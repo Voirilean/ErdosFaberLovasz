@@ -1,0 +1,27 @@
+\section*{Osthus--Staden Sections~5.9--5.11 under \texttt{GoodS5ParamsV2}}
+
+We prove \texttt{SliceMergeV2Statement}, turning any balanced slice certificate
+\texttt{BalCert V D r \eta\ P m\_min} under the paper-faithful parameter regime
+\texttt{GoodS5ParamsV2} into at least $(1-\eta)r$ pairwise edge-disjoint directed
+Hamilton cycles of $D$.
+
+\begin{enumerate}
+  \item \textbf{Per-slice 1-factorization and $H_3$ reservation}: On each slice
+    $S = \text{bal.slices } i$, we apply Lemma~3.7(ii) to split every non-red
+    superregular pair into $H_3$-pairs of density $d_{H3}$ and $H'$-pairs of
+    density $\beta_2$, Lemma~4.2 (true form) to complement the red degrees to
+    $\kappa$-regularity, Proposition~3.6(ii) for deletion stability of $H_3$, and
+    Proposition~4.3 (via \texttt{SliceStep.build\_ready\_slice}) to obtain a
+    \texttt{ReadySlice} and a disjoint stable superregular $H_{3,i} \subseteq S.G$.
+  \item \textbf{Paper-faithful deletion budget}: Using $8 \le \alpha_{42} p$ and
+    $\beta_2 \le \beta_1$ from \texttt{GoodS5ParamsV2}, we obtain
+    $(1-\alpha_{42})p \le (1-\alpha_{42}/2)(p-4)$, whence for
+    $m \ge 4p/(\alpha_{42}\beta_1) + 3$,
+    \[
+      \lfloor \kappa/(p-4) \rfloor + 1 \le \frac{\beta_1 m}{p}.
+    \]
+  \item \textbf{Merging}: Applying \texttt{Merge.merge\_slice} (with
+    \texttt{lemma45\_general\_fixed}) independently to each slice yields $\kappa$
+    edge-disjoint Hamilton cycles inside $(S.G)$, and hence $r_p \kappa \ge (1-\eta)r$
+    pairwise edge-disjoint Hamilton cycles of $D$.
+\end{enumerate}
