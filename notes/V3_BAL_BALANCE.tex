@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Formalization Notes for \texttt{V3\_BAL\_BALANCE}}
+\author{Erd\H{o}s--Faber--Lov\'asz Formalization}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Overview}
+This note summarizes the Lean 4 formalization of \texttt{V3\_BAL\_BALANCE}
+(\texttt{ErdosFaberLovasz.Specs.Thm39DirKoV3Bal.BalanceV3Statement}), implementing
+the balancing step (Osthus--Staden Sections~5.8--5.9) that upgrades a
+\texttt{RedCertV2} certificate into a \texttt{BalCert} certificate under
+\texttt{GoodS5ParamsV3Bal}.
+
+\section{Module Structure}
+All modules reside under
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/V3Bal/Balance/}:
+\begin{itemize}
+  \item \texttt{MaxFlow.lean}: Integral max-flow min-cut theorem via finite BFS
+    residual augmenting paths on finite directed networks (\texttt{exists\_integral\_flow}).
+  \item \texttt{MatchingPeel.lean}: Greedy maximal matching extraction and
+    strong-induction bounded-degree edge peeling (\texttt{peel\_bounded\_degree}),
+    decomposing dense bipartite graphs into pairwise edge-disjoint bounded-degree
+    subgraphs of prescribed cardinalities.
+  \item \texttt{RobustFlow.lean}: Vertex-splitting reduction ($U' \times \mathrm{Bool}$)
+    to \texttt{MaxFlow.exists\_integral\_flow}, producing integral balancing flows
+    satisfying simultaneous per-edge capacity bounds $C_{\mathrm{edge}}$ and
+    per-vertex out/in capacity bounds $C_{\mathrm{vtx}}$ in robustly expanding
+    bipartite auxiliary digraphs (\texttt{exists\_robust\_balancing\_flow}).
+  \item \texttt{Main.lean}: End-to-end proof of \texttt{balance\_v3}.
+\end{itemize}
+
+\section{Proof Architecture in \texttt{Main.lean}}
+Given a \texttt{RedCertV2} certificate \texttt{rc} under \texttt{GoodS5ParamsV3Bal}:
+\begin{enumerate}
+  \item \textbf{Slice-wise robust balancing flow}: For each slice $i \in \mathrm{Fin}\;\texttt{rc.rp}$,
+    we verify that the reduced auxiliary digraph between $T_{\mathrm{out}}$ and $T_{\mathrm{in}}$
+    inherits robust out-expansion parameters $(\nu^*, \tau^*)$ from $H_2$, and apply
+    \texttt{exists\_robust\_balancing\_flow} to obtain an integral flow $F_i : \mathrm{Fin}\;k_i \to \mathrm{Fin}\;k_i \to \mathbb{N}$
+    balancing out- and in-red-arc counts between $\mathrm{cl}(j)$ and $\mathrm{cl}(\sigma(j))$,
+    with per-edge cap $C_{\mathrm{edge}}(i)$ and per-vertex cap $C_{\mathrm{vtx}}(i)$.
+  \item \textbf{Global base-pair peeling}: Grouping slice flows by base-cluster pair $(a,b)$,
+    the global budget lemma (\texttt{global\_peel\_budget}) guarantees that the total demand
+    across all slices using base pair $(a,b)$ is absorbed by the available $H_2$ arcs
+    between $W$-subsets of clusters $a$ and $b$. Applying \texttt{peel\_bounded\_degree}
+    yields pairwise disjoint balancing arc sets $R_{\mathrm{bal}}(i) \subseteq H_2$ with
+    per-vertex degree bounded via \texttt{vertex\_deg\_budget}.
+  \item \textbf{Certificate assembly}: Defining $R_i = R_{\mathrm{red},i} \cup R_{\mathrm{bal}}(i)$
+    and $G_i = G_{0,i} \cup R_i$, we verify all fields of \texttt{BalSlice} and
+    \texttt{BalCert} (disjointness, exact cluster-wise balancing, degree bounds,
+    spacing properties \texttt{hRed5out}/\texttt{hRed5in}/\texttt{hRed6}, and $W$-support
+    \texttt{hRed4}).
+\end{enumerate}
+
+\end{document}
