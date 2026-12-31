@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Regular 1-Factorization and Universal-Walk Chord-Sequence Balancing (KO \S9)}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Card.}
+\texttt{EFL\_HC\_S9\_BAL}, proving
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordSec9Aux.ChordBalanceStatement}.
+
+\paragraph{Proof summary.}
+\begin{enumerate}
+\item \textbf{K\"onig--Hall 1-factorization.}
+  Given a $k$-regular ($k \ge 1$) digraph $H$ with no arcs inside $V_0$,
+  for every $S \subseteq V$ double-counting arcs leaving $S$ yields
+  $k|S| \le k|N^+_H(S)|$, hence $|S| \le |N^+_H(S)|$.
+  By Hall's marriage theorem (\texttt{Finset.all\_card\_le\_biUnion\_card\_iff\_exists\_injective}),
+  $H$ contains a $1$-regular subdigraph $M \subseteq H$ whose removal leaves a
+  $(k-1)$-regular subdigraph $H \setminus M$ with no arcs inside $V_0$.
+  Induction on $k$ produces the required $k$ pairwise arc-disjoint $1$-factors.
+\item \textbf{Cluster-level chord-sequence balancing.}
+  For each chord sequence $v_i(0) = i, \dots, v_i(t_i) = \mathrm{cycSucc}(i)$
+  of the universal walk $U$, the net chord-degree contribution at cluster $c$
+  telescopes to
+  \[
+    \mathrm{chordSeqOut}(i, c) - \mathrm{chordSeqIn}(i, \mathrm{cycSucc}(c))
+    = \mathbf{1}[i = \mathrm{cycSucc}(c)] - \mathbf{1}[i = c].
+  \]
+  Setting $d(c) = \mathrm{clusterIn}(M, \mathrm{cycSucc}(c)) - \mathrm{clusterOut}(M, c)$,
+  $1$-regularity of $M$ implies $\sum_c d(c) = 0$.
+  Taking prefix sums $\mathrm{pref}(k) = \sum_{j < k} d(j)$ shifted by
+  $S = \sum_c |d(c)|$ gives $w(k) = (S + \mathrm{pref}(k)) \in \mathbb{N}$
+  satisfying $0 \le w(k) \le 2S$ and $w(\mathrm{cycSucc}(c)) - w(c) = d(c)$
+  for every $c \in \mathrm{Fin}\,L$.
+\end{enumerate}
+\end{document}
