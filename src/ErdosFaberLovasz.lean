@@ -273,6 +273,7 @@ import ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCertAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordFactorAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordSec9Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardCycleAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardStepsAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbKOAux
