@@ -395,6 +395,7 @@ import ErdosFaberLovasz.Specs.Thm39DirKoV2BalRedRegSplit
 import ErdosFaberLovasz.Specs.Thm39DirKoV2BalRedShiftSplit
 import ErdosFaberLovasz.Specs.Thm39DirKoV2BalRedSplit
 import ErdosFaberLovasz.Specs.Thm39DirKoV3Bal
+import ErdosFaberLovasz.Specs.Thm39DirKoV3BalPrepPartV2Split
 import ErdosFaberLovasz.Specs.Thm39DirKoV3BalPrepSplit
 import ErdosFaberLovasz.Specs.Thm39DirKoV3BalPrepSplitV2
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
