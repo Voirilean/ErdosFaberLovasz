@@ -1,0 +1,45 @@
+\section{Balanced Non-Cyclic Core Construction (\texttt{EFL\_HC\_S9\_ABSORB\_NONCYC})}
+
+We prove \texttt{HardChordNonCyclicBuildStatement}, constructing the balanced non-cyclic core
+$(B_e, B_q, B_u) \subseteq D$ together with a \texttt{BalancedNonCyclicCert} for
+$r_E = 2^t \in [(\rho_E/4) m, \rho_E m]$ ($r_E \ge 256$) in the hard regime $(\delta_0/2) n < r$.
+
+\subsection{Modular Architecture}
+\begin{enumerate}
+  \item \textbf{Eulerian two-coloring} (\texttt{EulerSplit.lean}):
+    \texttt{exists\_euler\_orientation} orients every finite multigraph so that
+    $|\deg^+(v) - \deg^-(v)| \le 1$, enabling balanced $2$-splits of arbitrary incidence structures.
+  \item \textbf{Hierarchical dyadic pairing} (\texttt{DyadicSplit.lean}):
+    \texttt{exists\_hierarchical\_pairing} iteratively pairs vertices across clusters, yielding
+    $2$-colorings of bipartite incidences whose cluster and vertex loads stay balanced at all dyadic scales.
+  \item \textbf{Dyadic exceptional layer splitting} (\texttt{ExcSplit.lean}):
+    \texttt{exists\_balanced\_two\_split} and \texttt{exists\_dyadic\_exc\_split} recursively
+    halve a $2^t$-regular exceptional bipartite core into $2^t$ arc-disjoint acyclic
+    \texttt{FullException} layers $E_j$ satisfying the dyadic block degree bound
+    $d^+(v) + d^-(v) \le 2^q/8 + 2$ and per-layer cluster load bound $\le (d/200)m + 1$.
+  \item \textbf{Greedy exceptional core} (\texttt{ExcCore.lean}):
+    \texttt{build\_exc\_core\_and\_layers} greedily selects $r_E$ out-arcs and $r_E$ in-arcs for
+    each $x \in V_0$ while avoiding saturated non-$V_0$ vertices and saturated clusters, then
+    invokes \texttt{exists\_dyadic\_exc\_split} to produce $B_e$ and $E$.
+  \item \textbf{Regular pair embedding} (\texttt{RegularEmbed.lean}):
+    \texttt{exists\_arc\_in\_regular\_pair} and \texttt{embed\_edge\_list\_matching} embed any
+    list of reduced-digraph edges as a vertex-disjoint matching inside $D \setminus \mathrm{BadA}$
+    avoiding a bounded set of forbidden vertices per cluster.
+  \item \textbf{Imbalance routing} (\texttt{BalRoute.lean}):
+    \texttt{route\_cluster\_imbalance} routes each layer's zero-sum cluster imbalance $b_0$ via
+    short chord sequences avoiding high-load clusters, yielding a reduced-edge list with cluster
+    degree $\le (d/50)m + 2$.
+  \item \textbf{Cluster-balancing layers} (\texttt{BalLayers.lean}):
+    \texttt{build\_bal\_layers} greedily embeds $Q_0, \dots, Q_{r_E - 1} \subseteq D \setminus B_e$
+    so that each $E_j \cup Q_j$ is an acyclic cluster-balanced linear forest avoiding at least
+    $(d/2)m$ cyclic $D$-neighbors of every vertex, with prefix degree $\le s/5 + 2$ and pair
+    density $\le (d/16)m^2$.
+  \item \textbf{Universal-walk chord pool} (\texttt{ChordPool.lean}):
+    \texttt{build\_chord\_pool} greedily embeds $L \cdot N_u$ pairwise arc-disjoint
+    \texttt{IsChordSeqCopyV2} realizations $P_{i,s} \subseteq D \setminus (B_e \cup B_q)$ with
+    total semidegree $\le r_E/16$.
+  \item \textbf{Assembly} (\texttt{Main.lean}):
+    \texttt{hard\_chord\_noncyc\_build} combines the modules with the mainline
+    \texttt{chord\_sequence} and \texttt{universal\_walk\_from\_chord} theorems and verifies the
+    combined semidegree bound $d^{\pm}(B_e \cup B_q \cup B_u)(v) \le r_E/8 + 2 + r_E/5 + 2 + r_E/16 \le r_E/2$.
+\end{enumerate}
