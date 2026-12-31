@@ -1,0 +1,14 @@
+\section*{Section 5.1 parameter selection (\texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_V2\_BPARAM})}
+
+We prove \texttt{BalParamV2Statement} in \texttt{V2/Bal/Param/Main.lean}.
+
+Given $\alpha \in (0,1)$, we set $\tau = \alpha / 600 \in (0,1)$. Given $0 < \nu \le \tau$ and $\eta \in (0,1)$, we set $s = \eta \alpha \nu / 10000$ and choose
+\[
+  \alpha_{42} = s, \quad \alpha'_{42} = \frac{s}{100}, \quad \beta_1 = \frac{s}{10000}, \quad
+  d_{H3} = \frac{\eta}{8}\beta_1, \quad \beta_2 = \Bigl(1 - \frac{\eta}{8}\Bigr)\beta_1.
+\]
+Using Bertrand's postulate (\texttt{Nat.exists\_prime\_lt\_and\_le\_two\_mul}), we pick a prime $p \ge \max(5, 8/\alpha_{42}, 40000\,\beta_1 / d_{H3}^2)$, which simultaneously enforces $8 \le \alpha_{42} p$ and $100\,\varepsilon_S = 200\sqrt{\beta_1/p} \le d_{H3}$. Setting $\varepsilon_{\mathrm{bal}} = t^{12}$ for
+\[
+  t = \min\Bigl(\frac{\beta_1}{p},\, \frac{d_{H3}}{100},\, \frac{\alpha_{42}\beta_2}{200},\, \frac{\eta\beta_1}{16}\Bigr)
+\]
+gives $\varepsilon_{\mathrm{bal}}^{1/12} = t$, ensuring both the nonlinear Lemma~4.2 smallness $100 t \le \alpha_{42}(\beta_2 - t)$ and the slice-counting compatibility $(1 - \eta/2)\beta_1 \le (1 - \alpha_{42})(\beta_2 - t)$. Taking $d_{H2} = s/100$, $\varepsilon_{H2} = d_{H2}/100$, $\gamma = \min(s/10, \alpha'_{42}(\beta_2 - t)/1000)$, $\alpha_R = 300\tau$, $\nu_R = \nu/4$, and $\tau_R = 3\tau$ satisfies every inequality in \texttt{GoodS5ParamsV2Bal}.
