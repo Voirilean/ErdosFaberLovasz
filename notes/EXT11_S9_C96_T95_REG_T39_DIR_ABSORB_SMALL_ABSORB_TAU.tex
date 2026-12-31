@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL\_ABSORB\_TAU}
+
+This card is the corrected Sections 9--10 robust decomposition / absorption lemma
+of K\"uhn--Osthus (arXiv:1202.6219, Lemma 11.2 and Lemma 12.1) on a superregular
+cyclic blow-up setup, with the smallness hierarchy $\tau \le \alpha/8$ and
+$\tau \le 1/6$ recorded in the hypotheses.
+
+\paragraph{Split.}
+The card is split into two flat, independent sub-cards:
+\begin{enumerate}
+\item \texttt{...\_ABSORB\_TAU\_CORE} proves \texttt{BlowupAbsorberCoreStatement}:
+  the strengthened quantitative absorber core (absorber degree $ra \le (\delta_0/2)n$,
+  threshold $\gamma \le \delta_0/2$, $\varepsilon \le \varepsilon_0 \le \delta_0/4$,
+  cluster-size hypothesis $4L \le m$, absorption with no arcs inside $V_0$ itself,
+  so that no change of exceptional set is needed).
+\item \texttt{...\_ABSORB\_TAU\_SIZE} proves \texttt{BlowupClusterSizeStatement}:
+  the elementary count $|V_0| + L m = n$ in a superregular cyclic blow-up setup,
+  which converts $|V_0| \le n/2$, $L \le L_1$ and $8L_1^2 \le n$ into $4L \le m$.
+\end{enumerate}
+
+\paragraph{Reduction proof.}
+Given the base parameters, use the core's constants $L_0$, $\varepsilon_0 \le \delta_0/4$,
+and for each $L_1 \ge L_0$ the core's $\gamma \le \delta_0/2$ and $n_0$. Set
+$n_0' := \max(n_0, 8L_1^2)$. For $n \ge n_0'$ and a superregular blow-up setup with
+$\varepsilon \le \varepsilon_0$, we have $|V_0| \le \varepsilon n \le \delta_0 n/4 < n/2$;
+the counting lemma gives $4L \le m$; the core absorber then yields a regular
+$A \subseteq D$ with $ra \le (\delta_0/2)n \le \delta_0 n$ absorbing every
+$k$-regular $H \subseteq D$ disjoint from $A$ with no arcs inside $V_0$ and
+$1 \le k \le \gamma n$. Taking $V_0' := V_0$ gives $V_0 \subseteq V_0'$,
+$|V_0'| \le (\delta_0/4)n \le \delta_0 n$, and the required Hamilton decomposition
+of $A \cup H$ into $ra + k$ directed Hamilton cycles.
+
+\paragraph{Paper alignment.}
+The core statement corresponds to Lemma 11.2 and Lemma 12.1 of
+\texttt{docs/shared/papers/KuhnOsthus2013-RegularExpandersTournaments.pdf}
+(arXiv:1202.6219), i.e.\ the chord absorbing step (Section 9) combined with the
+parity-extended cycle absorbing step (Section 10). The hierarchy
+$\tau \le \alpha/8$ and $\tau \le 1/6$ ensures $2\tau \le \alpha/4 \le 1/3$, so the
+robust outexpander hypothesis on the reduced digraph is non-vacuous and the
+minimum semidegree $(\alpha/2)L$ exceeds the threshold $2\cdot(2\tau)L$ needed in
+Lemmas 7.2 and 9.1. The enlargement of the exceptional set to $V_0' \supseteq V_0$
+is absorbed by taking $V_0' = V_0$ after choosing $\varepsilon_0 \le \delta_0/4$.
+\end{document}
