@@ -1,0 +1,31 @@
+\section*{EFL\_HC\_S9\_EXC: $V_0$-Biregular Bounded-Degree Exceptional Sequences (KO \S7.3, \S9.4)}
+
+This module proves \texttt{V0BiregularExceptionalStatement}
+(\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordSec9Aux}).
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Greedy Matchings (\texttt{Exc/Greedy.lean}).}
+  \texttt{exists\_greedy\_out\_matching} constructs an arc-matching $M_{\mathrm{out}} \subseteq F$
+  covering $S$ once as tails with pairwise distinct heads whenever every $x \in S$ has
+  out-degree at least $k \ge |S|$ in $F$, by induction on $S$.
+  \texttt{exists\_greedy\_in\_matching} obtains the symmetric in-matching via \texttt{Prod.swap},
+  and \texttt{fullException\_of\_out\_in} combines a cross out-matching and cross in-matching
+  into a \texttt{FullException V0 E} with exact degree $1$ on $V_0$ and semidegrees $\le 1$
+  outside $V_0$.
+
+  \item \textbf{Markov Saturation Bound and Inductive Construction (\texttt{Exc/Main.lean}).}
+  Setting $L_0 = 7$, $\varepsilon_0 = \delta_0 / 128$, and $n_0 = 3$, the hard-regime
+  hypothesis $(\delta_0 / 2) n < r$ together with $|V_0| \le \varepsilon_0 n$ and
+  $r_E \le (\delta_0 / 4) m \le (\delta_0 / 4) n$ gives $18|V_0| + r_E < r$.
+  We construct $E_0, \dots, E_{r_E - 1}$ sequentially in \texttt{build\_exc\_family} with
+  degree cap $\mathrm{cap} = \lfloor r_E / 16 \rfloor + 1$ outside $V_0$.
+  At step $t < r_E$, the union $U_t$ has $t |V_0|$ arcs entering $V \setminus V_0$ and
+  $t |V_0|$ arcs leaving $V \setminus V_0$. Since $t < 16\,\mathrm{cap}$, Markov's
+  inequality (\texttt{markov\_bad\_in\_card}, \texttt{markov\_bad\_out\_card}) bounds each
+  saturated set $B_{\mathrm{in}}, B_{\mathrm{out}} \subseteq V \setminus V_0$ by $16|V_0|$.
+  Hence every $x \in V_0$ retains at least $r - t - |V_0| - 16|V_0| \ge |V_0|$ available
+  out-arcs and in-arcs in $D \setminus U_t$ avoiding $V_0$ and the saturated sets,
+  yielding $E_t$ greedily and preserving all invariants uniformly for all $V_0$
+  (including $V_0 = \emptyset$ and $|V_0| = 1$).
+\end{enumerate}
