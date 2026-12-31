@@ -1,0 +1,15 @@
+\section{Prefix-Layered Chord-Bundle Pool (\texttt{EFL\_HC\_S9\_CLOSE\_PREFIX\_BU})}
+
+\subsection{Goal}
+Given a balanced non-cyclic certificate $C$ on a superregular blow-up $(V_0, (V_c)_{c \in [L]}, R)$ of a robust out-expander $D$ with universal walk $U$ and $r_E \in [\rho_E m / 4, \rho_E m]$, we replace $C.\mathrm{Bu}$ by a well-spread prefix-layered chord-bundle pool $C'.\mathrm{Bu}$ placed exclusively on prefix layers $j \in [0, K)$ where $K = \lfloor r_E / 2 \rfloor$, with $b_0 = \lfloor \frac{\rho_{\mathrm{CA}} d^4 \nu}{10^5 L} m \rfloor$ copies per layer, preserving $(E, Q, B_e, B_q)$ verbatim and providing per-step arc sets $\mathrm{stepArcs}(i, \mathrm{st}, j)$ satisfying pairwise and subset-$T$ expansion.
+
+\subsection{Architecture}
+The Lean 4 formalization is organized into six modular files under \texttt{Close/PrefixBu/}:
+\begin{enumerate}
+  \item \texttt{Pessimistic.lean}: Generic deterministic conditional-expectation / pessimistic-estimator engine (\texttt{exists\_good\_seq\_choices}) tracking simultaneous lower-tail potentials $\mathrm{potLow}$ (with $\lambda = \ln 2$, factor $1 - p/2$) and upper-tail potentials $\mathrm{potUp}$ (with $\lambda = \ln 2$, factor $1 + p$), plus the exact 2-endpoint deletion bound \texttt{untouched\_arcs\_ge}.
+  \item \texttt{LayerGeom.lean}: Universal-walk step index \texttt{StepIdx} ($N_{\mathrm{st}} = \sum_i \mathrm{len}(i) \le 6 L / \nu$), canonical $M$-element subset selector \texttt{canonSubset}, and $\varepsilon$-regularity pair counting lemma \texttt{regular\_avail\_pair\_ge}.
+  \item \texttt{SlotState.lean}: Sequential slot encoding $t = j (N_{\mathrm{st}} b_0) + \mathrm{idx} \cdot b_0 + r$ in layer-major order, state invariant \texttt{PrefixInv} (enforcing $d_{\mathrm{out}} + d_{\mathrm{in}} \le r_E / 1000$ via \texttt{forbDeg}, per-layer degree $\le 1$ via \texttt{forbLay}, and disjointness from $B_e, B_q, E_j \cup Q_j$), and layer-freezing lemmas once $t \ge (j+1) N_{\mathrm{st}} b_0$.
+  \item \texttt{PrefixEvents.lean}: Double-counting lemma \texttt{good\_T\_layers\_card\_ge} showing that for any $T \subseteq [K]$ with $|T| \le 0.66 K$ and any vertex set $U^\star$ whose vertices have $2 \cdot \mathrm{badPrefixCount}(T, u) \le |T| - 0.332 K$, at least $0.005 K$ layers $j' \in [K] \setminus T$ capture $\ge 0.005 |U^\star|$ vertices in $\mathrm{eqIsoSet}(j')$.
+  \item \texttt{BuildPrefixPool.lean}: Instantiates \texttt{exists\_good\_seq\_choices} with lower-tail events $I_{\mathrm{pair}}$ (both $j_0 < j'$ using the already-frozen layer $j_0$, and $j' < j_0$ targeting $A_0 \times B_0$), $I_{T,\mathrm{out}}$, $I_{T,\mathrm{in}}$, and upper-tail events $I_{\mathrm{up}}$ bounding hits on the canonical subset $S_{\mathrm{sub}} \subseteq S_{\mathrm{all}}$ when layer $j_0 > j'$ is built later.
+  \item \texttt{Main.lean}: Proves \texttt{prefix\_bu\_build : PrefixCleanBuBuildStatement}, verifying all numerical and asymptotic hypotheses (including exponential potential sums $< 1/4$ each via $e^x \ge x^k / k!$) and assembling $(C', b_0, \mathrm{PrefixCleanBuCert})$.
+\end{enumerate}
