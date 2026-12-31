@@ -1,0 +1,15 @@
+Reduction of the core robust absorber statement into its two regimes.
+
+The parent statement splits according to the comparison between the ambient
+degree `r` and the absorber budget `(δ0 / 2) * n`:
+
+* `..._CORE_HARD` proves the hard regime `(δ0 / 2) * n < r` (Kühn--Osthus
+  Sections 9--10, Lemma 11.2 / 12.1).
+* `..._CORE_TRIVIAL` proves the trivial regime `r ≤ (δ0 / 2) * n`, where one
+  takes `A := D` of degree `ra := r`; for every `H` disjoint from `A` of degree
+  `k ≥ 1` there is no such `H`, so the absorption condition is vacuous.
+
+The file `Core/Main.lean` combines the two witness families (`L0`, `ε0`,
+`γ`, `n0`) by taking `max L0`, `min ε0`, `min γ`, `max n0`.  Both child
+statements keep the exact quantifier order and hypotheses of the locked parent
+target; no `V0` enlargement or extra hypothesis is added.
