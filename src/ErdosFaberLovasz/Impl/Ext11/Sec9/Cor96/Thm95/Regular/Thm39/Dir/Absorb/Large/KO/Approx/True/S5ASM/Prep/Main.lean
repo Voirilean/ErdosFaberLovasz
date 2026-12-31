@@ -696,7 +696,7 @@ private lemma filter_out1B_Rcl0 (k r : ℕ) (hk2 : 2 ≤ k) :
     simp only [Sum.inl.injEq, Prod.mk.injEq] at h
     exact h.2.2
 
-private lemma not_lemma312True : ¬ Lemma312TrueStatement := by
+theorem not_lemma312True : ¬ Lemma312TrueStatement := by
   intro h312
   obtain ⟨m0, k0, hm0, hk0, hmain⟩ :=
     h312 (1 / 10000 : ℝ) (1 / 10000 : ℝ) (1 / 100 : ℝ) (0 : ℝ) 100

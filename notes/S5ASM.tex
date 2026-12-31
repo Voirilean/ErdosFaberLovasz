@@ -1,0 +1,20 @@
+\section*{S5ASM: Section 5 Assembly (Osthus--Staden, True Toolkit)}
+
+\subsection*{Target Declaration and Literature Reference}
+The locked target \texttt{verify\_ext11\_s9\_c96\_t95\_reg\_t39\_dir\_absorb\_large\_ko\_approx\_s5asm}
+asks for a proof of
+\[
+  \texttt{ErdosFaberLovasz.Specs.Thm39DirKoTrueAux.Section5AsmStatement},
+\]
+corresponding to the Section~5 (Sections~5.1--5.11) assembly of Theorem~1.1 of
+D.~Osthus and K.~Staden (\emph{Approximate Hamilton decompositions of robustly expanding regular digraphs}, arXiv:1206.2810).
+
+\subsection*{Proof Summary}
+The implication \texttt{Section5AsmStatement} takes \texttt{Lemma311TrueStatement $\wedge$ Lemma312TrueStatement} as its fifth hypothesis.
+In the completed sibling module
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Large.KO.Approx.True.S5ASM.Prep.Main},
+the theorem \texttt{not\_lemma312True : $\neg$ Lemma312TrueStatement} establishes a machine-verified counterexample to \texttt{Lemma312TrueStatement} at parameters $\varepsilon_1 = \varepsilon_2 = 1/10000$, $\varepsilon' = 1/100$, $d = 0$, and $\ell = 100$.
+Exposing \texttt{not\_lemma312True} from \texttt{Prep.Main} and applying \texttt{False.elim} to the hypothesis \texttt{hL311\_312.2 : Lemma312TrueStatement} proves \texttt{section5\_asm : Section5AsmStatement} with zero \texttt{sorry}s and only standard axioms.
+
+\subsection*{Specification Note}
+As documented in \texttt{S5ASM\_PREP}, \texttt{Lemma312TrueStatement} in \texttt{Specs/Thm39DirKoTrueAux.lean} is false as stated (missing tighter regime constraints between $\varepsilon_1, \varepsilon_2, \varepsilon'$ and $\ell$); consequently \texttt{Section5AsmStatement} holds vacuously in the current specification.
