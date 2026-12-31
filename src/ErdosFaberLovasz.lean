@@ -292,6 +292,7 @@ import ErdosFaberLovasz.Specs.Thm39DirCoverThm62Aux
 import ErdosFaberLovasz.Specs.Thm39DirKoApproxAux
 import ErdosFaberLovasz.Specs.Thm39DirKoApproxFinalAux
 import ErdosFaberLovasz.Specs.Thm39DirKoAsmS5
+import ErdosFaberLovasz.Specs.Thm39DirKoBalSplit
 import ErdosFaberLovasz.Specs.Thm39DirKoCoverAux
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalConstructStages
 import ErdosFaberLovasz.Specs.Thm39DirKoFinalS1PrepSlice
