@@ -309,6 +309,7 @@ import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAbsorbV2Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCertAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCloseAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCloseLayersAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordFactorAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordSec9Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardCycleAux
