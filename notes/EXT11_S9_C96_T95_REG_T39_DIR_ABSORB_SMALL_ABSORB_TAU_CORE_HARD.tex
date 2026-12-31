@@ -1,0 +1,29 @@
+\section{Hard Regime of the Core Robust Absorber}
+
+We factor \texttt{BlowupAbsorberCoreHardStatement} (the hard regime $(\delta_0/2)n < r$
+of the robust decomposition / absorption lemma, K\"uhn--Osthus \texttt{arXiv:1202.6219},
+\S\S 9--11, Lemma~11.2 / Lemma~12.1) into two independent flat sub-cards using a
+$V_0$-biregular degree split and a pure $V \setminus V_0$ cyclic blow-up residual:
+
+\begin{enumerate}
+  \item \texttt{EFL\_CORE\_HARD\_CHORD} (\texttt{BlowupHardChordStatement}):
+    for any density parameter $\eta \in (0, \delta_0/4]$ chosen after $L_1$, constructs
+    $CA \subseteq D$ with $1 \le d_1 \le r_{CA} \le \eta m$ which is $(r_{CA}, r_{CA}-d_1)$-biregular
+    on $(V \setminus V_0, V_0)$, such that for every $k$-regular $H \subseteq D \setminus CA$
+    ($1 \le k \le \gamma n$) avoiding arcs inside $V_0$, there is a $d_1$-regular pure cyclic
+    blow-up $H_1 \subseteq CA$ on $V \setminus V_0$ with $(CA \setminus H_1) \cup H$
+    Hamilton-decomposable into $r_{CA} - d_1 + k$ directed Hamilton cycles.
+  \item \texttt{EFL\_CORE\_HARD\_CYCLE} (\texttt{BlowupHardCycleStatement}):
+    chooses $\eta \in (0, \delta_0/4]$ (after $L_1$) so that for any prior
+    $(q, q - d_1)$-biregular $Q \subseteq D$ with $1 \le d_1 \le q \le \eta m$, there exists
+    $PCA \subseteq D \setminus Q$ which is $(r_{PCA}, r_{PCA}+d_1)$-biregular on
+    $(V \setminus V_0, V_0)$ with $r_{PCA} + q \le (\delta_0/2)n$, such that
+    $PCA \cup H_1$ is Hamilton-decomposable into $r_{PCA} + d_1$ directed Hamilton cycles
+    for every $d_1$-regular pure cyclic blow-up $H_1 \subseteq Q$ on $V \setminus V_0$.
+\end{enumerate}
+
+Setting $A := CA \cup PCA$ and $r_A := r_{CA} + r_{PCA}$ gives an $r_A$-regular absorber
+with $r_A \le (\delta_0/2)n$: on $V \setminus V_0$ the degrees sum to $r_{CA} + r_{PCA}$,
+and on $V_0$ they sum to $(r_{CA} - d_1) + (r_{PCA} + d_1) = r_{CA} + r_{PCA}$.
+For any admissible $H$, the disjoint union $((CA \setminus H_1) \cup H) \cup (PCA \cup H_1) = A \cup H$
+yields a directed Hamilton decomposition into $(r_{CA} - d_1 + k) + (r_{PCA} + d_1) = r_A + k$ cycles.
