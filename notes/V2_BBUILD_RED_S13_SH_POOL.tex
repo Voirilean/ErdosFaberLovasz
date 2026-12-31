@@ -1,0 +1,8 @@
+\section{Osthus--Staden Section 5.3: Bridges and Red Pools from \texttt{RegPartShiftCertV2}}
+
+We prove \texttt{RegPoolShiftV2Statement} in three modular files under \texttt{ShiftPool/}:
+\begin{itemize}
+  \item \texttt{Padding.lean}: greedy regular padding (\texttt{exists\_regular\_superset}) extending any bounded-degree multidigraph ($\le k$) to a $k$-regular multidigraph.
+  \item \texttt{Equitable.lean}: vertex splitting plus \texttt{prop43\_fixed} (Hall 1-factorization) to construct an equitable $k$-edge-partition (\texttt{exists\_equitable\_bipartite\_partition}) of any finite bipartite edge set $E \subseteq A \times B$ with left lower bound $\lfloor d^+(a)/k \rfloor$ and right upper bound $\lceil d^-(b)/k \rceil$.
+  \item \texttt{Main.lean}: partitions \texttt{C.D\_rem} into the $2 \cdot P.p$ pairwise disjoint outgoing/incoming $(a, b)$ buckets, applies equitable partitioning per bucket across the slices assigned to that bucket, sets $\ell = 1$ with bridge vertex $x_0 \in \texttt{C.exc}$ (valid via \texttt{C.hσ0\_single}), and verifies all degree, disjointness, and capacity bounds (\texttt{cap\_bound\_of\_equitable}).
+\end{itemize}
