@@ -1,0 +1,76 @@
+\section{Chord Absorption of $V_0$-Isolated Leftover $H_{\mathrm{left}}$ (\texttt{EFL\_HC\_S9\_CLOSE\_NO\_V0\_ABSORB})}
+
+\subsection{Target Statement}
+We formalize \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCloseV3Aux.NoV0ChordAbsorbStatement}
+in the namespace
+\texttt{ErdosFaberLovasz.Impl.Ext11.Sec9.Cor96.Thm95.Regular.Thm39.Dir.Absorb.Small.AbsorbTau.Core.Hard.Chord.Absorb.Close.NoV0Absorb},
+exported via \texttt{no\_v0\_absorb} (\texttt{Main.lean}).
+
+Given a superregular blow-up setup $(V_0, (V_c)_{c \in \mathrm{Fin}\,L}, R)$, a balanced non-cyclic core $C'$
+with $r_E = 2^t \ge 256$ layers, a prefix-layered chord-bundle certificate $\mathrm{PB} : \mathrm{PrefixCleanBuCert}$
+with $b_0$ copies per chord step in each prefix layer $j \in \mathrm{Fin}(r_E/2)$, a complementing cyclic slice
+$B_c$ certified by $\mathrm{GoodCyclicSliceCert}$ at $\eta_c := \mathrm{closeV3EtaChord}(d,\eta,\nu)$, and any
+$V_0$-isolated $k_{\mathrm{left}}$-regular subdigraph $H_{\mathrm{left}} \subseteq D \setminus (B_c \cup C'.B_e \cup C'.B_q \cup C'.B_u)$
+with $k_{\mathrm{left}} \le \mathrm{closeV3RhoPG}(\delta_0,d,\eta,\nu,L_1) \cdot m$, we construct a pure cyclic blow-up
+$H_1 \subseteq B_c$ of exact degree $r_{\mathrm{CA,chord}} - r_E + k_{\mathrm{left}}$ on $V \setminus V_0$ such that
+$((B_c \cup C'.B_e \cup C'.B_q \cup C'.B_u) \setminus H_1) \cup H_{\mathrm{left}}$ decomposes into $r_E$ directed
+Hamilton cycles.
+
+\subsection{Modular Proof Decomposition}
+
+\begin{enumerate}
+  \item \textbf{Greedy Prefix Placement} (\texttt{GreedyHLeft.lean}, theorem \texttt{greedy\_place\_H\_left}):
+  Let $s := r_E / 2 = 2^{t-1}$. On the prefix $[0, s)$, $C'.\mathrm{hE\_dyadic}(t-1,0)$, $C'.\mathrm{hQ\_prefix}(s)$,
+  and $\mathrm{PB.hBu\_deg\_tight}$ bound every $v \notin V_0$ to at most $(s/8 + 2) + (s/5 + 2) + s/500$
+  incident layers (\texttt{badPrefixCount\_univ\_le}). Greedily placing each arc $e = (u,v) \in H_{\mathrm{left}}$
+  into a layer $j \in \mathrm{Fin}\,s$ where both endpoints are isolated in $E_j \cup Q_j \cup \mathrm{layerBuPrefix}_j \cup H_j$
+  and $|H_j| < K_H := \lfloor 20 |H_{\mathrm{left}}| / s \rfloor + 1$ succeeds at every step because at most
+  $2(0.327 s + 4) + 4 k_{\mathrm{left}} + s/20 < s$ layers are forbidden. This partitions $H_{\mathrm{left}}$
+  into vertex-disjoint matchings $(H_j)_{j \in \mathrm{Fin}\,s}$ with $|H_j| \le K_H$.
+
+  \item \textbf{Cluster-Balancing Demands} (\texttt{ClusterBalance.lean}, theorem \texttt{exists\_balanced\_chord\_demands}):
+  By telescoping (\texttt{chordSeq\_telescope}), the $i$-th chord sequence of $U$ has net cluster imbalance
+  $+1$ at $\mathrm{cycPred}(i)$ and $-1$ at $i$. Summing over the cyclic interval $[b, a]$ cancels the imbalance
+  of any arc in $V_a \times V_b$ (\texttt{sum\_arcInInterval\_telescope}), giving counts $w_j(i) \le |H_j| \le K_H$.
+  Since $H_{\mathrm{left}}$ is $k_{\mathrm{left}}$-regular on $V \setminus V_0$, its global cluster imbalance is $0$,
+  so $W(i) := \sum_j w_j(i) = W_0$ is constant in $i$ (K\"uhn--Osthus Lemma~9.5, Claim~2). Shifting by an equitable
+  split $s'_j \in \{\lfloor (s b_0 - W_0)/s \rfloor, \lceil (s b_0 - W_0)/s \rceil\}$ yields demands
+  $\mathrm{targetDemand}(j,i) = w_j(i) + s'_j$ summing to $s b_0$, within $K_H + 1$ of $b_0$, and cancelling
+  the exact cluster imbalance of every $H_j$.
+
+  \item \textbf{Unit-by-Unit Shortest-Path Augmenting Transfers} (three independently verified modules):
+  \begin{itemize}
+    \item \emph{Module 4A: Single Augmenting Path Shift} (\texttt{UnitPathShift.lean}, theorem \texttt{shift\_along\_aug\_path}):
+    Iterating single-edge shifts (\texttt{shiftOneEdge}) along a simple directed path $p = [j_0, \dots, j_\ell]$
+    in the reverse transfer graph preserves \texttt{ValidState} (stepwise partition conservation,
+    $d^+ + d^- \le 1$ on $V \setminus V_0$ in every layer, no same-step collisions, symmetric-difference
+    tracking by \texttt{movedIn}/\texttt{movedOut}), increments $|{\mathrm{cur}}(\mathrm{idx}, j_0)|$ by $+1$,
+    decrements $|{\mathrm{cur}}(\mathrm{idx}, j_\ell)|$ by $-1$, and updates \texttt{movedIn}, \texttt{movedOut},
+    \texttt{midMoves} by at most $1, 1, 2$ on path vertices.
+    \item \emph{Module 4B: 3-Regime Reverse BFS Expansion} (\texttt{BfsExpansion.lean}, theorem \texttt{exists\_short\_aug\_path}):
+    Excluding saturated layers $\mathrm{Sat} := \{j : \mathrm{movedIn}(j) + \mathrm{movedOut}(j) \ge 5\cdot 10^{-10} d^5 b_0\}$
+    from intermediate BFS vertices, we prove:
+    Regime~1 ($1 \le |T| \le 0.335 s$, \texttt{bfs\_regime1\_expand}) via double counting and $\mathrm{PB.hstep\_pair}$;
+    Regime~2 ($0.335 s < |T| \le 0.66 s$, \texttt{bfs\_regime2\_expand}) via averaging/Markov (\texttt{regime2b\_large\_star}),
+    $\mathrm{PB.hstep\_T\_out}/\mathrm{hstep\_T\_in}$, and conservation of $C'.B_u$ incidence under transfers
+    (\texttt{blocked\_layers\_card\_le}); and
+    Regime~3 ($|T| > 0.66 s$, \texttt{bfs\_regime3\_hit\_surplus}) directly hitting any surplus layer $a \notin T$ in one step.
+    Hence a simple augmenting path of length $\ell \le 10^{10} / d^7$ exists.
+    \item \emph{Module 4C: Cumulative Move and Saturation Counting} (\texttt{AugmentCounting.lean}, theorem \texttt{augment\_to\_exact\_targets}):
+    Using $k_{\mathrm{left}} \le \mathrm{closeV3RhoPG} \cdot m$ (with the $d^{30}/10^{50}$ factor),
+    $K_H + 1 \le 10^{-42} (d^{26}\nu/L) b_0$, giving total initial deficit $D_0 \le 6\cdot 10^{-42} d^{26} s b_0$,
+    cumulative moves $\sum \mathrm{movedOut} \le 6\cdot 10^{-32} d^{19} s b_0 \ll 10^{-11} d^7 s b_0$,
+    saturated-layer count $|\mathrm{Sat}| \le 10^{-11} d^7 s$, and per-layer bound
+    $\mathrm{movedIn}(j) + \mathrm{movedOut}(j) \le 10^{-9} d^5 b_0$ inductively through every unit transfer
+    until $D = 0$ and every step achieves its exact target counts.
+  \end{itemize}
+
+  \item \textbf{Layer-by-Layer Closure} (\texttt{LayerClose.lean}, theorem \texttt{close\_all\_layers}; assembled in \texttt{Main.lean}, theorem \texttt{no\_v0\_absorb}):
+  Keeping suffix layers $[s, r_E)$ untouched ($P_j = C'.E_j \cup C'.Q_j$) and setting
+  $P_j = C'.E_j \cup C'.Q_j \cup H_j \cup \mathrm{curBu}_j$ on $[0, s)$, every layer is acyclic
+  (\texttt{noClosedCycle\_of\_deg\_le\_one}), $V_0$-1-regular, cluster-balanced, and retains
+  $\ge (\mathrm{closeRhoCA}(d,\eta_c) d / 16) m$ isolated $B_c$-neighbors and $\ge (d/4) m$ isolated $D$-neighbors.
+  Sequential application of \texttt{Close.Ham.close\_single\_layer} (using \texttt{Thm39MergeT46.Main.theorem46})
+  closes all $r_E$ layers into directed Hamilton cycles and leaves $H_1 := B_c \setminus \bigcup_j M_j$,
+  a pure cyclic blow-up of exact degree $r_{\mathrm{CA,chord}} - r_E + k_{\mathrm{left}}$ on $V \setminus V_0$.
+\end{enumerate}
