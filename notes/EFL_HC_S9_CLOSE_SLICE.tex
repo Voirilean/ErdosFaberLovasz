@@ -1,0 +1,15 @@
+\section{Complementing pure cyclic slice (\texttt{EFL\_HC\_S9\_CLOSE\_SLICE})}
+
+Given a balanced non-cyclic core $(B_e, B_q, B_u)$ certified by \texttt{BalancedNonCyclicCert} with $r_E$ layers, we construct a pure cyclic slice $B_c \subseteq D \setminus (B_e \cup B_q \cup B_u)$ and integer $r_{\mathrm{CA}} = \lfloor \rho m \rfloor$ with $\rho = \min(\eta/2, d/8)$ satisfying \texttt{GoodCyclicSliceCert}.
+
+\begin{enumerate}
+\item \textbf{Probabilistic sub-slice sampling (\texttt{Sample.lean}).} Independently on each cyclic pair $(V_i, V_{i+1})$, sample each arc of $E_i = (V_i \times V_{i+1}) \cap (D \setminus B_{\mathrm{nc}})$ with probability $p = \rho / 2$ (using the self-contained finite Bernoulli product space and Chernoff bounds in \texttt{Prob.lean}). For sufficiently large $m$, a union bound yields a sample $S_i \subseteq E_i$ with:
+  \begin{itemize}
+  \item maximum out-/in-degree $\le \frac{3}{4}\rho m$ (bounded via the full product $V_i \times V_{i+1}$),
+  \item at least $\frac{\rho d}{8} m$ arcs to/from $(E_j \cup Q_j)$-free cyclic $D$-neighbors of every vertex,
+  \item at least $\frac{\rho}{4} |D \cap (X \times Y)|$ arcs between every pair of subsets $X \subseteq V_i, Y \subseteq V_{i+1}$ of size $\ge \frac{\tau_0}{2} m$ and density $> d/16$,
+  \item at most $\frac{3}{4}\rho |S||T|$ arcs between every pair $S \subseteq V_i, T \subseteq V_{i+1}$ of size $\ge \frac{3}{32} d m$.
+  \end{itemize}
+\item \textbf{Gale--Ore completion (\texttt{Complete.lean}).} On the residual bipartite digraph $G_i = E_i \setminus S_i$, set target degrees $a'(u) = r_{\mathrm{CA}} - d^+_{B_{\mathrm{nc}}}(u) - d^+_{S_i}(u)$ and $b'(w) = r_{\mathrm{CA}} - d^-_{B_{\mathrm{nc}}}(w) - d^-_{S_i}(w)$. Cluster balance of $B_{\mathrm{nc}}$ implies $\sum a' = \sum b'$, and superregularity plus the sample upper bound imply the Gale--Ore cut condition. Applying \texttt{exists\_bipartite\_degree\_subgraph} gives $F_i \subseteq G_i$ so that $B_{c,i} = S_i \cup F_i$ achieves exact complementing degrees.
+\item \textbf{Assembly (\texttt{Main.lean}).} Taking $B_c = \bigcup_i B_{c,i}$ yields \texttt{GoodCyclicSliceCert} and proves \texttt{CloseSliceStatement}.
+\end{enumerate}
