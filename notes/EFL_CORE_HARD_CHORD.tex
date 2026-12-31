@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Split Notes for \texttt{EFL\_CORE\_HARD\_CHORD} (K\"uhn--Osthus \S 9, \S 11)}
+\begin{document}
+\maketitle
+
+\section{Overview}
+We decompose \texttt{BlowupHardChordStatement} into three independent, literature-aligned flat sub-cards in \texttt{Thm39AbsorbHardChordSec9Aux.lean}:
+\begin{enumerate}
+  \item \texttt{EFL\_HC\_S9\_BAL} (\texttt{ChordBalanceStatement}): K\"onig--Hall 1-factorization of loopless $k$-regular subdigraphs $H$ ($1 \le k$, no arcs inside $V_0$) together with cluster-level chord-sequence balancing along any universal walk $U$.
+  \item \texttt{EFL\_HC\_S9\_EXC} (\texttt{V0BiregularExceptionalStatement}): greedy construction (with Markov's inequality on $V \setminus V_0$) of $r_E$ arc-disjoint complete exceptional sequences \texttt{FullException} $V_0$ $(E_j)$ inside $D$ for any $1 \le r_E \le (\delta_0/4) m$, yielding exact degree $r_E$ on $V_0$ and bounded semidegree $\le r_E/16 + 1$ outside $V_0$ (uniform across all $V_0$, including $V_0 = \emptyset$ and $|V_0| = 1$).
+  \item \texttt{EFL\_HC\_S9\_ABSORB} (\texttt{HardChordFromBalExcStatement}): Section 9 chord absorber construction and absorption from the two kits above plus the existing mainline Lemma 9.1--9.3 infrastructure, avoiding both circularity and fragile monolithic certificate quantification.
+\end{enumerate}
+
+\section{Reduction}
+\texttt{Core/Hard/Chord/Main.lean} proves \texttt{BlowupHardChordStatement} with zero \texttt{sorry} by applying \texttt{Absorb.hard\_chord\_of\_bal\_exc} to \texttt{Balance.chord\_balance} and \texttt{Exc.v0\_biregular\_exceptional}.
+\end{document}
