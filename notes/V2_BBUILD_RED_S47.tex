@@ -1,0 +1,28 @@
+\section*{V2\_BBUILD\_RED\_S47: Bipartite Red-Edge Extraction (\texttt{AttachRedV2Statement})}
+
+\subsection*{Overview}
+Given a global pre-red certificate \texttt{PrepCertV2} (Sections 5.1--5.5 of Osthus--Staden), we construct a \texttt{RedCertV2} certificate (Sections 5.6--5.7) by extracting bounded-degree, bounded-imbalance red arc sets $R_{\mathrm{red}} = R_{\mathrm{out}} \cup R_{\mathrm{in}}$ on each slice $i \in \{0,\dots,r'-1\}$ independently from the pairwise disjoint pools $(\mathrm{PoolOut}_i, \mathrm{PoolIn}_i)$.
+
+\subsection*{Bipartite $(\kappa, D)$-Factor Extraction (\texttt{BipartiteFactor.lean})}
+For a bipartite arc set $G \subseteq A \times B$ with left minimum out-degree $d_{\min} \ge \kappa > 0$, right maximum in-degree $d_{\max}$, and capacity inequality $\kappa \cdot d_{\max} \le d_{\min} \cdot D$:
+\begin{enumerate}
+  \item For every $S \subseteq A$ and $T \subseteq B$, writing $T^c = B \setminus T$,
+  \[
+    d_{\min} |S| \le e_G(S, B) = e_G(S, T) + e_G(S, T^c) \le e_G(S, T) + d_{\max} |T^c|.
+  \]
+  Multiplying by $\kappa$ and using $\kappa \le d_{\min}$ and $\kappa d_{\max} \le d_{\min} D$ yields
+  \[
+    \kappa |S| + D |T| \le D |B| + e_G(S, T).
+  \]
+  \item Taking $S = A, T = \emptyset$ gives $\mathrm{slack} := D |B| - \kappa |A| \ge 0$. Padding the left side with $\mathrm{slack}$ unit-demand dummy vertices connected to all of $B$ yields a balanced bipartite instance $(E', a', b')$ with $\sum a' = \sum b' = D |B|$.
+  \item For any $S' = S_1 \sqcup S_2$ and $T \subseteq B$, the Gale--Ore cut condition holds trivially when $T = \emptyset$ (since $\kappa |S_1| + |S_2| \le \kappa |A| + \mathrm{slack} = D |B|$) and follows from $|S_2| \le |S_2| |T|$ plus the inequality in (1) when $|T| \ge 1$.
+  \item Applying \texttt{exists\_bipartite\_degree\_subgraph} (from \texttt{Orient.L33.Flow}) and restricting to the original left vertices $A$ produces $H \subseteq G$ with $\deg^+_H(x) = \kappa$ for all $x \in A$ and $\deg^-_H(y) \le D$ for all $y \in B$.
+\end{enumerate}
+
+\subsection*{Slice Assembly (\texttt{Main.lean})}
+Applying \texttt{exists\_bipartite\_kap\_factor} to $\mathrm{PoolOut}_i$ (with bound $D_{\mathrm{out}}$) and \texttt{exists\_bipartite\_kap\_factor\_rev} to $\mathrm{PoolIn}_i$ (with bound $D_{\mathrm{in}}$) yields $R_{\mathrm{red}} = R_{\mathrm{out}} \cup R_{\mathrm{in}} \subseteq \mathrm{PoolOut}_i \cup \mathrm{PoolIn}_i$. Since $R_{\mathrm{out}} \subseteq \mathrm{exc} \times \bigcup_{j \in T_{\mathrm{in}}} W_j$ and $R_{\mathrm{in}} \subseteq \bigcup_{j \in T_{\mathrm{out}}} W_j \times \mathrm{exc}$:
+\begin{itemize}
+  \item Every $x \in \mathrm{exc}$ has exact out- and in-degree $\kappa$ in $R_{\mathrm{red}}$, and bridge orbit counts follow directly from \texttt{hPoolOut\_bridge} and \texttt{hPoolIn\_bridge}.
+  \item Every $y \notin \mathrm{exc}$ has $\deg^+_{R_{\mathrm{red}}}(y) \le D_{\mathrm{in}}$ and $\deg^-_{R_{\mathrm{red}}}(y) \le D_{\mathrm{out}}$, both bounded by $\frac{\alpha'_{42}}{2}(\beta_2 - \varepsilon_{12}) m$.
+  \item For each $j \in T_{\mathrm{out}}$, arcs leaving $\mathrm{cl}(j)$ lie in $W_j$ (of size $m/2$) and arcs entering $\mathrm{cl}(\sigma(j))$ lie in $W_{\sigma(j)}$ (of size $m/2$), so both counts are in $[0, \frac{m}{2} \cdot 2 \delta_{\mathrm{red}} m] = [0, \delta_{\mathrm{red}} m^2]$, hence their difference is at most $\delta_{\mathrm{red}} m^2$.
+\end{itemize}
