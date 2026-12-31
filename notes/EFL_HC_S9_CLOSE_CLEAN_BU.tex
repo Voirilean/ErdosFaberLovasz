@@ -1,0 +1,20 @@
+\section{EFL\_HC\_S9\_CLOSE\_CLEAN\_BU: Clean Layered Chord-Bundle Replacement}
+
+Given a \texttt{BalancedNonCyclicCert} $C$ with exceptional layers $E_j$, balancing layers $Q_j$, and universal-walk chord-sequence pool $B_u$, we keep $(E, Q, B_e, B_q)$ unchanged and rebuild $B_u'$ as a clean layered family of $N_u' = (r_E - \lfloor r_E/2 \rfloor) b_0$ chord-sequence bundles, where
+\[
+b_0 = \left\lfloor \frac{\rho_{\mathrm{CA}} d \nu}{1000 L} m \right\rfloor.
+\]
+Each bundle slot $s \in [0, N_u')$ is assigned to layer $j(s) = \lfloor r_E/2 \rfloor + \lfloor s / b_0 \rfloor \in [\lfloor r_E/2 \rfloor, r_E)$.
+
+\subsection{Greedy Layered Embedding}
+We embed the $L \cdot N_u'$ chord-sequence copies sequentially by induction on $S \subseteq \mathrm{Fin}\,L \times \mathrm{Fin}\,N_u'$. When embedding a copy $x = (i, s)$ assigned to layer $j = j(s)$:
+\begin{enumerate}
+  \item By \texttt{hEQ\_avoid\_D\_out}, every cluster $V_c$ has at least $(d/2)m$ vertices untouched by $E_j \cup Q_j$.
+  \item At most $(d/16)m$ vertices globally have accumulated semidegree $d^+(B) + d^-(B) \ge \lfloor r_E/16 \rfloor$, because $2|B| \le 2 \cdot r_E \cdot (6/1000)\rho_{\mathrm{CA}} d m \le (d/16) m \lfloor r_E/16 \rfloor$.
+  \item At most $2|B_j| \le (12/1000)\rho_{\mathrm{CA}} d m \le \min((d/16)m, (\rho_{\mathrm{CA}} d / 64)m)$ vertices are touched by earlier copies in the same layer $j$.
+  \item The current copy has at most $6/\nu$ arcs ($12/\nu \le (d/8)m$ endpoints).
+\end{enumerate}
+Hence at least $(d/4)m$ vertices remain free in every cluster $V_c$, and for $\varepsilon \le d/4$, every $(\varepsilon, \ge d)$-regular pair $(V_a, V_b)$ contains at least $(d^3/32)m^2$ arcs of $D$ between the free subsets. Meanwhile, $B_e$ contributes $0$ arcs between clusters, $B_q$ contributes at most $m(r_E/5 + 2) \le (d^3/64)m^2$ arcs, and $|B| < (d^3/64)m^2$, leaving an available arc at every greedy step.
+
+\subsection{Certificate Assembly}
+The resulting replacement $C'$ preserves $(E, Q, B_e, B_q)$ verbatim, satisfies $d^+(B_u') + d^-(B_u') \le \lfloor r_E/16 \rfloor$ and $d^\pm(B_e \cup B_q \cup B_u') \le \lfloor r_E/2 \rfloor$ on $V \setminus V_0$, satisfies $N_u' \ge 4(100\lceil \gamma n \rceil + 100)n$ for all $\gamma \le \texttt{closeGammaMaxV2}$, and guarantees that every layer $\texttt{layerBu}\,b_0\,P'\,j$ is vertex-disjoint from $E_j \cup Q_j$, has semidegree $\le 1$, and touches at most $(\rho_{\mathrm{CA}} d / 64)m$ vertices in each cluster $V_c$.
