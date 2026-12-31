@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+\section*{Proof Notes for \texttt{EFL\_HC\_S9\_CLOSE\_HAM}}
+
+We prove \texttt{CloseHamStatement}: given $r_E + k$ pairwise arc-disjoint acyclic
+(\texttt{NoClosedCycle}) cluster-balanced layers $P_0, \dots, P_{r_E+k-1}$ partitioning
+$B_{\mathrm{nc}} \cup H$ (covering $V_0$ with degree $1$, degree $\le 1$ outside $V_0$,
+and preserving the $B_c$- and $D$-avoidance bounds), together with the good cyclic slice
+certificate $B_c \subseteq D$ of complementing degree $r_{CA} - d(B_{\mathrm{nc}})$,
+we sequentially close each $P_j$ into a directed Hamilton cycle $C_j = P_j \cup M_j$
+using pairwise disjoint matchings $M_j \subseteq B_c$, leaving a $(r_{CA} - r_E)$-regular
+pure cyclic blow-up $H_1 = B_c \setminus \bigcup_j M_j$.
+
+\subsection*{Architecture}
+\begin{itemize}
+  \item \texttt{PathForest.lean}: predecessor/successor maps \texttt{predStep},
+        \texttt{succStep}, path endpoints \texttt{pathStart}/\texttt{pathEnd},
+        sink injectivity (\texttt{pathStart\_inj\_on\_sinks}), and cyclic permutation
+        transitivity (\texttt{cycPerm\_invariant\_univ}).
+  \item \texttt{CycleGlue.lean}: adding a cyclic matching via a bijection $g : A \simeq B$
+        extending \texttt{pathStart} on $S_{\mathrm{bad}} \subsetneq A$ preserves
+        \texttt{NoClosedCycle}; on the final slice ($S_{\mathrm{bad}} = A$) it produces
+        a single directed Hamilton cycle (\texttt{isDirHamiltonCycle\_union\_cyclic\_matching}).
+  \item \texttt{AuxDigraphBase.lean} \& \texttt{AuxDigraph.lean}: for any slice
+        $(V_i, V_{i+1})$ and bijection $g : A \simeq B$, the auxiliary loopless digraph
+        $G$ on $A$ with arcs $(u, v)$ whenever $(u, g(v)) \in B_c \setminus U$ is a
+        robust $(\nu', \tau_0)$-outexpander with semidegree $\ge \alpha_0 |A|$;
+        applying \texttt{Theorem46Statement} yields a cyclic matching in $B_c \setminus U$.
+  \item \texttt{SingleLayerHelpers.lean} \& \texttt{SingleLayer.lean}: extends partial
+        injections, verifies $|A_i| = |B_{i+1}|$ from cluster balance, closes slices
+        $0, \dots, L-2$ acyclically (using a free vertex in $V_{t+1}$ to show
+        $S_{\mathrm{bad}} \subsetneq A_t$), and closes slice $L-1$ into a Hamilton cycle.
+  \item \texttt{Main.lean}: runs sequential induction over $r_E + k$ layers (bounding
+        used degree $d(U) \le r_E + k \le \frac{\rho_{CA} d \alpha_0}{32768} m$),
+        verifies the telescoping residual degree $d(H_1) = r_{CA} - r_E$ on $V \setminus V_0$,
+        and establishes \texttt{HasDirHamiltonDecomposition}.
+\end{itemize}
+\end{document}
