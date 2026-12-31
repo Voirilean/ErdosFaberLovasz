@@ -313,6 +313,7 @@ import ErdosFaberLovasz.Specs.Thm39DirKoTrueAux
 import ErdosFaberLovasz.Specs.Thm39DirKoTrueRefineKit
 import ErdosFaberLovasz.Specs.Thm39DirKoTrueS5Stages
 import ErdosFaberLovasz.Specs.Thm39DirKoV2
+import ErdosFaberLovasz.Specs.Thm39DirKoV2Bal
 import ErdosFaberLovasz.Specs.Thm39MergeT46Aux
 import ErdosFaberLovasz.Specs.Thm39MergeT46FacAux
 import ErdosFaberLovasz.Specs.Thm39OrientAux
