@@ -1,0 +1,16 @@
+\section*{Proof Notes for \texttt{KO\_APPROX\_L311}}
+
+We prove \texttt{Lemma311TrueStatement} (Lemma~3.11 of Osthus--Staden, \emph{Approximate Hamilton decompositions of robustly expanding regular digraphs}, arXiv:1206.2810) completely without measure theory or probability spaces, using the derandomized Chernoff bound \texttt{DerandStatement} already proved on mainline.
+
+\begin{enumerate}
+  \item \textbf{Single-step balanced slice (\texttt{SingleSplit.lean}):}
+  From a cluster $C$ of size $r q$ ($r \ge 2$, $q \ge 1$) and a family $F : \mathrm{Fin}\, M \to \mathrm{Finset}\, V$, apply \texttt{DerandStatement} with sampling probability $p = 1/r$ and relative tolerance $\delta$ to the $2M+2$ upper/lower events for $C$ and each large intersection $C \cap F_a$ ($|C \cap F_a| \ge (\eta/2)|C|$). Adjusting the resulting subset $S \subseteq C$ to exact cardinality $q$ via \texttt{exists\_exact\_card\_near} perturbs every $|S \cap F_a|$ by at most $||S| - q| \le \delta q$.
+  \item \textbf{Iterative cluster partition (\texttt{ClusterRefine.lean}):}
+  Setting $\delta = \eta^2 / (8\ell)$ and inducting on $r = 1, \dots, \ell$ with the invariant
+  \[
+    \bigl||C \cap F_a| - r \mu_a\bigr| \le \frac{\ell - r}{\ell}\,\eta \mu_a \qquad (\mu_a = |C_{\mathrm{init}} \cap F_a|/\ell \ge \eta q),
+  \]
+  we partition each cluster $C$ of size $\ell q$ into $\ell$ disjoint parts of size $q$ preserving every large intersection within relative error $\eta$.
+  \item \textbf{Density preservation and regularity transfer (\texttt{DensityTransfer.lean}, \texttt{Main.lean}):}
+  Choosing $\eta = \varepsilon / (2\ell)$ and applying \texttt{ClusterRefine} to each cluster of $P$ against all $2t|V|$ out- and in-neighbourhoods of $G_1, \dots, G_t$ produces an $\eta$-uniform (hence $\varepsilon$-uniform) $\ell$-refinement $P'$. Summing the degree approximation first over $a \in A'$ and then over $b \in B$ bounds $|d_H(A', B') - d_H(A, B)| \le 2\ell\eta = \varepsilon$ for every pair of subclusters $(A', B') \subseteq (A, B)$ (including $A = B$), whence $(\varepsilon, d)$-regularity and $(\varepsilon, d)$-superregularity transfer directly to $(\varepsilon', d)$.
+\end{enumerate}
