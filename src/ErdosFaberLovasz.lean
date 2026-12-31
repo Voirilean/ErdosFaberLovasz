@@ -280,6 +280,7 @@ import ErdosFaberLovasz.Specs.Thm39AbsorbAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbChordStepAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAbsorbAux
+import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAbsorbV2Aux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCertAux
 import ErdosFaberLovasz.Specs.Thm39AbsorbHardChordFactorAux
