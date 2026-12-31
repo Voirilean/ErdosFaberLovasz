@@ -1,0 +1,19 @@
+\section{Parameter Selection for \texttt{GoodS5ParamsV3Bal} (\texttt{V3\_BAL\_PARAM})}
+
+This note summarizes the proof of \texttt{BalParamV3Statement} in
+\texttt{src/ErdosFaberLovasz/Impl/Ext11/Sec9/Cor96/Thm95/Regular/Thm39/Dir/Absorb/Large/KO/Approx/V3Bal/Param/Main.lean}.
+
+\subsection{Explicit Parameter Construction}
+Given $\alpha \in (0, 1)$, we set $\tau = \alpha / 600$. For any $\nu \in (0, \tau]$ and $\eta \in (0, 1)$, we decouple $d_{H_2}$ from the higher-order scale $s$ as follows:
+\begin{itemize}
+  \item $d_{H_2} = \eta \alpha \nu / 100000$, $\varepsilon_{H_2} = d_{H_2} / 100$;
+  \item $s = \eta \alpha^2 \nu^4 / 1000000$, $\alpha_{42} = s$, $\alpha'_{42} = s / 100$, $\beta_1 = s / 10000$;
+  \item $d_{H_3} = (\eta / 8)\beta_1$, $\beta_2 = (1 - \eta / 8)\beta_1$;
+  \item $p$ is a prime $\ge \max(5, 8 / \alpha_{42}, 40000 \beta_1 / d_{H_3}^2)$ chosen via Bertrand's postulate;
+  \item $\varepsilon_S = 2\sqrt{\beta_1 / p}$, $t = \min(\beta_1 / p, d_{H_3}/100, \alpha_{42}\beta_2/200, \eta\beta_1/16)$, and $\varepsilon_{\mathrm{bal}} = t^{12}$ so that $\mathrm{eps12}(\varepsilon_{\mathrm{bal}}) = t$;
+  \item $\Delta = \alpha'_{42}(\beta_2 - t)(1 - \alpha_{42}) (\eta\alpha^2\nu^2 / 1000000) \cdot \mathrm{balNuStar}(\nu) \cdot \mathrm{balTauStar}(\tau) / (10000 p)$, and $\gamma = \min(d_{H_2}, \alpha'_{42}(\beta_2 - t)/1000, \Delta/1000)$;
+  \item $\alpha_R = 300\tau$, $\nu_R = \nu / 4$, $\tau_R = 3\tau$.
+\end{itemize}
+
+\subsection{Verification of Extra \texttt{GoodS5ParamsV3Bal} Bounds}
+Because $\alpha, \nu \in (0, 1)$, we have $\eta\alpha^2\nu^2 / 1000000 \le d_{H_2}$ (hence $\mathrm{balDH2} = \eta\alpha^2\nu^2 / 1000000$) and $10000\beta_1 = s \le d_{H_2}\nu^3$. The tighter parameter sum $\beta_1 + \beta_2 + d_{H_3} + \varepsilon_{\mathrm{bal}} + \varepsilon_S + \alpha'_{42} + \alpha_{42}$ is bounded by $2s \le \eta\alpha^2\nu^4 / 100000$, and the choice of $\gamma \le \Delta / 1000$ directly yields $1000\gamma \le \mathrm{balDeltaRed}(\alpha, \tau, \nu, \eta, P)$.
