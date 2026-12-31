@@ -1,0 +1,17 @@
+\section{Reduction of \texttt{EFL\_HC\_S9\_ABSORB}}
+
+We decompose \texttt{HardChordFromBalExcStatement} into two independent flat sub-cards
+sharing the certificate \texttt{BalancedNonCyclicCert} in
+\texttt{Thm39AbsorbHardChordAbsorbV2Aux.lean}:
+\begin{enumerate}
+  \item \texttt{EFL\_HC\_S9\_ABSORB\_NONCYC} (\texttt{HardChordNonCyclicBuildStatement}):
+        constructs the balanced non-cyclic core $(B_e, B_q, B_u) \subseteq D$ with dyadic
+        prefix bounds, per-layer $D$-neighborhood avoidance, and self-balanced universal-walk
+        chord bundles.
+  \item \texttt{EFL\_HC\_S9\_ABSORB\_CLOSE} (\texttt{HardChordCloseFromNonCyclicStatement}):
+        builds the complementing pure cyclic slice $B_c \subseteq D \setminus (B_e \cup B_q \cup B_u)$
+        with exact degree $r_{\mathrm{CA}} - d(B_e \cup B_q \cup B_u)$ and performs Section~9
+        absorption and Hamilton cycle closing.
+\end{enumerate}
+Composing the two results with $L_0 = \max(L_{0,1}, L_{0,2})$, $\varepsilon_0 = \min(\varepsilon_{0,1}, \varepsilon_{0,2})$,
+and $n_0 = \max(n_{0,1}, n_{0,2})$ directly yields \texttt{HardChordFromBalExcStatement}.
