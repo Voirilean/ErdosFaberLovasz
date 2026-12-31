@@ -1,0 +1,25 @@
+\section*{Proof Summary for \texttt{V3\_BAL\_PREP\_POOL\_V2}}
+
+We prove \texttt{RegPoolTrimV3V2Statement} (Osthus--Staden Section 5.3 under
+\texttt{GoodS5ParamsV3Bal}, with split global exceptional set $\mathrm{exc}_0$
+and per-slice local reserve $H_{\mathrm{local},i}$), reusing the verified
+probabilistic bucket-partition lemma \texttt{exists\_bucket\_partition} from
+\texttt{V3Bal.Prep.Pool.Bucket}:
+\begin{enumerate}
+  \item Restrict $D_{\mathrm{rem,out}}$ (resp.\ $D_{\mathrm{rem,in}}$) to arcs
+    whose source (resp.\ target) lies in $\mathrm{exc}_0$ and whose other endpoint
+    lies in $\bigcup_{c \in \mathrm{Fin}\,L} \mathrm{baseW}_b(c, a)$ for each
+    bucket $(a, b) \in \mathrm{Fin}\,p \times \mathrm{Fin}\,2$.
+  \item Apply \texttt{exists\_bucket\_partition} independently to each of the
+    $2p$ outgoing and $2p$ incoming buckets, obtaining pairwise disjoint per-slice
+    arc sets $H_{\mathrm{out},i}$ and $H_{\mathrm{in},i}$ achieving degree
+    $\ge \kappa$ for every non-bridge $v \in \mathrm{exc}_0$ and load
+    $\le D_{\mathrm{cap}}/2$ on every $y \notin \mathrm{exc}_i$.
+  \item Set $H_{\mathrm{red},i} := H_{\mathrm{local},i} \cup H_{\mathrm{out},i} \cup H_{\mathrm{in},i}$.
+    Bridge vertices and per-slice trimmed vertices $v \in \mathrm{exc}_i \setminus \mathrm{exc}_0$
+    obtain degree $\ge \kappa$ from $H_{\mathrm{local},i}$, global exceptional
+    vertices $v \in \mathrm{exc}_0$ obtain degree $\ge \kappa$ from
+    $H_{\mathrm{out},i}$/$H_{\mathrm{in},i}$, and every $y \notin \mathrm{exc}_i$
+    has total load $\le D_{\mathrm{cap}}/2 + D_{\mathrm{cap}}/2 \le D_{\mathrm{cap}}$,
+    yielding \texttt{RegPrepShiftCertV2}.
+\end{enumerate}
