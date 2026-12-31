@@ -1,0 +1,24 @@
+\section{Probabilistic Red-Edge Pool Partition (\texttt{V3\_BAL\_PREP\_POOL})}
+
+\subsection{Goal}
+Given a trimmed regularity-partition certificate \texttt{RegPartTrimCertV3} for a loopless digraph $D$ on $V$ with $r_p$ slices, base clusters $(W_0, W_1)$, per-slice bridge sets $H_{\mathrm{bridge}}(i)$, and disjoint remaining red-edge pools $D_{\mathrm{rem}}^{\mathrm{out}}$ and $D_{\mathrm{rem}}^{\mathrm{in}}$, we construct a \texttt{RegPrepShiftCertV2} by partitioning $D_{\mathrm{rem}}^{\mathrm{out}}$ and $D_{\mathrm{rem}}^{\mathrm{in}}$ into pairwise disjoint per-slice subgraphs $H_{\mathrm{out}}(i), H_{\mathrm{in}}(i)$ and setting
+\[
+  H_{\mathrm{red}}(i) = H_{\mathrm{bridge}}(i) \cup H_{\mathrm{out}}(i) \cup H_{\mathrm{in}}(i).
+\]
+
+\subsection{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Uniform $K$-coloring Chernoff bounds (\texttt{Chernoff.lean}).}
+  For a finite edge set $B$, we place the uniform probability measure on colorings $\omega : B \to \mathrm{Fin}\,K$. Using exponential tilting ($\mathbb{E}[e^{t X}]$ with $X = \sum_{x \in A} \mathbf{1}_{\omega(x)=c}$) and Markov's inequality, we establish the multiplicative lower-tail bound $\Pr[X \le (1-\delta)\mu] \le \exp(-\delta^2 \mu / 2)$ and upper-tail bound $\Pr[X \ge (1+\delta)\mu] \le \exp(-\delta^2 \mu / 3)$ for $\delta \in [0,1]$, together with finite union bounds.
+
+  \item \textbf{Per-bucket probabilistic partition (\texttt{Bucket.lean}).}
+  For a single bucket $B$ shared by a slice subset $S \subseteq \mathrm{Fin}\,r_p$ of size $K = |S|$, we color $B$ uniformly into $\mathrm{Fin}\,K \simeq S$. For each slice $i \in S$:
+  \begin{itemize}
+    \item every non-bridge exceptional vertex $v$ has at least $d_{\min}$ incident edges in $B$, with $K \cdot \kappa \le (1 - \eta/8) d_{\min}$; the lower-tail Chernoff bound gives $\Pr[\mathrm{deg}_{H_i}(v) < \kappa] \le \exp(-(\eta/16)^2 \kappa / 2) < (8 r_p |V|)^{-1}$;
+    \item every non-exceptional vertex $y$ has at most $|\mathrm{exc}(i)| \le K D_{\mathrm{cap}} / 8$ incident edges in $B$; the upper-tail Chernoff bound (with $\mu \le D_{\mathrm{cap}}/8$ and threshold $D_{\mathrm{cap}}/2$) gives $\Pr[\mathrm{load}_{H_i}(y) > D_{\mathrm{cap}}/2] \le \exp(-D_{\mathrm{cap}}/64) < (8 r_p |V|)^{-1}$.
+  \end{itemize}
+  Summing over all $(i, v)$ and $(i, y)$ yields total failure probability at most $1/4 < 1$, so a good partition exists.
+
+  \item \textbf{Bucket assembly and certificate construction (\texttt{Main.lean}).}
+  We group $D_{\mathrm{rem}}^{\mathrm{out}}$ into $2p$ pairwise disjoint buckets indexed by $(a_{\mathrm{out}}(i), w_{\mathrm{half}}(i))$ (where $a_{\mathrm{out}}(i) = \pi_i(\mathrm{rot}(r_{\mathrm{shift}}(i)))$) and $D_{\mathrm{rem}}^{\mathrm{in}}$ into $2p$ pairwise disjoint buckets indexed by $(a_{\mathrm{in}}(i), w_{\mathrm{half}}(i))$ (where $a_{\mathrm{in}}(i) = \pi_i(r_{\mathrm{shift}}(i))$). Applying \texttt{exists\_bucket\_partition} independently to each bucket, filtering $H_{\mathrm{out}}(i)$ to heads in $\bigcup_{j \in T_{\mathrm{in}}(i)} W_i(j)$ and $H_{\mathrm{in}}(i)$ to tails in $\bigcup_{j \in T_{\mathrm{out}}(i)} W_i(j)$, and combining with $H_{\mathrm{bridge}}(i)$ yields all degree, load ($\le \ell_i + D_{\mathrm{cap}}/2 \le D_{\mathrm{cap}}$), and disjointness invariants of \texttt{RegPrepShiftCertV2}.
+\end{enumerate}
