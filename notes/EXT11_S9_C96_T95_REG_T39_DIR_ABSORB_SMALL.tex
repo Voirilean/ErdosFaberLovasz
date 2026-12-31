@@ -1,0 +1,43 @@
+\section{Reduction for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_SMALL}}
+
+We reduce \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbAux.SmallDegreeRobustAbsorberStatement}
+(Lemma 11.2 of K\"uhn--Osthus, \texttt{arXiv:1202.6219}) to two flat, independent sub-cards
+packaged in the new auxiliary contract file
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbSmallAbsorbAux}:
+
+\begin{enumerate}
+\item \texttt{BlowupSetupSmallTauStatement} (\S\S 7--8): given $\alpha\in(0,1)$ there is
+  $\tau$ with $0<\tau\le\alpha/8$ and $\tau\le 1/6$ such that, for every $0<\nu\le\tau$,
+  every sufficiently large $r$-regular robust $(\nu,\tau)$-outexpander $D$ with $r\ge\alpha n$
+  contains an $(\varepsilon,\ge d)$-superregular cyclic blow-up setup
+  $(V_0,V_c,R)$ with $L_0\le L\le L_1$.  This is the already-completed
+  \texttt{BlowupSetupStatement} with the smallness of $\tau$ recorded in the statement
+  (the existing proof of \texttt{Small.Setup.blowup\_setup} already obtains its $\tau$ from
+  \texttt{ReducedRegPartStatement} with $\tau\le\alpha/8$, but discards that bound).
+\item \texttt{BlowupAbsorberSmallTauStatement} (\S\S 9--10, Lemma 11.2 / Lemma 12.1): given
+  such a superregular blow-up setup with $\tau\le\alpha/8$ and $\tau\le 1/6$, there exist a
+  regular absorber $A\subseteq D$ ($r_A\le\delta_0 n$) and a vertex set $V_0'\supseteq V_0$
+  with $|V_0'|\le\delta_0 n$ such that every $k$-regular $H\subseteq D$ disjoint from $A$
+  with no arcs inside $V_0'$ satisfies $1\le k\le\gamma n$ $\Rightarrow$ $A\cup H$ has a
+  directed Hamilton decomposition.
+\end{enumerate}
+
+The condition $\tau\le\min(\alpha/8,1/6)$ repairs the missing hierarchy
+$\tau\ll\alpha$ of the earlier \texttt{Thm39AbsorbSmallAux.BlowupAbsorberStatement}: it
+gives $2\tau\le\alpha/4$ and $2\tau\le 1/3$, so that (i) the reduced digraph $R$ being a
+robust $(\nu/2,2\tau)$-outexpander is non-vacuous, and (ii) the reduced minimum semidegree
+$(\alpha/2)L$ dominates $2\cdot(2\tau)L$, as required by K\"uhn--Osthus Lemma 7.2 (short
+chord sequences avoiding $V'$, p.~30) and Lemma 9.1 (universal walk for $C$, p.~49).
+Allowing $V_0$ to be enlarged to $V_0'$ reflects the preprocessing moves of vertices into
+$V_0$ in Sections 9--11 of the paper.
+
+\paragraph{Reduction.}
+Given $\alpha\in(0,1)$, take $\tau$ from \texttt{BlowupSetupSmallTauStatement}.  For
+$0<\nu\le\tau$ and $\delta_0\in(0,1)$, take $d$ from the setup statement and
+$(L_0,\varepsilon_0)$ from the absorber statement.  Apply the setup statement with
+$\varepsilon=\min(\varepsilon_0,\delta_0)$ to obtain $L_1\ge L_0$ and $n_2$; apply the
+absorber statement at $L_1$ to obtain $\gamma\le\delta_0$ and $n_1$; set
+$n_0=\max(n_1,n_2)$.  For a digraph on $n\ge n_0$ vertices, the setup statement produces
+$(V_0,L,m,V_c,R)$ and the absorber statement then produces $(A,r_A,V_0')$; since
+$\varepsilon\le\delta_0$, also $|V_0|\le\varepsilon n\le\delta_0 n$.  Thus
+$A$, $r_A$ and $V_0'$ witness \texttt{SmallDegreeRobustAbsorberStatement}.
