@@ -1,0 +1,83 @@
+\section{Section 8 Preprocessing Absorption (\texttt{EFL\_HC\_S9\_CLOSE\_PG\_ABSORB})}
+
+We prove \texttt{ErdosFaberLovasz.Specs.Thm39AbsorbHardChordCloseV3Aux.PgAbsorbStatement}
+(\texttt{Close.PgAbsorb.pg\_absorb}), executing K\"uhn--Osthus (\texttt{arXiv:1202.6219},
+\S8, Lemmas 8.1, 8.3, 8.4 and Corollary 8.5) on $\mathrm{PG} \cup H$.
+
+\subsection{Statement and Parameter Hierarchy}
+
+Given \texttt{ChordBalanceStatement}, parameters $0 < \alpha < 1$,
+$0 < \tau \le \min(\alpha/8, 1/6)$, $0 < \nu \le \tau$, $0 < \delta_0 < 1$, $0 < d < 1$:
+\begin{itemize}
+  \item Choose $L_0 := L_c \ge 7$ from
+    \texttt{Core.Chord.Seq.chord\_sequence}, and set $s_{\mathrm{PE}} := \mathrm{closeV3SPE}(\nu) = 50 B + 1$
+    where $B := \mathrm{closeV3SPEBlocks}(\nu) = \max(100, \lceil 2\cdot 10^6 / \nu^2 \rceil) \ge 7.2 \cdot 10^7 \ge 239$.
+  \item Choose $\varepsilon_0 := \min(\delta_0/4, 1/(2 s_{\mathrm{PE}}), d/256)$ before $L_1$ and $\eta$.
+  \item Given $L_1 \ge L_0$ and $\eta \in (0, \delta_0/4]$, set $d' := d/2$,
+    $\eta_{\mathrm{PE}} := \mathrm{closeV3EtaPE}(\delta_0, d, \eta, \nu, L_1)$,
+    $d_R := \mathrm{closeV3DR}(\delta_0, d, \eta, \nu, L_1)$, obtain $n_{0,\mathrm{T46}}$ from
+    \texttt{Thm39MergeT46.Main.theorem46} at $(\mathrm{closeAlpha0}(d', \eta_{\mathrm{PE}}), \mathrm{hamNuT46}(d', \eta_{\mathrm{PE}}), \mathrm{closeTau0}(d', \eta_{\mathrm{PE}}))$,
+    and choose $n_0$ large enough that $m \ge \max(200, s_{\mathrm{PE}}, 4 n_{0,\mathrm{T46}}/d', 1024/(\rho_{\mathrm{CA}} d' \alpha_0), 10(12/\nu + 33))$.
+\end{itemize}
+
+\subsection{Modular Proof Architecture}
+
+All Lean modules reside in \texttt{Close/PgAbsorb/}:
+\begin{enumerate}
+  \item \texttt{Helpers.lean} \& \texttt{CycleBreak.lean}:
+    Degree additivity/monotonicity, unique style lookup \texttt{vStyle},
+    \texttt{fullException\_card} ($|E| = 2|V_0|$), universal dead-end acyclicity lemma
+    \texttt{noClosedCycle\_union\_of\_dead\_ends}, 2-color acyclic splitting
+    \texttt{split\_acyclic\_two} for any loopless digraph with $d^+, d^- \le 1$, and
+    bounded-size set chunking \texttt{chop\_finset}.
+  \item \texttt{ChunkHint.lean}, \texttt{StyleBreakExc.lean}, \texttt{StyleBreak.lean}, \& \texttt{AllBlocks.lean} (Lemma 8.1):
+    Apply \texttt{ChordBalanceStatement.1} to 1-factorize $H$ into $F_0, \dots, F_{k-1}$.
+    For each $t \in \mathrm{Fin}\,k$ with block $\mathrm{CB}_t$:
+    \begin{itemize}
+      \item Partition $H_{\mathrm{exc}} = F_t \cap V_0$-incident arcs by style of the unique
+        $V \setminus V_0$ endpoint, split each of the 50 parts into 2 acyclic parts
+        (breaking even 2-cycles $u \to x \to u$), and pair the 100 pieces with distinct
+        $\mathrm{CB}_t(\mathrm{idx}_i)$ of style $0$ (if $\mathrm{st}_i \neq 0$) or $1$
+        (if $\mathrm{st}_i = 0$). Removing matched $V_0$-arcs forms $Q_0, \dots, Q_{99}$,
+        and collecting the removed arcs forms $Q_{100}$; \texttt{hCB\_block\_vdisj} plus
+        style disjointness certifies \texttt{NoClosedCycle} via \texttt{noClosedCycle\_union\_of\_dead\_ends}.
+      \item Partition $F_t \setminus H_{\mathrm{exc}}$ into 2500 style pairs $(a, b)$,
+        break cycles into 5000 acyclic pieces, chop into chunks of size $\le \lfloor 2n/s_{\mathrm{PE}} \rfloor + 1$
+        ($\le 25 B + 5000 \le 46 B$ chunks total), and greedily pair each chunk with an unused
+        $\mathrm{CB}_t(\mathrm{idx})$ of style $c \in \{2,\dots,49\} \setminus \{a, b\}$.
+      \item Collect unused $\mathrm{CB}_t(\mathrm{idx})$ and all $\mathrm{CB}_{t'}(\mathrm{idx})$
+        for $k \le t' < r_{\max}$ as singleton layers.
+    \end{itemize}
+    This yields $N_{\mathrm{tot}} = r_{\max}(s_{\mathrm{PE}} - 1) + k$ pairwise disjoint acyclic layers
+    $Q_j$ covering $\mathrm{CB}_{\mathrm{all}} \cup H$, each using at most 3 styles and having
+    $|Q_j| \le 7 L m / s_{\mathrm{PE}}$.
+  \item \texttt{MidRoute.lean} \& \texttt{MidStyleBalance.lean} (Lemma 8.3):
+    For each layer $Q_j$ (style set $J$, $|J| \le 3$), pick 24 mid-styles
+    $J_{\mathrm{mid}} \subseteq \mathrm{Fin}\,50 \setminus J$, leaving
+    $J_{\mathrm{free}} := (\mathrm{Fin}\,50 \setminus J) \setminus J_{\mathrm{mid}}$ of size $\ge 23 \ge 21$.
+    Route the zero-sum cluster imbalance $b_0(c) = \mathrm{clusterIn}(Q_j, c+1) - \mathrm{clusterOut}(Q_j, c)$
+    via \texttt{route\_imbalance\_pg} using \texttt{chord\_sequence} with interior threshold
+    $M_w = \lfloor m / 100 \rfloor$ (Markov bound $|W| \le (16800/(\nu s_{\mathrm{PE}})) L \le (\nu/8) L$).
+    Each cluster has total routed incidence $\le 0.13 m + 12/\nu + 7$, while
+    $|\bigcup_{b \in J_{\mathrm{mid}}} \mathrm{style}(c, b)| \ge 0.48 m - 24$, leaving $\ge m/5$
+    unused mid-style vertices at every greedy step. Using \texttt{PGc.hBrPE\_dense} at threshold
+    $m/5$ and $N_{\mathrm{tot}} \le r_{\max} s_{\mathrm{PE}} \le (d_R d / 10000) m < (d_R d / 20) m$,
+    \texttt{embed\_mid\_matching} embeds the routed arcs as pairwise disjoint matchings
+    $M_{\mathrm{br}, j} \subseteq \mathrm{BrPE}$. Each balanced layer $P_j := Q_j \cup M_{\mathrm{br}, j}$
+    is acyclic, $V_0$-degree-1, $(V \setminus V_0)$-degree-$\le 1$, cluster-balanced, and
+    leaves all vertices of $J_{\mathrm{free}, j}$ isolated.
+  \item \texttt{LayerClose.lean}, \texttt{BalanceAll.lean}, \& \texttt{Main.lean} (Lemma 8.4 \& Corollary 8.5):
+    \texttt{isEpsRegular\_sdiff\_ca} proves $D \setminus \mathrm{CA}_{\mathrm{chord}}$ is
+    $(d/64, \ge d/2)$-regular on cyclic pairs (using $\varepsilon_0 \le d/256$ and
+    $\eta_c \le d^2 / 100000$). \texttt{isolated\_styles\_avoidance} sums the $\ge 21$
+    isolated styles of $J_{\mathrm{free}, j}$ to verify all four neighborhood-avoidance bounds
+    of \texttt{Close.Ham.close\_single\_layer} (margins $21/50 > 1/16$ for $\mathrm{BcPE}$
+    and $21/65 > 1/4$ for $D \setminus \mathrm{CA}_{\mathrm{chord}}$).
+    \texttt{close\_all\_layers} sequentially closes all $N_{\mathrm{tot}}$ layers $P_j$ into
+    pairwise disjoint directed Hamilton cycles $C_j = P_j \cup M_{\mathrm{bc}, j}$ inside
+    $\mathrm{BcPE}$. Setting $H_{\mathrm{left}} := \mathrm{PG} \setminus (\mathrm{CB}_{\mathrm{all}} \cup \bigcup M_{\mathrm{br}, j} \cup \bigcup M_{\mathrm{bc}, j})$
+    yields $H_{\mathrm{left}} \subseteq \mathrm{PG}$, degree $0$ on $V_0$, exact degree
+    $r_{\mathrm{PG}} - r_{\max}(s_{\mathrm{PE}} - 1)$ on $V \setminus V_0$, and a directed
+    Hamilton decomposition of $(\mathrm{PG} \setminus H_{\mathrm{left}}) \cup H$ into
+    $r_{\max}(s_{\mathrm{PE}} - 1) + k$ cycles.
+\end{enumerate}
