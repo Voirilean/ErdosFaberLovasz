@@ -1,0 +1,9 @@
+\section*{Reduction for \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_APPROX\_V2\_BAL}}
+
+This card proves \texttt{BalCertExistenceV2Statement} (Osthus--Staden, Sections 5.1--5.8) by strengthening the Section 5.1 parameter regime to \texttt{GoodS5ParamsV3Bal} (adding $P.\beta_1 \ll \nu^4$, $10000 P.\beta_1 \le P.d_{H_2} \nu^3$, $\eta \alpha^2 \nu^2 / 10^6 \le P.d_{H_2}$, and $1000 P.\gamma \le \mathrm{balDeltaRed}$) to eliminate the $(X,Y,Z)$ counterexample from the rolled-back V2 split, and composing three flat children with the already-verified mainline Sections 5.6--5.7 attachment theorem:
+\begin{enumerate}
+  \item \texttt{V3\_BAL\_PARAM} (\texttt{BalParamV3Statement}): constructs $\tau \in (0,1)$ and $P$ satisfying \texttt{GoodS5ParamsV3Bal}.
+  \item \texttt{V3\_BAL\_PREP} (\texttt{PrepV3Statement}): constructs \texttt{PrepCertV2} for Sections 5.1--5.5 under \texttt{GoodS5ParamsV3Bal}.
+  \item Mainline \texttt{attach\_red\_v2} (\texttt{V2\_BBUILD\_RED\_S47}): extracts \texttt{RedCertV2} from \texttt{PrepCertV2} for Sections 5.6--5.7.
+  \item \texttt{V3\_BAL\_BALANCE} (\texttt{BalanceV3Statement}): balances \texttt{RedCertV2} into \texttt{BalCert} for Sections 5.8--5.9.
+\end{enumerate}
