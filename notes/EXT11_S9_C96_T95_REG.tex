@@ -1,0 +1,8 @@
+\section{Regular case of Theorem 9.5 (\texttt{EXT11\_S9\_C96\_T95\_REG})}
+
+We prove \texttt{RegularOptimalColoringStatement} (Glock--K\"uhn--Osthus, Theorem~1.6, regular case) by combining three verified components:
+\begin{enumerate}
+  \item \textbf{Proposition 3.10} (\texttt{Prop310.lean}): every sufficiently large lower-$(p,\varepsilon)$-regular graph is a robust $(\varepsilon,\tau)$-expander.
+  \item \textbf{Perfect Matching} (\texttt{PerfectMatching.lean}): every sufficiently large even-order lower-$(p,\varepsilon)$-regular graph of linear minimum degree contains a perfect matching (proved directly via maximum matching and a 5-edge augmenting path).
+  \item \textbf{Reduction to Theorem 3.9} (\texttt{Reduction.lean} and \texttt{Main.lean}): for even $r$, apply K\"uhn--Osthus Theorem~3.9 directly and $2$-edge-colour each even Hamilton cycle; for odd $r$, remove one perfect matching $M$ (preserving robust expansion with parameter $\varepsilon/2$) and apply Theorem~3.9 to $G \setminus M$.
+\end{enumerate}
