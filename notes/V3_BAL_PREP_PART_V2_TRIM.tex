@@ -1,0 +1,17 @@
+\section{V3\_BAL\_PREP\_PART\_V2\_TRIM: Equal-Half Trimming, Markov \texorpdfstring{$\mathrm{exc}_0$}{exc0}, Spanning Bridges, and Greedy \texorpdfstring{$H_{\mathrm{local}}$}{Hlocal}}
+
+Given a pre-trimming regularity certificate \texttt{RegBaseCertV3V2}, we construct \texttt{RegPartTrimCertV3V2} in five modular stages:
+
+\begin{enumerate}
+  \item \textbf{Superregularity \& Markov helpers (\texttt{TrimSuperreg.lean}, \texttt{ParamBounds.lean})}:
+  Deleting $2 s_{\mathrm{half}}$ vertices (avoiding all four bad degree-deviation sets of size $< 4\varepsilon_{\mathrm{slice}} M_{\mathrm{base}}$) from each side of an $(\varepsilon_{\mathrm{slice}}, \beta_1)$-regular pair yields an $(\mathrm{epsBal}, \beta_1)$-superregular pair of size $m = M_{\mathrm{base}} - 2 s_{\mathrm{half}}$.
+
+  \item \textbf{Markov $\mathrm{exc}_0$ and Pass-1 half-clusters $W$ (\texttt{TrimExcBuild.lean})}:
+  Setting $T = \lfloor \delta_{\mathrm{markov}} r_p \rfloor$, $B_{\max} = L^2$ (for $T \le 1$) or $\lfloor 4\varepsilon_{\mathrm{slice}} M_{\mathrm{base}} \rfloor + L^2$ (for $T \ge 2$), and $s_{\mathrm{fix}} = s_{\mathrm{half}} - B_{\max}$, we pad the Markov high-frequency bad vertices in each half-cluster $\mathrm{baseW}_{b,k}$ to a fixed set $P_{\mathrm{fix},b,k}$ of size $s_{\mathrm{fix}}$, define $U_{b,k} = \mathrm{baseW}_{b,k} \setminus P_{\mathrm{fix},b,k}$ and $\mathrm{exc}_0 = \mathrm{exc}_{\mathrm{init}} \cup \bigcup_k (P_{\mathrm{fix},0,k} \cup P_{\mathrm{fix},1,k})$, and apply equitable padding (\texttt{GreedyLocal.lean}) to extract $W_{i,j} \subseteq U_{w_{\mathrm{half}}(i), k}$ of size $m/2$.
+
+  \item \textbf{Spanning closed walk and globally distinct bridges (\texttt{WalkBridge.lean}, \texttt{TrimBridgeBuild.lean})}:
+  From the robust out-expander $R_0$ on $\mathrm{Fin}\, L$, we extract a spanning closed walk $w : \mathrm{Fin}\,\ell \to \mathrm{Fin}\, L$ with $0 < \ell \le L^2$, choose globally injective bridges $x_{i,t} \in U_{\overline{w_{\mathrm{half}}(i)}, k_{\mathrm{br}}} \setminus \mathrm{bad}$ with $\ge \kappa$ out- and in-arcs in $H_{\mathrm{bridge}}$, and run Pass-2 equitable padding to form $W^{\mathrm{opp}}_{i,j}$, $\mathrm{cl}_{i,j} = W_{i,j} \cup W^{\mathrm{opp}}_{i,j}$, and superregular $G_{0,i}$. Out- and in-bridge arcs are automatically disjoint across all slices by distinct vs.\ equal $p$-coordinates ($p \ge 5$).
+
+  \item \textbf{Two-pass greedy local edges and final assembly (\texttt{Main.lean})}:
+  We assign pairwise-disjoint $E_{\mathrm{out},i}, E_{\mathrm{in},i} \subseteq H_{\mathrm{trim}}$ for all non-bridge vertices in $\mathrm{exc}_i \setminus \mathrm{exc}_0$ via two-level degree-capped greedy assignment (handling $r_p = 1$, $r_p \ge 2 \wedge T \le 1$, and $r_p \ge 2 \wedge T \ge 2$), set $\mathrm{base}_{\mathrm{out},k} = U_{0,k} \cup U_{1,k}$, $H_2' = H_2|_{\notin \mathrm{exc}_0}$, $D_{\mathrm{rem,out}} = D|_{\mathrm{exc}_0 \to \overline{\mathrm{exc}_0}}$, and $D_{\mathrm{rem,in}} = D|_{\overline{\mathrm{exc}_0} \to \mathrm{exc}_0}$.
+\end{enumerate}
