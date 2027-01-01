@@ -1,0 +1,24 @@
+\section*{Proof Summary for \texttt{V3\_BAL\_PREP}}
+
+We reduce \texttt{PrepV3Statement} (Osthus--Staden Sections 5.1--5.5 under
+\texttt{GoodS5ParamsV3Bal}) to two independent flat children via
+\texttt{Thm39DirKoV3BalPrepSplitV2}:
+\begin{enumerate}
+  \item \texttt{V3\_BAL\_PREP\_PART\_V2} (\texttt{RegPartTrimV3V2Statement}):
+    Sections 5.1--5.2 regularity partition, per-slice Lemma 3.8 trimmed clusters,
+    global exceptional set $\mathrm{exc}_0 \subseteq \mathrm{exc}_i$ (with global
+    red pools $D_{\mathrm{rem,out}}, D_{\mathrm{rem,in}}$), and per-slice local
+    arc sets $H_{\mathrm{local},i}$ covering both bridge vertices and per-slice
+    trimmed vertices $\mathrm{exc}_i \setminus \mathrm{exc}_0$ with load at most
+    $D_{\mathrm{cap}}/2$.
+  \item \texttt{V3\_BAL\_PREP\_POOL\_V2} (\texttt{RegPoolTrimV3V2Statement}):
+    Section 5.3 probabilistic partition of $D_{\mathrm{rem,out}}$ and
+    $D_{\mathrm{rem,in}}$ across $(a, b) \in \mathrm{Fin}\,p \times \mathrm{Fin}\,2$
+    buckets for $\mathrm{exc}_0$, merged with $H_{\mathrm{local},i}$ to produce
+    \texttt{RegPrepShiftCertV2}.
+\end{enumerate}
+The parent reduction assembles \texttt{PrepCertV2} from
+\texttt{RegPrepShiftCertV2} (Sections 5.4--5.5) by building the shifted reduced
+digraph $R^*$ via \texttt{Asm.RStar} and filtering $H_{\mathrm{red}}$ into
+bridge-aligned candidate pools $(\mathrm{PoolOut}, \mathrm{PoolIn})$ with
+\texttt{baseIdx := (sliceBasePerm s.pPerm).toEmbedding}.
