@@ -1,0 +1,37 @@
+\section*{Base Regularity Partition, $R_0$, $H_2$, $H_{\mathrm{trim}}$, $H_{\mathrm{bridge}}$, and $r_p$ Regular 1-Factors (\texttt{V3\_BAL\_PREP\_PART\_V2\_BASE})}
+
+\subsection*{Overview}
+We prove \texttt{RegBaseV3V2Statement}, constructing the pre-trimming regularity certificate \texttt{RegBaseCertV3V2} for Sections 5.1--5.2 of Osthus--Staden (arXiv:1206.2810) under \texttt{GoodS5ParamsV3Bal}.
+
+\subsection*{Modular Architecture}
+\begin{enumerate}
+  \item \textbf{2-Way Chernoff Split} (\texttt{ChernoffSplit.lean}):
+  Using a uniform $\mathrm{Fin}\,K$-coloring of the arcs of the $r$-regular digraph $D$ ($r \ge \alpha n$) and Chernoff tail bounds, we partition $D = D_{\mathrm{main}} \sqcup H_{\mathrm{trim}}$ so that every vertex $v \in V$ satisfies
+  \[
+    \frac{r}{2K} \le d^{\pm}_{H_{\mathrm{trim}}}(v) \le \frac{4r}{K}.
+  \]
+
+  \item \textbf{Supply--Demand Flow Theorem} (\texttt{SupplyDemand.lean}):
+  We prove a direct max-flow/min-cut existence theorem \texttt{exists\_regular\_subMulti\_of\_cut} for extracting an $r_{\mathrm{base}}$-regular sub-multidigraph $Q^* \le Q$ on a finite vertex set from the bipartite cut inequality
+  \[
+    r_{\mathrm{base}} \cdot (|S| + |T| - L) \le \sum_{u \in S} \sum_{v \in T} Q(u, v) \qquad (\forall S, T \subseteq \mathrm{Fin}\,L,\; |S| + |T| > L).
+  \]
+
+  \item \textbf{Reduced Graph $R_0$, Regular Factor Extraction, and Lemma 3.7 Splitting} (\texttt{RegularFactor.lean}):
+  Applying the diregularity lemma (Lemma 3.3) to $D_{\mathrm{main}}$ at density $d_{\mathrm{reg}} = d'_{35} = 4\,d_{H_2,\mathrm{bal}}$ and precision $\varepsilon_{\mathrm{reg}}$, we obtain an equal partition $P_{\mathrm{reg}}$ and cleaned subgraph $G' \subseteq D_{\mathrm{main}}$ whose upper reduced digraph $R_0 = \mathrm{reducedHighGraph}(\varepsilon_{35}, d'_{35}, P_{\mathrm{reg}}, G')$ is loopless, has minimum semidegree at least $(3\alpha/4)L$, and is a robust $(\nu/4, 3\tau)$-outexpander by Lemma 3.5 (applied to $D$ with $\varepsilon_{35} = \varepsilon_{\mathrm{reg}} + 4/K$).
+  Trimming each cluster of $P_{\mathrm{reg}}$ to a multiple of $2p$ yields $P_{\mathrm{div}}$.
+  Defining the multiplicity digraph $Q(u, v) = \lfloor (\mathrm{pairDensity}_{G'}(P_{\mathrm{div}}.\mathrm{cl}\,u, P_{\mathrm{div}}.\mathrm{cl}\,v) - \varepsilon_{\mathrm{reg}} - d_{H_2,\mathrm{use}} - d_{\mathrm{bridge}}) / \beta_1 \rfloor$ on $R_0$, we verify the cut condition directly via the exact $r$-regular digraph identity
+  \[
+    e_D(A, B) + r n = r |A| + r |B| + e_D(A^c, B^c)
+  \]
+  and the robust $(\nu, \tau)$-outexpansion of $D$ on $A^c$ (three cases: $|S| \le 3\tau L$, $k \ge (\nu/4)L$, and $k < (\nu/4)L$ split at $|S| \ge (1 - 3\tau)L$ vs.\ $3\tau L < |S| < (1 - 3\tau)L$).
+  This bypasses Lemma 4.1 (which would fail when $\nu \ll \alpha, \eta$) and yields an $r_{\mathrm{base}}$-regular $Q^* \le Q$ decomposed into $r_{\mathrm{base}}$ 1-factors $\sigma_{0,\mathrm{base}}$ in $R_0$ via Proposition 4.3.
+  Finally, a uniform grid-discretized application of Lemma 3.7 splits each $(u, v) \in R_0$ into pairwise disjoint $H_2$ (density $2\,d_{H_2,\mathrm{bal}}$), $H_{\mathrm{bridge}}$ (density $4\beta_1$), and $Q^*(u, v)$ pieces of density $\beta_1$.
+
+  \item \textbf{Uniform Refinement and Prime-Shift Extraction} (\texttt{RefineShift.lean}):
+  Applying Lemma 3.11 (\texttt{lemma311\_true}) with $t = 2$ (solely to $(D, H_{\mathrm{trim}})$) and $\ell = 2p$ produces a $(2p)$-refinement $P'$ indexed as $\mathrm{baseW} : \mathrm{Fin}\,2 \to \mathrm{Fin}(L p) \to \mathrm{Finset}\,V$ and $\mathrm{base}\,j = \mathrm{baseW}\,0\,j \cup \mathrm{baseW}\,1\,j$, inheriting uniform out/in-degree lower bounds for $D$ and $H_{\mathrm{trim}}$ while transferring $(\varepsilon_{\mathrm{slice}}, d)$-regularity of $H_2$, $H_{\mathrm{bridge}}$, and $F_{\mathrm{base}}$ directly via subcluster restriction.
+  Indexing $r_p = r_{\mathrm{base}}(p - 1)$ by $(t, s) \in \mathrm{Fin}\,r_{\mathrm{base}} \times \mathrm{Fin}(p - 1)$ with $p_{\mathrm{Perm}}(t, s)(a) = (s+1)a \bmod p$, $r_{\mathrm{Shift}} = p_{\mathrm{Perm}}^{-1}(t \bmod p)$, and $w_{\mathrm{Half}} = \lfloor t/p \rfloor \bmod 2$ produces pairwise edge-disjoint slices $G_{\mathrm{fac}}$ with equitable bucket counts in $[\lfloor r_{\mathrm{base}}/(2p)\rfloor (p-1), (\lfloor r_{\mathrm{base}}/(2p)\rfloor + 1)(p-1)]$.
+
+  \item \textbf{Main Assembly} (\texttt{Main.lean}):
+  Instantiates all parameters in strict dependency order with $\eta_{\mathrm{cut}} = (\eta/4)(r/n)$ and $s_{\mathrm{half}} = \lceil (8\varepsilon_{\mathrm{slice}}/\delta_{\mathrm{markov}} + 6\varepsilon_{\mathrm{slice}}) M_{\mathrm{base}} + r_p L^2 + 4 \rceil$, verifying every quantitative inequality of \texttt{RegBaseCertV3V2} for all $n \ge n_0$.
+\end{enumerate}
