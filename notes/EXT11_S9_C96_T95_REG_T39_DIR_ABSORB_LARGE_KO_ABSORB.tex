@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Reduction of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO\_ABSORB}}
+
+\paragraph{Target.}
+\texttt{ErdosFaberLovasz.Specs.Thm39DirAux.RobustAbsorberStatement} (Lemma 11.2 / 12.1 of K\"uhn--Osthus, \texttt{arXiv:1202.6219}).
+
+\paragraph{Acyclic Split.}
+To avoid duplicating the proof of Lemma 11.2 while preserving DAG acyclicity (since \texttt{...\_DIR\_ABSORB} is an ancestor of this card), we split into three flat independent children:
+\begin{enumerate}
+  \item \texttt{...\_KO\_SMALL\_TO\_KO} (\texttt{READY}): proves \texttt{SmallToKOStatement}, assembling \texttt{DirectedKOStatement} from \texttt{SmallDegreeRobustAbsorberStatement}, \texttt{ApproxKOStatement}, and \texttt{CoverEdgesStatement}.
+  \item \texttt{...\_KO\_LARGE\_FROM\_KO} (\texttt{READY}): proves \texttt{LargeFromKOStatement}, deducing \texttt{LargeDegreeRobustAbsorberStatement} from \texttt{DirectedKOStatement} and the already-completed \texttt{...\_DIR\_ABSORB\_LARGE\_SUB}.
+  \item \texttt{...\_KO\_BRIDGE} (depends on existing non-ancestor cards \texttt{...\_DIR\_ABSORB\_SMALL}, \texttt{...\_DIR\_APPROX}, \texttt{...\_DIR\_COVER}): bundles those three completed theorems into \texttt{KOIngredientsBundle}.
+\end{enumerate}
+Combining the small-degree ($1 \le k \le \gamma n$) and linear-degree ($\gamma n \le k \le \delta_0 n$) regimes via $\tau = \min(\tau_{\mathrm{small}}, \tau_{\mathrm{large}})$ and monotonicity of robust outexpansion in $\tau$ yields \texttt{RobustAbsorberStatement}.
+\end{document}
