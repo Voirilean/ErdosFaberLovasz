@@ -1,0 +1,19 @@
+\section{Reduction of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB}}
+
+We split \texttt{RobustAbsorberStatement} into two independent regimes in
+\texttt{ErdosFaberLovasz.Specs.Thm39AbsorbAux}:
+
+\begin{enumerate}
+  \item \textbf{Small-degree robust absorber (\texttt{SmallDegreeRobustAbsorberStatement})}:
+  Given $\alpha, \nu, \delta_0$, yields a positive threshold $\gamma \le \delta_0$ and an absorber
+  $(A, r_a, V_0)$ handling all $k$-regular subdigraphs $H \subseteq D \setminus A$ (with no arcs
+  inside $V_0$) for $1 \le k \le \gamma n$ (K\"uhn--Osthus Lemma~11.2, Sections~8--10).
+
+  \item \textbf{Linear-degree regime (\texttt{LargeDegreeRobustAbsorberStatement})}:
+  Given $\alpha, \nu, \delta_0$ and any $\gamma \in (0, \delta_0]$, handles all $k$ in the
+  complementary range $\gamma n \le k \le \delta_0 n$.
+\end{enumerate}
+
+Since \texttt{IsRobustOutExpander} is monotone increasing in $\tau$, setting
+$\tau = \min(\tau_1, \tau_2)$ and $n_0 = \max(n_{0,1}, n_{0,2})$ combines the two regimes
+by a direct case split on $k \le \gamma n$ versus $\gamma n \le k$.
