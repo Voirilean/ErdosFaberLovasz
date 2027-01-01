@@ -1,0 +1,19 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Notes for \texttt{EXT11}: Sections 7--11 of Kang--Kelly--K\"uhn--Methuku--Osthus (2023)}
+\author{Voirilean card \texttt{EXT11}}
+\date{}
+\begin{document}
+\maketitle
+\section*{Decomposition}
+We decompose \texttt{EXT11} (\texttt{Chain P11}, Sections 7--11 of arXiv:2101.04698v3, pp.~21--45) into five independent flat proof cards sharing the immutable definitions and bundles in \texttt{src/ErdosFaberLovasz/Specs/Ext11Framework.lean}:
+\begin{itemize}
+\item \texttt{EXT11\_S7} (Section 7, pp.~21--27): vertex absorption Lemmas 7.7, 7.8, 7.12, and 7.13 (\texttt{Sec7Bundle}).
+\item \texttt{EXT11\_S8} (Section 8, pp.~27--31): non-reserved small edge colouring Lemmas 8.2 and 8.3 given \texttt{Sec7Bundle} (\texttt{Sec8Bundle}).
+\item \texttt{EXT11\_S9} (Section 9 \& Theorem 4.5, pp.~9, 31--34): Vizing's theorem, Lemma 9.2 (forbidden-list edge-colouring), and Corollary 9.6 (optimal edge-colouring of lower-regular graphs) (\texttt{Sec9Bundle}).
+\item \texttt{EXT11\_S10} (Section 10, pp.~34--37): Proposition 10.3 (pseudorandom reservoir and absorber), Lemma 10.4 (regularising reservoir), and Lemma 10.6 (regularising lemma) (\texttt{Sec10Bundle}).
+\item \texttt{EXT11\_S11} (Section 11, pp.~37--45): Steps 1--10 (Claim 1, colour partition, Steps 4--9, and Step 10 Cases A1, A2, B) proving \texttt{Chain P11} from the four bundles.
+\end{itemize}
+\section*{Reduction}
+The reduction \texttt{src/ErdosFaberLovasz/Impl/Ext11.lean} instantiates \texttt{Sec11.Main.sec11} with the four section bundles \texttt{Sec7}, \texttt{Sec8 Sec7}, \texttt{Sec9}, and \texttt{Sec10}.
+\end{document}
