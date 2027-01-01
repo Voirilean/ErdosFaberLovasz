@@ -1,0 +1,47 @@
+\section*{Proof Note: \texttt{EXT11\_S9\_C96\_T95\_REG\_T39}}
+
+\subsection*{Target}
+
+\texttt{ErdosFaberLovasz.Specs.Thm39Aux.Thm39Statement} (Theorem~3.9 of
+Kang--Kelly--K\"uhn--Methuku--Osthus, quoting Theorem~1.2 of D.~K\"uhn and
+D.~Osthus, \emph{Hamilton decompositions of regular expanders: applications},
+arXiv:1203.0659): for every $\alpha\in(0,1)$ there exists $\tau\in(0,1)$ such
+that for every $0<\nu\le\tau$ there exists $n_0\ge 3$ so that every $r$-regular
+graph $G$ on $n\ge n_0$ vertices with $r$ even, $r\ge\alpha n$, which is a
+robust $(\nu,\tau)$-expander, admits a Hamilton decomposition into $r/2$
+edge-disjoint Hamilton cycles.
+
+\subsection*{Proof Structure}
+
+\begin{enumerate}
+  \item \textbf{Existential-$\nu'$ Orientation Lemma}
+        (\texttt{OrientAssembly.lean}): instead of the refuted universal-$\nu'$
+        formulation \texttt{OrientationLemmaStatement}, we assemble the five
+        completed mainline sub-modules \texttt{Orient.L31}, \texttt{Orient.L32},
+        \texttt{Orient.L33}, \texttt{Orient.L34}, and \texttt{Orient.EUL} into
+        the true existential-$\nu'$ form of K\"uhn--Osthus Lemma~3.6:
+        for $\alpha,\tau_0\in(0,1)$, set $\tau:=\min(\tau_0,\alpha/16)$ and,
+        for any $0<\nu\le\tau$, set $\nu_1:=\nu/4$, $\alpha_1:=\alpha/4$,
+        $\xi:=3\nu_1^2/64$, and $\nu':=\xi^2\nu_1/1000\in(0,\nu]$.
+        Lemma~3.1 gives an orientation $D_0$ of $G$ that is a robust
+        $(\nu_1,\tau)$-outexpander with minimum semidegree $\ge\alpha_1 n$.
+        Lemma~3.4 (instantiated with Lemmas~3.2 and~3.3) extracts an
+        $s$-regular subdigraph $D_1\subseteq D_0$ that is a robust
+        $(\nu',\tau)$-outexpander. Letting $G_1$ be the underlying undirected
+        edges of $D_1$, every vertex has degree $2s$ in $G_1$ and even degree
+        $r-2s$ in $H:=G\setminus G_1$. Applying \texttt{Orient.EUL} to $H$
+        gives a balanced orientation $D_2$ of $H$ disjoint from $D_1$; their
+        union $D:=D_1\cup D_2$ is an $r/2$-regular orientation of $G$ and
+        inherits robust $(\nu',\tau)$-outexpansion by monotonicity from $D_1$.
+  \item \textbf{Directed Hamilton Decomposition and Forgetting Orientations}
+        (\texttt{Main.lean}): apply \texttt{Dir.Main.directed\_ko} (Theorem~1.1
+        of K\"uhn--Osthus) with $\alpha/2$ to obtain $\tau_A$, then apply
+        \texttt{orientation\_lemma\_exists} with upper bound $\tau_0:=\tau_A$ to
+        obtain $\tau\le\tau_A$ and $\nu'\in(0,\nu]$. Since $\tau\le\tau_A$,
+        the resulting $r/2$-regular orientation $D$ is also a robust
+        $(\nu',\tau_A)$-outexpander with $r/2\ge(\alpha/2)n$, so
+        \texttt{directed\_ko} decomposes $D$ into $r/2$ directed Hamilton
+        cycles. Forgetting orientations via $(u,v)\mapsto\{u,v\}$ (which is
+        injective on any orientation $D$) yields $r/2$ edge-disjoint undirected
+        Hamilton cycles covering $G$.
+\end{enumerate}
