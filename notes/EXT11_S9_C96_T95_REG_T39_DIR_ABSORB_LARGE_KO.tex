@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE\_KO}
+
+\textbf{Target.} \texttt{ErdosFaberLovasz.Specs.Thm39Orientation.DirectedKOStatement}
+(Theorem 1.1 of D.~K\"uhn and D.~Osthus, \emph{Hamilton decompositions of regular
+expanders: applications}, arXiv:1203.0659; equivalently Theorem 1.2 of
+arXiv:1202.6219): for every $\alpha\in(0,1)$ there is $\tau\in(0,1)$ such that for
+every $0<\nu\le\tau$ there is $n_0$ so that every loopless $r$-regular robust
+$(\nu,\tau)$-outexpander $D$ on $n\ge n_0$ vertices with $r\ge\alpha n$ has a
+Hamilton decomposition into $r$ directed Hamilton cycles.
+
+\textbf{Reduction.} This card is split into the three ingredients used in the proof of
+Theorem 1.2 of K\"uhn--Osthus (Section 11 of arXiv:1202.6219):
+\begin{itemize}
+\item \texttt{KO\_APPROX}: \texttt{ApproxKOStatement} --- Theorem 1.3 of
+  arXiv:1202.6219 (= Theorem 1.1 of Osthus--Staden, arXiv:1206.2810): a
+  $(1-\eta)r$-fold approximate Hamilton decomposition;
+\item \texttt{KO\_COVER}: \texttt{CoverEdgesStatement} --- Lemma 11.1 of
+  arXiv:1202.6219: all arcs inside a small vertex set $V_0$ can be covered by at most
+  $\varepsilon n$ edge-disjoint Hamilton cycles;
+\item \texttt{KO\_ABSORB}: \texttt{RobustAbsorberStatement} --- Lemma 11.2/12.1 of
+  arXiv:1202.6219: the robust decomposition (absorption) lemma in the digraph-level
+  form used in Section 11.
+\end{itemize}
+
+\textbf{Assembly argument (formalized in \texttt{KO/Main.lean}, no \texttt{sorry}).}
+Given $\alpha\in(0,1)$, set
+$\tau=\min\{\tau_a,\tau_p,\alpha/8\}$, and for $0<\nu\le\tau$ set
+$\delta_0=\min\{\nu/32,\alpha/32\}$, $\eta=\delta_0/2$ and
+$\kappa=\lceil \eta r\rceil$. For $n$ large enough:
+\begin{enumerate}
+\item Apply \texttt{KO\_ABSORB} (with parameters $\alpha,\nu,\delta_0,\kappa$) to $D$
+  to obtain an $r_a$-regular absorber $A\subseteq D$ with $r_a\le\delta_0 n$ and an
+  exceptional set $V_0$ with $|V_0|\le\delta_0 n$.
+\item $D_1=D\setminus A$ is $(r-r_a)$-regular and a robust $(\nu/2,\tau)$-outexpander
+  (removing the $r_a$-regular $A$ removes at most $r_a\le \delta_0 n\le \nu n/32$
+  in-arcs at each vertex), with minimum semidegree at least $\alpha n/2$.
+\item Apply \texttt{KO\_COVER} to $D_1$ and $V_0$ to obtain $t\le\delta_0 n$
+  edge-disjoint Hamilton cycles covering all arcs of $D_1[V_0]$; let
+  $D_2=D_1\setminus C$ be the remainder. Then $D_2$ is $(r-r_a-t)$-regular, a robust
+  $(\nu/4,\tau)$-outexpander and has no arcs inside $V_0$.
+\item Apply \texttt{KO\_APPROX} to $D_2$ (with parameters $\alpha/2,\nu/4,\eta$) to
+  obtain $k\ge(1-\eta)(r-r_a-t)$ edge-disjoint Hamilton cycles. Since
+  $r-r_a-t-k\le\eta r\le\kappa$, we may keep only $m=r-r_a-t-\kappa$ of them and set
+  $U$ to their union; then $H=D_2\setminus U$ is $\kappa$-regular, $H\subseteq D$,
+  $H\cap A=\emptyset$ and $H$ has no arcs inside $V_0$.
+\item Apply the absorption property of $A$ to $H$: $A\cup H$ has a Hamilton
+  decomposition into $r_a+\kappa$ cycles. Together with the $t$ cover cycles and the
+  $m$ approximate cycles this gives
+  $t+m+(r_a+\kappa)=r$ edge-disjoint directed Hamilton cycles whose union is $D$.
+\end{enumerate}
+\end{document}
