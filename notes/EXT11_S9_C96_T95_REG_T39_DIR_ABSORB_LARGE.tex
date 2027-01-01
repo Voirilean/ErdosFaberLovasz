@@ -1,0 +1,22 @@
+\section{Reduction of \texttt{EXT11\_S9\_C96\_T95\_REG\_T39\_DIR\_ABSORB\_LARGE}}
+
+We split \texttt{LargeDegreeRobustAbsorberStatement} into two independent sub-theorems:
+
+\begin{enumerate}
+  \item \textbf{Regular robust outexpander subdigraph extraction (\texttt{RegExpanderSubdigraphStatement})}:
+  Whenever $\delta_0 n < r$ in an $r$-regular robust $(\nu, \tau)$-outexpander $D$ ($r \ge \alpha n$,
+  $\tau \le \alpha / 2$), for any target $\tau' \in (0, \tau]$ there exists $\nu' \in (0, \tau']$
+  and a spanning $r_a$-regular subdigraph $A \subseteq D$ with $(\delta_0 / 2) n \le r_a \le \delta_0 n$
+  that is a robust $(\nu', \tau')$-outexpander.
+
+  \item \textbf{Directed Hamilton decomposition (\texttt{DirectedKOStatement})}:
+  Every sufficiently large $r'$-regular robust $(\nu', \tau_{\mathrm{KO}})$-outexpander of linear
+  degree $r' \ge (\delta_0 / 2) n$ admits a directed Hamilton decomposition.
+\end{enumerate}
+
+For $r \le \delta_0 n$, taking $A = D$, $r_a = r$, and $V_0 = \emptyset$ makes the hypothesis
+$H \subseteq D$, $\mathrm{Disjoint}\ H\ A$, and $1 \le k$ vacuous. For $\delta_0 n < r$, we set
+$\tau = \alpha / 2$, $\tau' = \min(\tau, \tau_{\mathrm{KO}}(\delta_0 / 2))$, extract $A$ via
+\texttt{RegExpanderSubdigraphStatement}, take $V_0 = \emptyset$, and observe that $A \cup H$ is a
+loopless $(r_a + k)$-regular robust $(\nu', \tau_{\mathrm{KO}})$-outexpander with
+$r_a + k \ge (\delta_0 / 2) n$, yielding a Hamilton decomposition by \texttt{DirectedKOStatement}.
