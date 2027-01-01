@@ -1,0 +1,14 @@
+\section{Theorem 9.5: optimal edge-colouring}
+
+We prove Theorem~9.5 of Kang--Kelly--K\"uhn--Methuku--Osthus (Glock--K\"uhn--Osthus, \emph{Optimal path and cycle decompositions of dense quasirandom graphs}, arXiv:1503.00494, Theorem~1.6): every sufficiently large even-order lower $(p,\varepsilon)$-regular graph $G$ with $\Delta(G) - \delta(G) \le \nu n$ and $2(\Delta(G) - \delta(G)) \le \sum_v (\Delta(G) - d_G(v))$ admits a proper $\Delta(G)$-edge-colouring.
+
+The proof combines three ingredients via the regularisation reduction (\texttt{EvenRed/Main.lean}):
+\begin{enumerate}
+  \item \textbf{Hakimi's theorem} (\texttt{Hakimi/Main.lean}): realises the deficiency sequence $d(v) = \Delta - d_G(v)$ by a loopless multigraph $A$, which is greedily partitioned into $t = 2(\Delta - \delta) + \lfloor |A|/m \rfloor + 1$ matchings $M_1, \dots, M_t$ of size at most $m = \lfloor (p/4)n/5 \rfloor$.
+  \item \textbf{Even-order spanning linear forest lemma} (\texttt{LinkEven/Main.lean}): for any lower $(p,\varepsilon)$-regular graph $G$ on an even number $n$ of vertices with $\delta(G) \ge \alpha n$ and any matching $M$ in $K_V$ of size $|M| \le \alpha n/5$, we construct a $2$-edge-colourable spanning subgraph $F \subseteq G$ with $d_F(v) = 1$ for $v \in V(M)$ and $d_F(v) = 2$ otherwise.
+  \begin{itemize}
+    \item When $M = \emptyset$, Proposition~3.10 (\texttt{Prop310.lean}) and K\"uhn--Osthus' directed Hamilton cycle theorem for robust outexpanders (\texttt{Thm62/Main.lean}) yield an even Hamilton cycle, which is $2$-regular and $2$-edge-colourable.
+    \item When $M \neq \emptyset$, we reserve one edge $\{a, b\} \in M$, greedily connect each remaining pair in $M \setminus \{\{a,b\}\}$ by a vertex-disjoint path of length $2$ or $3$ using lower regularity (\texttt{LinkEven/ShortPaths.lean}), and contract $a, b$ into a single vertex in the induced lower-regular subgraph $G[R]$ on the remaining vertices $R$. Applying Proposition~3.10 and Theorem~6.2 to the contracted digraph produces a directed Hamilton cycle that uncontracts to a Hamilton path in $G[R]$ from $a$ to $b$ (\texttt{LinkEven/ContractHam.lean}). Taking the union with the short paths gives $F$.
+  \end{itemize}
+  \item \textbf{Regular case} (\texttt{Regular/Main.lean}): removing $t$ spanning linear forests leaves a $(\Delta - 2t)$-regular lower $(p/2, \varepsilon')$-regular graph $G_t$, which is optimally edge-coloured by \texttt{regular\_optimal\_coloring} and combined with the $2t$ colours on $G \setminus G_t$.
+\end{enumerate}
